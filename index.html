@@ -2659,6 +2659,13 @@ html:root.ui3 :focus:not(:focus-visible):not(input):not(textarea) { outline: non
 .gdfig .gdtrail { opacity: .22; filter: blur(.6px); } .gdfig .gdtrail .gbody * { stroke-width: .3; }
 
 .gdfig .far, .gdfig .gbody .far { opacity: 1 !important; filter: brightness(.68); }
+
+.gdfig .far, .gdfig .gbody .far { filter: none !important; opacity: 1 !important; }
+.gdfig .far .gb { fill: #2B2C31; } .gdfig .far .mo { fill: #24252A; } .gdfig .far .ms { fill: color-mix(in srgb, var(--accent) 35%, #26272c); } .gdfig .far .mp { fill: color-mix(in srgb, var(--accent) 62%, #1d1e22); }
+.gd-card .gdfig .gbody .mp { filter: none; }
+.gd-griptxt { margin: 8px 2px 0; font-size: 12.5px; opacity: .85; } .gd-griptxt b { color: var(--accent); }
+.sheet .inner, #w3 .gw-b { overscroll-behavior: contain; }
+.sheet { transition: transform .22s ease; } .sheet.drag { transition: none; }
 </style>
 </head>
 <body>
@@ -2763,7 +2770,7 @@ const LIB = {
   "Rücken": ["Klimmzüge", "Latzug", "Langhantelrudern", "Kurzhantelrudern", "Kabelrudern sitzend", "T-Bar-Rudern", "Kreuzheben", "Pullover am Kabel", "Hyperextension", "Good Mornings"],
   "Bizeps": ["Langhantel-Curls", "Kurzhantel-Curls", "Hammer Curls", "Scott Curls", "Kabel-Curls", "Konzentrationscurls"],
   "Hintere Schulter": ["Face Pulls", "Reverse Butterfly", "Vorgebeugtes Seitheben"],
-  "Beine": ["Kniebeugen", "Frontkniebeugen", "Goblet Squat", "Beinpresse", "Hackenschmidt", "Ausfallschritte", "Bulgarian Split Squats", "Step-ups", "Beinstrecker", "Beinbeuger", "Rumänisches Kreuzheben", "Hip Thrust", "Glute Bridge", "Nordic Curls", "Adduktoren-Maschine", "Abduktoren-Maschine", "Wadenheben"],
+  "Beine": ["Kniebeugen", "Frontkniebeugen", "Goblet Squat", "Beinpresse", "Hackenschmidt", "Ausfallschritte", "Bulgarian Split Squats", "Step-ups", "Beinstrecker", "Beinbeuger", "Beinbeuger sitzend", "Rumänisches Kreuzheben", "Hip Thrust", "Glute Bridge", "Nordic Curls", "Adduktoren-Maschine", "Abduktoren-Maschine", "Wadenheben"],
   "Bauch": ["Crunches", "Sit-ups", "Plank", "Hängendes Beinheben", "Russian Twist", "Kabel-Crunches", "Ab Wheel", "Mountain Climbers"],
   "Unterarme": ["Handgelenk-Curls", "Reverse Curls", "Farmer's Walk", "Dead Hang"],
   "Calisthenics Push": ["Liegestütze", "Diamond Push-ups", "Pike Push-ups", "Dips", "Handstand-Liegestütze", "Archer Push-ups"],
@@ -3417,6 +3424,18 @@ function showSheet(tall = false) {
   $("#sheet").classList.remove("hidden"); $("#sheetBg").classList.remove("hidden");
   requestAnimationFrame(initWheels);
 }
+// Wischen nach unten am oberen Rand schließt das Blatt; dahinter scrollt nichts mit
+(() => { let y0 = 0, x0 = 0, dy = 0, on = false, dec = false;
+  document.addEventListener("touchstart", e => { const sh = e.target.closest?.("#sheet"); if (!sh || sh.classList.contains("hidden")) return; const inner = $("#sheetInner");
+    on = !inner.contains(e.target) || inner.scrollTop <= 0; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; dec = false; }, { passive: true });
+  document.addEventListener("touchmove", e => { if (!on) return; const sh = $("#sheet"); dy = e.touches[0].clientY - y0; const dx = e.touches[0].clientX - x0;
+    if (!dec) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; dec = true; if (Math.abs(dx) > Math.abs(dy) || dy < 0) { on = false; return; } }
+    if (dy > 0) { e.preventDefault(); sh.classList.add("drag"); sh.style.transform = `translateY(${dy}px)`; } else if (dy < -4) { on = false; sh.style.transform = ""; } }, { passive: false });
+  document.addEventListener("touchend", () => { if (!on) return; on = false; const sh = $("#sheet"); sh.classList.remove("drag");
+    if (dy > 90) { sh.style.transform = `translateY(100%)`; setTimeout(() => { closeSheet(); sh.style.transform = ""; }, 200); } else sh.style.transform = ""; }, { passive: true });
+  // Hintergrund nicht scrollen, solange das Blatt offen ist
+  document.addEventListener("touchmove", e => { const bg = e.target.closest?.("#sheetBg"); if (bg && !bg.classList.contains("hidden")) e.preventDefault(); }, { passive: false });
+})();
 function closeSheet() { ["#sheet", "#sheetBg"].forEach(q => $(q)?.classList.remove("over3")); if (S.cp) { window.applyTheme(curTheme()); S.cp = null; } if (S.noteOpen) closeNote(); $("#sheet").classList.add("hidden"); $("#sheetBg").classList.add("hidden"); $("#sheet").classList.remove("tall"); }
 async function pickExercise(name) {
   const mode = defaultMode(S.sheetGroup, name);
@@ -6235,7 +6254,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1796157541";
+const APP_VER = "1796158468";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -11594,8 +11613,11 @@ function gdJoints(P) {
 }
 // zwei Posen mischen (für die Animation)
 function gdMix(A, B, k) {
-  const out = {}, keys = new Set([...Object.keys(A), ...Object.keys(B)]);
-  keys.forEach(key => { const a = A[key] ?? B[key], b = B[key] ?? A[key];
+  const out = {}, keys = new Set([...Object.keys(A), ...Object.keys(B)]); let JA, JB;
+  const pos = (J, key) => key === "foot" ? J.A : key === "foot2" ? J.A2 : key === "hand" ? J.W : key === "hand2" ? J.W2 : gdAdd(J.S, J.t, 3.2);
+  keys.forEach(key => { let a0 = A[key], b0 = B[key];
+    if ((a0 == null) !== (b0 == null) && /^(foot2?|hand2?|sh)$/.test(key) && !A.front && !B.front) { if (a0 == null) { JA = JA || gdJoints2(A); a0 = pos(JA, key); } else { JB = JB || gdJoints2(B); b0 = pos(JB, key); } }
+    const a = a0 ?? b0, b = b0 ?? a0; if (a == null) return;
     if (Array.isArray(a)) out[key] = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
     else if (typeof a === "number") { let d = b - a; if (/^(t|ua|fa|th|sn|ft|nod)/.test(key)) { while (d > 180) d -= 360; while (d < -180) d += 360; } out[key] = a + d * k; }
     else out[key] = k < .5 ? a : b; });
@@ -11768,7 +11790,11 @@ function gdProps(list, J, P) {
     else if (k === "bike") { const [x, y] = a; b.push(`<path d="M${x - 70} ${y - 50}L${x - 4} ${y}L${x + 12} ${y - 78}M${x - 50} ${FL}L${x - 4} ${y}L${x + 40} ${FL}" stroke="#8A909C" stroke-width="5" stroke-linecap="round" fill="none"/>` + foot(x - 4, 100)
         + `<circle cx="${x - 4}" cy="${y}" r="17" fill="url(#gdPlate)" stroke="#0E0F12" stroke-width="1"/><circle cx="${x - 4}" cy="${y}" r="4" fill="url(#gdMetH)"/>` + padR(x - 80, y - 56, 26, 7, 0, 3.5) + `<rect x="${x + 4}" y="${y - 84}" width="18" height="5" rx="2.5" fill="url(#gdMetH)"/>`); }
     else if (k === "rower") b.push(`<rect x="14" y="${FL - 9}" width="206" height="6" rx="3" fill="url(#gdMetH)"/>` + padR(J.H[0] - 14, FL - 20, 28, 7, 0, 3.5) + `<circle cx="212" cy="${FL - 24}" r="17" fill="url(#gdPlate)" stroke="#0E0F12" stroke-width="1"/><circle cx="212" cy="${FL - 24}" r="5" fill="url(#gdMetH)"/>` + foot(30, 30) + foot(206, 36));
-    else if (k === "tread") b.push(`<rect x="16" y="${FL - 7}" width="204" height="10" rx="5" fill="url(#gdPad)" stroke="#121317"/><path d="M196 ${FL - 6}L214 30" stroke="#8A909C" stroke-width="5" stroke-linecap="round"/><rect x="200" y="22" width="30" height="12" rx="4" fill="url(#gdPad)"/>`);
+    else if (k === "tread") { const off = (performance.now() / 6) % 14, y0 = FL - 4; let st = ""; for (let x = 30 - off; x < 206; x += 14) if (x > 30) st += `M${f(x)} ${y0 - 2.2}h6`;
+      b.push(`<path d="M22 ${FL + 3}L28 ${y0 + 6}H214L222 ${FL + 3}" fill="#1E2025" stroke="#0E0F12" stroke-width=".8"/><rect x="24" y="${y0 - 4}" width="196" height="9" rx="4.5" fill="#2A2C32" stroke="#0E0F12" stroke-width=".8"/>
+        <path d="${st}" stroke="#ffffff22" stroke-width="1.4" stroke-linecap="round"/><circle cx="30" cy="${y0 + .5}" r="4" fill="url(#gdMetH)"/><circle cx="214" cy="${y0 + .5}" r="4" fill="url(#gdMetH)"/>
+        <path d="M210 ${y0}L222 52" stroke="url(#gdMet)" stroke-width="6.5" stroke-linecap="round"/><path d="M218 66L176 74" stroke="#9AA0AC" stroke-width="4" stroke-linecap="round"/>
+        <g transform="rotate(-18 222 48)"><rect x="206" y="40" width="34" height="14" rx="4" fill="url(#gdPad)" stroke="#121317" stroke-width=".8"/><rect x="210" y="43.5" width="18" height="7" rx="2" fill="#2E8F6B" opacity=".75"/></g>`); }
   });
   return { back: b.join(""), front: out.join("") };
 }
@@ -11947,7 +11973,51 @@ function gdFront(P, props, m) {
     front += `<g class="gdarrow"><path class="gda" d="M${f(x0)} ${f(y)}L${f(x1)} ${f(y)}"/><path class="gdh" d="${hd(x1, g * (ab ? 1 : -1))}"/></g>`; });
   return back + `<g class="gbody">${body}</g>` + front + `<text x="${120 - 104}" y="4" class="gd-vlab">Ansicht von vorn</text>`;
 }
-function gdFig(P, props, m) { if (P.front) return gdFront(P, props, m); const r = gdBody(P, m), pr = gdProps(props, r.J, P); return pr.back + `<g class="gbody">${r.svg}</g>` + pr.front; }
+
+// Ansicht von oben als kleines Fenster (Beine öffnen/schließen)
+function gdInset(P, m) { const s = P.spread || 0, ab = P.inset === "ab", f = v => (+v).toFixed(1), cls = k => m.p.includes(k) ? "mp" : m.s.includes(k) ? "ms" : "mo";
+  const cx = 186, cy = 36; let g = `<g class="gdinset"><rect x="${cx - 34}" y="${cy - 34}" width="68" height="70" rx="10" fill="#00000055" stroke="#ffffff22"/>
+    <text x="${cx}" y="${cy + 31}" text-anchor="middle" class="gd-vlab" style="font-size:7.5px">von oben</text>
+    <ellipse cx="${cx - 14}" cy="${cy}" rx="9" ry="15" fill="url(#gdPad)" stroke="#121317" stroke-width=".6"/><g class="gbody">`;
+  [-1, 1].forEach(sg => { const a = sg * (4 + 26 * s) * Math.PI / 180, hx = cx - 10, hy = cy + sg * 6.5, kx = hx + 30 * Math.cos(a), ky = hy + 30 * Math.sin(a), nx = -Math.sin(a), ny = Math.cos(a);
+    g += `<path class="gb" d="M${f(hx + nx * 6)} ${f(hy + ny * 6)}L${f(kx + nx * 4.6)} ${f(ky + ny * 4.6)}A4.6 4.6 0 0 0 ${f(kx - nx * 4.6)} ${f(ky - ny * 4.6)}L${f(hx - nx * 6)} ${f(hy - ny * 6)}Z"/>`;
+    const inner = -sg; g += `<path class="${cls(ab ? "abductors" : "adductors")}" d="M${f(hx + nx * (ab ? sg : inner) * 4.6)} ${f(hy + ny * (ab ? sg : inner) * 4.6)}L${f(kx + nx * (ab ? sg : inner) * 3.4)} ${f(ky + ny * (ab ? sg : inner) * 3.4)}" stroke-width="2.6" style="fill:none;stroke:currentColor" color="var(--accent)"/>`;
+    const px = kx - 4 * Math.cos(a) + nx * (ab ? sg : inner) * 8.5, py = ky - 4 * Math.sin(a) + ny * (ab ? sg : inner) * 8.5;
+    g += `</g><rect x="${f(px - 6)}" y="${f(py - 2.6)}" width="12" height="5.2" rx="2.6" fill="url(#gdPad)" stroke="#121317" stroke-width=".6" transform="rotate(${f(a * 180 / Math.PI)} ${f(px)} ${f(py)})"/><g class="gbody">`; });
+  g += `</g><ellipse cx="${cx - 14}" cy="${cy}" rx="7" ry="12.5" class="gb" style="fill:url(#gdSkin)"/><circle cx="${cx - 16}" cy="${cy}" r="5.6" class="gb gh" style="fill:url(#gdSkin)"/>`;
+  const ay = cy, ax = cx + 26; g += `<g class="gdarrow"><path class="gda" d="M${ax} ${ay - 14}L${ax} ${ay - 6}M${ax} ${ay + 14}L${ax} ${ay + 6}"/><path class="gdh" d="${ab ? `M${ax - 3} ${ay - 11}L${ax} ${ay - 15}L${ax + 3} ${ay - 11}M${ax - 3} ${ay + 11}L${ax} ${ay + 15}L${ax + 3} ${ay + 11}` : `M${ax - 3} ${ay - 9}L${ax} ${ay - 5}L${ax + 3} ${ay - 9}M${ax - 3} ${ay + 9}L${ax} ${ay + 5}L${ax + 3} ${ay + 9}`}"/></g>`;
+  return g + `</g>`; }
+// Stehende Figur von vorn (Seitheben: Arme gehen zur Seite)
+function gdFrontStand(P, props, m) {
+  const cls = k => m.p.includes(k) ? "mp" : m.s.includes(k) ? "ms" : "mo", f = v => (+v).toFixed(2), FL = 190, abd = P.abd || 0;
+  const dir = d => [Math.sin(d * Math.PI / 180), Math.cos(d * Math.PI / 180)], add = (p, d, l) => { const v = dir(d); return [p[0] + v[0] * l, p[1] + v[1] * l]; };
+  const ang = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI, len = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const segF = (key, p, q, L0, flip, map = {}, thick = 1) => { const S = GD_SEG[key], sc = len(p, q) / L0;
+    return `<g transform="translate(${f(p[0])} ${f(p[1])}) rotate(${f(ang(p, q))}) scale(${f(sc)} ${flip ? -thick : thick})"><path class="gb" d="${S.base}"/>${(S.m || []).map(([k, d, fb], i) => `<path class="${cls(map[i] ?? k)}" d="${d}"/>${fb ? `<path class="mf" d="${fb}"/>` : ""}`).join("")}${S.tendon ? `<path class="mt" d="${S.tendon}"/>` : ""}${S.cap ? `<ellipse class="gb gcap" cx="${S.cap[0]}" cy="${S.cap[1]}" rx="${S.cap[2]}" ry="${S.cap[3]}"/>` : ""}</g>`; };
+  let body = "";
+  [-1, 1].forEach(g => { const H = [120 + g * 12, 108], K = [120 + g * 12.6, 149], A = [120 + g * 13, 186], left = g < 0;
+    body += segF("shin", K, A, 39, !left, {}, 1.05) + `<circle class="gb" cx="${f(K[0])}" cy="${f(K[1])}" r="6"/>` + segF("thigh", H, K, 41, left, { 0: "adductors", 1: "quads", 2: "abductors", 3: "quads" }, 1.15);
+    body += `<g transform="translate(${f(A[0])} ${f(A[1])})"><path class="gb" d="M-5.4 -1.6C-3 -3.6 3 -3.6 5.4 -1.6L6.8 4.6C3 6.6 -3 6.6 -6.8 4.6Z"/></g>`; });
+  body += `<g transform="translate(0 6)"><path class="gb" d="M95 44C93 60 101 78 103 88L101 103C111 108 129 108 139 103L137 88C139 78 147 60 145 44C134 38 106 38 95 44Z"/>
+    <path class="${cls("chest")}" d="M119 47C110 45 100 46 98 54C100 62 111 64 119 60Z"/><path class="${cls("chest")}" d="M121 47C130 45 140 46 142 54C140 62 129 64 121 60Z"/>
+    <path class="mf" d="M101 52Q110 50 118 54M101 56Q110 56 118 58M139 52Q130 50 122 54M139 56Q130 56 122 58"/>
+    ${[66, 74.5, 83, 91.5].map(y => `<rect class="${cls("abs")}" x="112.6" y="${y}" width="6.8" height="7.4" rx="2.2"/><rect class="${cls("abs")}" x="120.6" y="${y}" width="6.8" height="7.4" rx="2.2"/>`).join("")}
+    <path class="${cls("obliques")}" d="M102 66C104 78 106 88 106 98L111 96C110 86 110 76 108 66Z"/><path class="${cls("obliques")}" d="M138 66C136 78 134 88 134 98L129 96C130 86 130 76 132 66Z"/>
+    <path class="${cls("traps")}" d="M106 40C112 35 128 35 134 40L128 43C124 41 116 41 112 43Z"/>
+    <path class="gb" d="M113.4 22C116 21.4 124 21.4 126.6 22L127.6 40C124 41.4 116 41.4 112.4 40Z"/><path class="mf" d="M116 25L119.4 38M124 25L120.6 38"/>
+    <path class="gb gh" d="M120 -2C128.4 -2 133.4 4.6 133.4 12.6C133.4 21.4 127.8 28.4 120 28.4C112.2 28.4 106.6 21.4 106.6 12.6C106.6 4.6 111.6 -2 120 -2Z"/></g>`;
+  let tools = "";
+  [-1, 1].forEach(g => { const S = [120 + g * 24, 52], E = add(S, g * (10 + 78 * abd), 29), W = add(E, g * (14 + 74 * abd), 27), left = g < 0, Hd = add(W, g * (14 + 74 * abd), 9);
+    body += segF("ua", S, E, 29, !left) + `<circle class="gb" cx="${f(E[0])}" cy="${f(E[1])}" r="4"/>` + segF("fa", E, W, 27, !left) + segF("hand", W, Hd, 10.2, !left);
+    body += `<g transform="translate(${f(S[0])} ${f(S[1])}) rotate(${f(ang(S, E))}) scale(1 ${left ? 1 : -1})"><path class="${cls("shoulders")}" d="${GD_SEG.ua.delt}"/><path class="mf" d="${GD_SEG.ua.deltF}"/></g>`;
+    const hc = add(W, g * (14 + 74 * abd), 5), a2 = ang(W, Hd) + 90;
+    tools += `<g transform="translate(${f(hc[0])} ${f(hc[1])}) rotate(${f(a2)})"><rect x="-8" y="-1.6" width="16" height="3.2" rx="1.6" fill="url(#gdMetH)"/><rect x="-11" y="-4.6" width="4.4" height="9.2" rx="1.6" fill="url(#gdPlate)"/><rect x="6.6" y="-4.6" width="4.4" height="9.2" rx="1.6" fill="url(#gdPlate)"/></g>`;
+    const y = 50, x0 = 120 + g * 50, hd = `M${f(x0 + g * 2)} ${y - 9}L${f(x0 + g * 6)} ${y - 13}L${f(x0 + g * 10)} ${y - 9}`; });
+  const fl = (props || []).includes("floor") ? `<path d="M8 ${FL + 1}H232" stroke="#ffffff22" stroke-width="2"/>` : "";
+  return fl + `<g class="gbody">${body}</g>` + tools + `<text x="${120 - 104}" y="4" class="gd-vlab">Ansicht von vorn</text>`;
+}
+
+function gdFig(P, props, m) { if (P.front === "stand") return gdFrontStand(P, props, m); if (P.front) return gdFront(P, props, m); if (P.inset) { const r0 = gdBody(P, m), p0 = gdProps(props, r0.J, P); return p0.back + `<g class="gbody">${r0.svg}</g>` + p0.front + gdInset(P, m); } const r = gdBody(P, m), pr = gdProps(props, r.J, P); return pr.back + `<g class="gbody">${r.svg}</g>` + pr.front; }
 
 // ---------- Bewegungsvorlagen: Start (A) und Ende (B) ----------
 const gdLn = (A, S, o) => GDP.line(A, S, o), gdSt = o => GDP.stand(o);
@@ -12407,6 +12477,40 @@ const GD_SKILL = {
   const mir = p => ({ ...p, th: p.th2, sn: p.sn2, th2: p.th, sn2: p.sn, ua: p.ua2, fa: p.fa2, ua2: p.ua, fa2: p.fa });
   T.run.frames = [f0, f1, f2, mir(f0), mir(f1), mir(f2)]; T.run.per = 720; T.run.A = f0; T.run.B = mir(f0);
 })();
+
+// ---------- Runde 11: Dragon Flag, Plank, Ab Wheel, Crunches, Maschinen ----------
+(() => { const T = GD_T, S = GD_SKILL, dh = { hand: [56, 106], hand2: [52, 106] }, sh = [70, 106];
+  // Dragon Flag: unten gestreckt knapp über der Bank, oben Bauch angespannt (leicht eingerollt), Zehen gestreckt
+  const dDown = { hip: [119.5, 99], sh, ...dh, th: -4, sn: -4, th2: -4, sn2: -4, ft: -4, nod: -6 };
+  const dUp = { hip: [93.5, 62], sh, ...dh, th: -76, sn: -79, th2: -76, sn2: -79, ft: -79, nod: -14 };
+  const tDown = { hip: [116, 100], sh, ...dh, th: -60, sn: 50, th2: -60, sn2: 50, ft: 50, nod: -6 };
+  const tUp = { hip: [90, 66], sh, ...dh, th: -133, sn: -23, th2: -133, sn2: -23, ft: -23, nod: -14 };
+  T.dragon.A = dDown; T.dragon.B = dUp;
+  const D = S.dragonS.steps;
+  Object.assign(D[0], { p: tUp, a: tDown, b: tUp });
+  Object.assign(D[1], { p: { ...dUp, th2: -133, sn2: -23 }, a: { ...dDown, th2: -60, sn2: 50 }, b: { ...dUp, th2: -133, sn2: -23 } });
+  Object.assign(D[2], { p: dUp, a: dUp, b: dDown });
+  Object.assign(D[3], { p: dUp, a: dDown, b: dUp });
+  // Plank: Beine gestreckt, Knie in der Luft
+  T.plank.A = { hip: [110, 134.6], sh: [158, 124], th: 164, sn: 166, th2: 164, sn2: 166, ua: 90, fa: 2, ua2: 90, fa2: 2, ft: 90 };
+  T.plank.B = { ...T.plank.A, hip: [110, 133.6] };
+  // Ab Wheel: stehend mit gestreckten Armen und Beinen; die Knie-Variante ist die Vorübung
+  T.abwheelK = { ...T.abwheel };
+  T.abwheel = { A: { hip: [98, 80], sh: [130, 118], hand: [164, 152], hand2: [160, 152], th: 118, sn: 118, th2: 120, sn2: 120, ft: 60 },
+                B: { hip: [120, 134], sh: [168, 120], hand: [220, 138], hand2: [216, 138], th: 164, sn: 166, th2: 164, sn2: 166, ft: 80 }, props: ["floor"], tool: "wheel", mus: T.abwheelK.mus };
+  // Crunches: nur die Schultern rollen ein Stück hoch, unterer Rücken bleibt liegen
+  T.crunch.A = { hip: [120, 150], t: 180, foot: [158, 156], foot2: [154, 156], kb: 1, hand: [56, 140], hand2: [52, 140], nod: 0 };
+  T.crunch.B = { hip: [120, 150], t: 204, foot: [158, 156], foot2: [154, 156], kb: 1, hand: [60, 120], hand2: [56, 120], nod: -24 };
+  // Adduktoren / Abduktoren: seitlich, mit kleiner Ansicht von oben (Beine auf/zu, Polster innen/außen)
+  const seat = { hip: [112, 108], t: -96, foot: [150, 156], foot2: [146, 156], kb: 1, hand: [120, 112], hand2: [116, 112] };
+  T.adduct = { A: { ...seat, spread: 1, inset: "ad" }, B: { ...seat, spread: .08, inset: "ad" }, props: [["seat", 112, 116, 60], "floor"], mus: ["adductors", "glutes"] };
+  T.abduct = { A: { ...seat, spread: .08, inset: "ab" }, B: { ...seat, spread: 1, inset: "ab" }, props: [["seat", 112, 116, 60], "floor"], mus: ["abductors", "glutes"] };
+  // Beinbeuger sitzend: Beine gestreckt, Rolle hinter den Fersen nach unten/hinten drücken
+  const sit = { hip: [110, 104], t: -96, ua: 100, fa: 90, ua2: 100, fa2: 90 };
+  T.legcurlS = { A: { ...sit, th: 4, sn: -2, th2: 4, sn2: -2, ft: -80 }, B: { ...sit, th: 4, sn: 96, th2: 4, sn2: 96, ft: 10 }, props: [["seat", 110, 112, 60], ["lever", "K", 0, "A", 1], ["pad", 118, 88, 30, 9], "floor"], mus: ["hamstrings", "calves"] };
+  // Seitheben von vorn: Arme gehen zur Seite
+  T.lateral = { A: { front: "stand", abd: 0 }, B: { front: "stand", abd: 1 }, props: ["floor"], mus: ["shoulder"] };
+})();
 (function gdLiftAll() { const seenP = new WeakSet(), seenR = new WeakSet(), seenL = new WeakSet();
   const lift = (poses, props) => { if (!(props || []).some(p => Array.isArray(p) && (p[0] === "pullbar" || p[0] === "dipbar"))) return; if (poses.some(P => P.hand && P.hand[1] > GD_FLOOR - 20)) return;
     let low = -1e9; poses.forEach(P => { const J = gdJoints2(P); ["A", "A2"].forEach(k => J[k] && (low = Math.max(low, J[k][1]))); });
@@ -12477,7 +12581,7 @@ const GD_TXT = {
   plank: [["Unterarme unter den Schultern, Körper gerade.", "Bauch und Gesäß anspannen.", "Position halten, ruhig weiteratmen."], "Hüfte nicht hängen lassen und nicht zu hoch."],
   hangRaise: [["An die Stange hängen.", "Beine gestreckt bis waagerecht heben (oder Knie zur Brust).", "Langsam absenken, ohne zu schwingen."], "Je gestreckter die Beine, desto schwerer."],
   twist: [["Sitzen, Oberkörper zurücklehnen, Füße anheben.", "Oberkörper abwechselnd nach links und rechts drehen.", "Gewicht neben der Hüfte antippen."], "Rücken gerade lassen."],
-  abwheel: [["Auf die Knie, Rad unter den Schultern.", "Langsam nach vorn rollen, Bauch fest.", "Mit dem Bauch zurückziehen."], "Kein Hohlkreuz – nur so weit rollen, wie du es halten kannst."],
+  abwheel: [["Im Stand vorbeugen, Rad vor den Füßen, Arme und Beine gestreckt.", "Langsam nach vorn rollen, bis der Körper fast waagerecht ist – Bauch fest, Rücken leicht rund.", "Mit dem Bauch zurück in den Stand ziehen."], "Sehr schwer – erst die Knie-Variante beherrschen. Kein Hohlkreuz."],
   wrist: [["Unterarme auf die Oberschenkel, Handgelenke über den Knien.", "Gewicht nur mit den Handgelenken anheben.", "Langsam absenken."], "Reverse Curls: Handrücken zeigt nach oben."],
   farmer: [["Schwere Gewichte neben den Körper nehmen.", "Aufrecht gehen, Schultern unten.", "Strecke oder Zeit halten."], "Kurze, ruhige Schritte."],
   deadhang: [["An die Stange hängen, Arme gestreckt.", "Schultern leicht aktiv halten.", "Zeit halten."], "Gut für Griffkraft und Schultern."],
@@ -12489,7 +12593,7 @@ const GD_TXT = {
   bike: [["Sattel so hoch, dass das Bein unten fast gestreckt ist.", "Gleichmäßig treten, Knie zeigen nach vorn.", "Widerstand nach Ziel wählen."], "Oberkörper ruhig."],
   rowerT: [["Füße festschnallen, Arme gestreckt.", "Erst Beine strecken, dann zurücklehnen, dann Arme zum Bauch ziehen.", "Umgekehrt zurück: Arme, Oberkörper, Beine."], "Die Kraft kommt zu 60 % aus den Beinen."],
   jumprope: [["Aufrecht, Ellbogen nah am Körper.", "Seil aus den Handgelenken drehen.", "Kleine Sprünge auf den Fußballen."], "Nur wenige Zentimeter hoch springen."],
-  adduct: [["Aufrecht in die Maschine setzen, Polster an den Knien (innen = Adduktoren, außen = Abduktoren).", "Beine gegen den Widerstand zusammendrücken bzw. auseinanderdrücken.", "Kurz halten, langsam zurück – nicht zurückschnappen lassen."], "Die Bewegung geht seitlich, darum sieht man sie von der Seite kaum."],
+  adduct: [["Aufrecht sitzen, Polster innen an den Knien, Beine geöffnet.", "Knie gegen den Widerstand zusammendrücken.", "Langsam wieder öffnen – nicht zurückschnappen lassen."], "Die kleine Ansicht von oben zeigt die Bewegung der Beine."],
   muscleup: [["Mit falschem Griff an die Stange hängen.", "Explosiv zur Hüfte ziehen, Brust über die Stange kippen.", "Oben hochdrücken bis zum Stütz."], "Siehe Stufen unten."],
   chestpress: [["Sitz so einstellen, dass die Griffe auf Brusthöhe sind, Rücken fest am Polster.", "Griffe nach vorn drücken, bis die Arme fast gestreckt sind.", "Langsam zurück, bis du eine leichte Dehnung in der Brust spürst."], "Schultern bleiben hinten am Polster – nicht nach vorn rollen."],
   shoulderM: [["Sitz so einstellen, dass die Griffe auf Schulterhöhe sind.", "Griffe senkrecht nach oben drücken.", "Kontrolliert zurück bis auf Schulterhöhe."], "Rücken bleibt am Polster, kein Hohlkreuz."],
@@ -12563,11 +12667,14 @@ function gdVB(poses) { if (poses[0]?.front) { const h = 214, w = h * 240 / 206; 
 const gdChips = m => `<div class="gd-mus">${m.p.map(k => `<span class="p">${MUS_N[k] || k}</span>`).join("")}${m.s.map(k => `<span>${MUS_N[k] || k}</span>`).join("")}</div>`;
 
 Object.assign(GD_TXT, {
+  legcurlS: [["Hinsetzen, Polster fest auf den Oberschenkeln, Rolle hinter den Fersen, Beine gestreckt.", "Fersen kraftvoll nach unten und hinten ziehen, bis die Knie etwa rechtwinklig sind.", "Langsam wieder strecken."], "Hüfte bleibt am Sitz, nicht mit dem Oberkörper mitziehen."],
+  abwheelK: [["Auf die Knie, Rad unter den Schultern, Arme gestreckt.", "Langsam nach vorn rollen, Bauch fest, Rücken leicht rund.", "Mit dem Bauch zurückziehen."], "Der Einstieg zum Ab Wheel im Stehen."],
+  abduct: [["Aufrecht sitzen, Polster außen an den Knien, Beine geschlossen.", "Knie gegen den Widerstand nach außen drücken.", "Kurz halten, langsam zurück."], "Leicht nach vorn lehnen trifft mehr das Gesäß."],
   chinup: [["Untergriff, Hände etwa schulterbreit – die Handflächen zeigen zu dir.", "Hochziehen, bis das Kinn über der Stange ist, Ellbogen bleiben nah am Körper.", "Kontrolliert ganz ablassen."], "Trifft den Bizeps stärker als der Klimmzug. Nicht schwingen."],
   adductF: [["Aufrecht sitzen, Polster innen an den Knien, Beine geöffnet.", "Knie gegen den Widerstand zusammendrücken.", "Langsam wieder öffnen – nicht zurückschnappen lassen."], "Rücken bleibt an der Lehne, nur die Beine arbeiten."],
   abductF: [["Aufrecht sitzen, Polster außen an den Knien, Beine geschlossen.", "Knie gegen den Widerstand nach außen drücken.", "Kurz halten, langsam zurück."], "Leicht nach vorn lehnen trifft mehr das Gesäß."],
 });
-Object.assign(GD_MAP, { "Scott-Curls": "preacher", "Preacher Curls": "preacher", "Chin-ups": "chinup" });
+Object.assign(GD_MAP, { "Abduktoren-Maschine": "abduct", "Adduktoren-Maschine": "adduct", "Beinbeuger sitzend": "legcurlS", "Ab Wheel kniend": "abwheelK", "Scott-Curls": "preacher", "Preacher Curls": "preacher", "Chin-ups": "chinup" });
 const GD_GRIP = { "Klimmzüge": "ober", "Chin-ups": "unter", "Latzug": "ober", "Langhantelrudern": "ober", "Langhantel-Curls": "unter", "Kurzhantel-Curls": "unter", "Reverse Curls": "ober", "Scott-Curls": "unter", "Scott Curls": "unter",
   "Hammer Curls": "neutral", "Muscle-up": "ober", "Australian Pull-ups": "ober", "Dead Hang": "ober", "Bankdrücken": "ober", "Kreuzheben": "ober" };
 function gdGrip(name) { const g = GD_GRIP[name]; if (!g) return "";
@@ -12576,16 +12683,14 @@ function gdGrip(name) { const g = GD_GRIP[name]; if (!g) return "";
     : g === "unter" ? `<rect x="${x - 9}" y="19" width="18" height="14" rx="6" class="gg-h"/><ellipse cx="${x}" cy="27" rx="4.5" ry="3" class="gg-p"/><path d="M${x - 6} 22v-10M${x - 2} 22v-11M${x + 2} 22v-11M${x + 6} 22v-10" class="gg-f"/>`
     : `<rect x="${x - 7}" y="5" width="14" height="26" rx="6" class="gg-h"/><path d="M${x - 7} 12h14M${x - 7} 17h14M${x - 7} 22h14" class="gg-f"/>`;
   const bar = g === "neutral" ? `<path d="M26 2v32M70 2v32" class="gg-b"/>` : `<path d="M4 18H92" class="gg-b"/>`;
-  return `<div class="gd-grip"><svg viewBox="0 0 96 36">${bar}${hand(26)}${hand(70)}</svg><span><b>${lab[0]}</b>${lab[1]}</span></div>`; }
+  return `<p class="gd-griptxt"><b>Griff:</b> ${lab[0]} – ${lab[1]}.</p>`; }
 // Mit Zusatzgewicht (Gewichtsgürtel + Scheibe an der Kette zwischen den Beinen)
 
+const GD_HARD = ["planche", "frontlever", "backlever", "flag", "muscleup", "hspu", "oapushup", "oapullup"];
 // Leichtere Varianten zum Herantasten (Name oder @Skill:Stufe)
 const GD_EASY = {
-  pullup: ["Dead Hang", "Scapula Pull-ups", "Australian Pull-ups", "@pullL:3", "@pullL:4"], chinup: ["Dead Hang", "Australian Pull-ups", "@pullL:3", "@pullL:4"],
-  latpull: ["Scapula Pull-ups", "Australian Pull-ups"], dips: ["@dipsL:0", "@dipsL:1", "@dipsL:2"], pushup: ["@pushL:0", "@pushL:1", "@pushL:2"],
-  dragon: ["@dragonS:0", "@dragonS:1", "@dragonS:2"], hangRaise: ["Dead Hang", "Hollow Hold", "Crunches"], muscleup: ["@pullL:5", "@dipsL:3", "@muscleup:0"],
-  pistol: ["Kniebeugen (Körpergewicht)", "Bulgarian Split Squats", "@pistolS:0"], australian: ["Dead Hang", "Scapula Pull-ups"], scap: ["Dead Hang"],
-  abwheel: ["Plank", "Hollow Hold"], nordic: ["Glute Bridge", "Hyperextension"], hollow: ["Plank", "Crunches"],
+  pullup: ["Dead Hang", "Australian Pull-ups", "@pullL:3", "@pullL:4"], chinup: ["Dead Hang", "Australian Pull-ups", "@pullL:3", "@pullL:4"],
+  dips: ["@dipsL:0", "@dipsL:2", "@dipsL:3"], muscleup: ["@muscleup:0", "@muscleup:1", "@muscleup:2"], abwheel: ["Ab Wheel kniend", "Plank"],
 };
 const gdAnimDiv = (key, tool, M) => { const T = GD_T[key], vb = gdVB(T.frames || [T.A, T.B]);
   return `<div class="gd-anim" data-gd="${key}" data-tool="${tool || ""}" data-mp="${M.p.join(" ")}" data-ms="${M.s.join(" ")}" data-vb="${vb}">${gdBox(gdFig(T.A, gdPropsOf(T, tool), M), "gd-big", vb)}</div>`; };
@@ -12640,8 +12745,8 @@ function gdHTML(name, compact = false) {
   if (g.skill) { const S = g.S, M = gdMus(S.n, S.mus), last = S.steps.length - 1;
     return `<div class="gd" data-gdskill="${g.skill}"><div class="gd-stage">${gdAnimDiv(`sk:${g.skill}:${last}`, "", M)}<span class="gd-tag">Ziel: ${esc(S.steps[last].n)}</span></div>
       <p class="gd-intro">${S.intro}</p>
-      ${gdPrepHTML(g.skill, S)}
-      <div class="gd-sec"><h4><i>2</i>Stufen – Schritt für Schritt</h4><p class="gd-wayhint">Erst weiter, wenn die aktuelle Stufe sauber klappt.</p>
+      ${GD_HARD.includes(g.skill) ? gdPrepHTML(g.skill, S) : ""}
+      <div class="gd-sec"><h4>${GD_HARD.includes(g.skill) ? "<i>2</i>" : ""}Stufen – Schritt für Schritt</h4><p class="gd-wayhint">Erst weiter, wenn die aktuelle Stufe sauber klappt.</p>
         <div class="gd-grid">${S.steps.map((st, i) => gdCard(gdAnimDiv(`sk:${g.skill}:${i}`, "", M), `${i + 1} · ${esc(st.n)}`, "", esc(st.t))).join("")}</div></div>
       ${gdChips(M)}</div>`; }
   const T = g.T, props = gdPropsOf(T, g.tool), [steps, tip] = g.txt || [[], ""], M = gdMus(name, T.mus), vb = gdVB(T.frames || [T.A, T.B]);
@@ -12651,12 +12756,11 @@ function gdHTML(name, compact = false) {
     : `<div class="gd-grid">${gdCard(pic(T.A, T.B), "1 · Start", "", esc(steps[0] || ""), 'data-ph="a"')}${gdCard(pic(T.B, T.A), "2 · Bewegung", "", esc((steps.length >= 3 ? steps[1] : steps[steps.length - 1]) || ""), 'data-ph="b"')}</div>
        ${steps.length >= 3 ? `<p class="gd-s3"><b>3 ·</b> ${esc(steps[2])}</p>` : ""}`;
   const easy = GD_EASY[g.key];
-  const learn = easy ? `<div class="gd-grid">${easy.map(x => gdItemCard(x)).join("")}</div>`
-    : `<p class="gd-s3">${T.loop || T.frames ? "Locker starten: 15–20 Minuten in einem Tempo, bei dem du dich noch unterhalten kannst. Jede Woche ein paar Minuten mehr." : T.hold ? "Mit 3 × 15–20 s starten und jede Woche etwa 5 s länger halten." : "Mit einem Gewicht starten, das 12–15 saubere Wiederholungen erlaubt. Erst steigern, wenn alle Sätze sauber klappen – lieber leichter und sauber als schwer und schief."}</p>`;
-  return `<div class="gd"><div class="gd-stage">${gdAnimDiv(g.key, g.tool, M)}${gdGrip(name)}${T.hold ? `<span class="gd-tag">Halten</span>` : ""}</div>
+  const learn = easy ? `<div class="gd-grid">${easy.map(x => gdItemCard(x)).join("")}</div>` : "";
+  return `<div class="gd"><div class="gd-stage">${gdAnimDiv(g.key, g.tool, M)}${T.hold ? `<span class="gd-tag">Halten</span>` : ""}</div>${gdGrip(name)}
     <div class="gd-sec"><h4>So geht's richtig</h4>${how}</div>
     ${tip ? `<p class="gd-tip"><b>⚠️ Darauf achten:</b> ${esc(tip)}</p>` : ""}
-    <div class="gd-sec"><h4>So lernst du es</h4>${easy ? `<p class="gd-wayhint">Leichtere Varianten zum Herantasten – von oben nach unten.</p>` : ""}${learn}</div>
+    ${easy ? `<div class="gd-sec"><h4>Vorübungen</h4><p class="gd-wayhint">Leichtere Varianten zum Herantasten – von oben nach unten.</p>${learn}</div>` : ""}
     ${gdChips(M)}</div>`;
 }
 // Animation: Start → Ende → Start, sanft; Halte-Übungen „atmen“ nur leicht; Laufen/Rad im Kreis
@@ -12664,7 +12768,7 @@ let gdRaf = 0, gdLast = 0;
 const gdBackOut = x => { const c = 1.25; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const gdEase = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 function gdTick(ts) { gdRaf = 0; const els = [...document.querySelectorAll(".gd-anim[data-gd]")].filter(e => e.isConnected && e.offsetParent); if (!els.length) return;
-  if (ts - gdLast > 33) { gdLast = ts; const vh = innerHeight;
+  if (ts - gdLast > 30) { gdLast = ts; const vh = innerHeight;
     els.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -20 || r.top > vh + 20 || !r.width) return;
       const T = GD_T[el.dataset.gd]; if (!T) return; const M = { p: (el.dataset.mp || "").split(" ").filter(Boolean), s: (el.dataset.ms || "").split(" ").filter(Boolean) };
       let P, G, gl, ph = 0;
@@ -12675,8 +12779,8 @@ function gdTick(ts) { gdRaf = 0; const els = [...document.querySelectorAll(".gd-
         else k = ph < .1 ? 0 : ph < .38 ? gdBackOut((ph - .1) / .28) : ph < .52 ? 1 : 1 - gdEase((ph - .52) / .48);
         P = gdMix(T.A, T.B, k); if (!T.hold && !T.loop) { const w = Math.sin(Math.max(0, Math.min(1, k)) * Math.PI); P.nod = (P.nod || 0) + 3.5 * w; if (!P.sh && typeof P.t === "number" && !T.A.front) P.t += -1.4 * w; }
         G = T.hold ? null : T.loop ? gdMix(T.A, T.B, Math.max(0, k - .25)) : k < .5 ? T.B : T.A; gl = T.hold ? .5 : Math.min(1, Math.max(0, k)); }
-      const big = el.parentElement?.classList.contains("gd-stage"); let trail = "";
-      if (big && !T.hold && !T.frames && !T.loop) { const kk = gdMix(T.A, T.B, 0), d = ph < .52 ? -.05 : .05, k2 = ph < .1 ? 0 : ph < .38 ? gdBackOut(Math.max(0, (ph - .1 + d * .6) / .28)) : ph < .52 ? 1 : 1 - gdEase(Math.min(1, Math.max(0, (ph - .52 - d * 1.2) / .48)));
+      const big = el.parentElement?.classList.contains("gd-stage"), trail = ""; if (!big) { if (ts - (el.__t || 0) < 45) return; el.__t = ts; }
+      if (false) { const kk = 0, d = 0, k2 = ph < .1 ? 0 : ph < .38 ? gdBackOut(Math.max(0, (ph - .1 + d * .6) / .28)) : ph < .52 ? 1 : 1 - gdEase(Math.min(1, Math.max(0, (ph - .52 - d * 1.2) / .48)));
         if ((ph > .1 && ph < .4) || (ph > .52 && ph < .98)) trail = `<g class="gdtrail">${gdFig(gdMix(T.A, T.B, Math.min(1, Math.max(0, k2))), [], M)}</g>`; }
       el.innerHTML = gdBox(gdArrow(T) + (G ? `<g class="gdghost">${gdFig(G, [], M)}</g>` : "") + trail + `<g style="--gl:${gl.toFixed(2)}">${gdFig(P, gdPropsOf(T, el.dataset.tool || T.tool), M)}</g>`, "gd-big", el.dataset.vb);
       if (!T.hold && !T.loop && !T.frames && el.parentElement?.classList.contains("gd-stage")) { const box = el.closest(".gd"), on = ph >= .1 && ph < .52 ? "b" : "a"; box?.querySelectorAll("[data-ph]").forEach(d => d.classList.toggle("on", d.dataset.ph === on)); } }); }
