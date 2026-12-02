@@ -2673,6 +2673,32 @@ html:root.ui3 :focus:not(:focus-visible):not(input):not(textarea) { outline: non
 .gd-simple .mus3 { width: 100%; max-height: 240px; display: block; margin: 0 auto; }
 .t4fl + b .ice, b .ice { font-size: .7em; margin-left: 3px; }
 .switch.five button span { font-size: 10.5px; letter-spacing: 0; white-space: nowrap; }
+
+/* Rang-Entwürfe */
+.rk-sec { margin: 18px 0; } .rk-sec > b { display: block; font-size: 14px; } .rk-sec > small { display: block; font-size: 12px; opacity: .7; margin: 2px 0 8px; }
+.rk-card { padding: 16px; } .rk-ic { display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--accent); flex: none; } .rk-ic svg { width: 100%; height: 100%; }
+.rk-all { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; } .rk-all small { display: block; font-size: 10.5px; opacity: .8; margin-top: 2px; }
+.rk-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; } .rk-head small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.rk-head h3 { margin: 0; font-size: 26px; line-height: 1.05; } .rk-head span { font-size: 13px; opacity: .75; } .rk-head.sm h3 { font-size: 20px; }
+.rk-fb { position: relative; border-radius: 99px; background: var(--border); overflow: hidden; } .rk-fb i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, #000), var(--accent)); }
+.rk-fb::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 4px, rgba(0,0,0,.28) 4px 5px); }
+.rk-next { font-size: 12.5px; margin: 8px 0 12px; opacity: .9; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; } .rk-next .rk-em { vertical-align: middle; }
+.rk-ledger > div { display: grid; grid-template-columns: 22px 1fr 70px 64px; align-items: center; gap: 8px; padding: 7px 0; font-size: 13px; border-top: 1px solid var(--border); }
+.rk-ledger b { text-align: right; } .rk-ledger .cost b { color: #ff6b6b; } .rk-ledger .net { font-weight: 700; } .rk-ledger .net b { font-size: 15px; } .pos { color: #2EE59D; } .neg { color: #ff6b6b; }
+.rk-ladder > div { display: grid; grid-template-columns: 30px 1fr 64px 76px; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; font-size: 13px; } .rk-ladder > div span { text-align: right; opacity: .8; font-variant-numeric: tabular-nums; }
+.rk-ladder .rk-lh { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; opacity: .55; padding-top: 10px; } .rk-ladder .on { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px var(--accent); } .rk-ladder .lock { opacity: .55; }
+.rk-med { text-align: center; } .rk-medw { position: relative; width: 150px; height: 150px; margin: 0 auto; } .rk-medc { position: absolute; inset: 0; display: grid; place-items: center; }
+.rk-med h3 { margin: 6px 0 0; font-size: 24px; } .rk-med > span { font-size: 13px; opacity: .75; } .rk-med .rk-next { justify-content: center; }
+.rk-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .rk-tiles > div { border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: grid; gap: 2px; }
+.rk-tiles small { font-size: 11.5px; opacity: .7; } .rk-tiles b { font-size: 17px; }
+.rk-min small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; } .rk-min h2 { margin: 2px 0 10px; font-size: 34px; }
+.rk-thin { height: 3px; background: var(--border); border-radius: 3px; } .rk-thin i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.rk-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; } .rk-chips span { font-size: 12px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); }
+.rk-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; } .rk-strip > div { flex: none; text-align: center; width: 58px; } .rk-strip small { display: block; font-size: 10px; opacity: .8; }
+.rk-strip .lock { opacity: .4; } .rk-strip .on small { color: var(--accent); font-weight: 700; }
+.rk-body { max-width: 260px; margin: 0 auto; } .rk-body .mus3 { width: 100%; }
+.rk-sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; } .rk-sw button { display: grid; justify-items: center; gap: 3px; font-size: 10.5px; padding: 8px 2px; white-space: nowrap; }
+.rk-sw button.on .rk-ic { color: inherit; }
 </style>
 </head>
 <body>
@@ -4329,6 +4355,7 @@ function uiSwitchHTML(th) {
     <button class="${v === "v3" ? "on" : ""}" data-v2a="ui" data-v="v3"><div class="pv v3"><i></i><b>MO</b><em></em></div><b class="t">Version 1</b><small>Standard · für alle</small></button>
     <button class="${v === "v1" ? "on" : ""} ${can1 ? "" : "lock"}" data-v2a="ui" data-v="v1"><div class="pv v1"><b></b><i style="top:50px"></i><i style="top:30px;left:50px"></i>${can1 ? "" : `<span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`}</div><b class="t">Klassik</b><small>${can1 ? (adm && !open1 ? "Tierwelten · nur für dich" : "Tierwelten & Rang-Designs") : "🔒 Noch gesperrt"}</small></button>
     <button class="lock soon" data-v2a="soon"><div class="pv v4"><i></i><i></i><i></i><span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></div><b class="t">Version 2</b><small>🔒 In Arbeit · bald</small></button></div>
+    ${adm ? `<button class="btn block uiv-adm" data-rklab="1" style="margin-bottom:8px">🧪 Rang-Entwürfe ansehen</button>` : ""}
     ${adm ? `<button class="btn block uiv-adm" data-v2a="gddev" style="margin-bottom:8px">${gdDev() ? "🧪 Übungs-Animationen ausblenden" : "🧪 Übungs-Animationen anzeigen (Entwicklung)"}</button>` : ""}
     ${adm ? `<button class="btn block uiv-adm" data-v2a="v1open">${open1 ? "Klassik wieder sperren" : "Klassik für alle freischalten"}</button><small class="muted" style="display:block;margin-top:6px;font-size:11.5px">Nur du als Admin siehst diesen Knopf.</small>` : ""}`;
 }
@@ -5228,6 +5255,7 @@ function w3AddSet(ex, m, reps, extra = null) {
   if (ei < ex.sets.length) { ex.sets[ei] = { ...ns, ...(ex.sets[ei]._ph ? { _ph: ex.sets[ei]._ph } : {}) }; nr = ei + 1; } else { ex.sets.push(ns); nr = ex.sets.length; }
   W3.si = extra ? w3SiDef(ex) : ei + 1;
   saveWorkout(false); pgBeep(1046, 90); pgBuzz(30);
+  { const xi = (S.workout?.exercises || []).indexOf(ex); if (xi >= 0) setTimeout(() => checkPR(xi), 350); }
   toast(extra ? `✓ Satz ${nr}: ${ns.reps ? ns.reps + " Wdh." : fmtSec(ns.sec)} in ${fmtMs((extra.dur || 0) * 1000, false)} gespeichert` : `✓ Satz ${nr} gespeichert`);
   w3Load(ex);
   if (!extra && tbLogSaved()) { W3T.cnt = 0; w3TSave(); w3Render(); return; }
@@ -6269,7 +6297,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1796242739";
+const APP_VER = "1796247186";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -7018,6 +7046,7 @@ function rankCard() {
       <div><span>Kosten</span><b class="neg">−${f1(st.cost)}</b></div>
     </div>
     ${chartPts.length > 1 ? lineChart([{ color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#FFC400", label: false, pts: chartPts.map(p => ({ ...p, tip: `${dShort(p.x)}: ${fmtN(p.y, 0)} RP · ${RANKS[p.t ?? rankOf(p.y)].n}` })) }], { dec: 0, height: 130 }) : ""}
+    ${APP.admin ? `<button class="btn block" data-rklab="1" style="margin:10px 0 4px">🧪 Rang-Entwürfe ansehen (nur Admin)</button>` : ""}
     <details class="rank-ladder"><summary>Alle Ränge & Regeln</summary>
       <div class="note" style="margin:6px 0 10px">Pro Tag: bis zu ${GAIN.quota} RP für deine Tagesquote (für alle gleich – volle Punkte ab ${RANK_MIN_TASKS} Aufgaben, mehr Aufgaben bringen nicht mehr Punkte), ${GAIN.train} RP für ein vollständig eingetragenes Training (an Ruhetagen automatisch), ${GAIN.pr} RP bei einer Bestleistung. Jeder Rang kostet täglich RP – je höher, desto mehr. Bist du nicht konstant dabei, rutschst du Stufe für Stufe ab. Nach einem Aufstieg hast du einen Puffer in Höhe der Tageskosten – erst wenn du darunter fällst, steigst du ab. Die Abstände werden nach oben immer größer.</div>
       ${RANKS.map((x, i) => `<div class="rl ${i === st.tier ? "on" : ""} ${x.god ? "godrow" : ""}"><span>${rIco(x)}</span><b>${x.n}</b><small>ab ${fmtN(x.min, 0)} RP</small><small>−${String(x.cost).replace(".", ",")}/Tag</small></div>`).slice().reverse().join("")}
@@ -7025,6 +7054,81 @@ function rankCard() {
   </div>`;
 }
 
+
+/* ===================== Rang-Entwürfe (nur Admin) ===================== */
+let RK_UID = 0;
+const rkHex = (h, f) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))); return "#" + c.map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join(""); };
+// Rang-Emblem im Stil der Muskelfiguren: Metallverlauf + feine Fasern + Rangstufe
+function rkEm(i, sz = 48) {
+  const r = RANKS[i], id = "rk" + (++RK_UID), c = r.god ? "#FFD84D" : r.c, grp = i < 3 ? 0 : i < 5 ? 1 : i < 8 ? 2 : i < 10 ? 3 : 4;
+  const shapes = [
+    "M24 3L42 9V24C42 35 34 42 24 46C14 42 6 35 6 24V9Z",
+    "M24 3L42 13.5V34.5L24 45L6 34.5V13.5Z",
+    "M24 4L38 9V23C38 33 32 40 24 44C16 40 10 33 10 23V9Z",
+    "M24 2L29.6 16.6L45 17.6L33 27.4L37 42.6L24 34.2L11 42.6L15 27.4L3 17.6L18.4 16.6Z",
+    "M24 2L44 14V34L24 46L4 34V14Z"];
+  const d = shapes[grp];
+  const glyph = [
+    `<path d="M16 21L24 27L32 21M16 28L24 34L32 28" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    `<path d="M24 14L32 22L24 34L16 22Z M16 22H32 M24 14V34" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.8" stroke-linejoin="round"/>`,
+    `<path d="M24 15L27 22L34 22.6L28.6 27L30.4 34L24 30.2L17.6 34L19.4 27L14 22.6L21 22Z" fill="#fff" fill-opacity=".9"/>`,
+    `<circle cx="24" cy="25" r="5.2" fill="#fff" fill-opacity=".9"/>`,
+    `<path d="M27 10L15 27H23L20 39L33 21H25Z" fill="#fff"/>`][grp];
+  const wings = grp === 2 ? `<path d="M10 14C3 16 1 24 4 30C6 26 8 24 10 23ZM38 14C45 16 47 24 44 30C42 26 40 24 38 23Z" fill="url(#${id}g)" opacity=".8"/>` : "";
+  const pips = grp < 3 ? [...Array(i % (grp === 0 ? 3 : grp === 1 ? 2 : 3) + 1)].map((_, k, a) => `<circle cx="${24 + (k - (a.length - 1) / 2) * 5}" cy="40" r="1.5" fill="#fff" fill-opacity=".85"/>`).join("") : "";
+  return `<svg class="rk-em" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><defs>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${rkHex(c, .45)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${rkHex(c, -.55)}"/></linearGradient>
+    <clipPath id="${id}c"><path d="${d}"/></clipPath></defs>${wings}
+    <path d="${d}" fill="url(#${id}g)" stroke="${rkHex(c, -.65)}" stroke-width="1.2"/>
+    <g clip-path="url(#${id}c)" stroke="#fff" stroke-opacity=".13" stroke-width=".8">${[...Array(14)].map((_, k) => `<path d="M${-10 + k * 5} 50L${10 + k * 5} -2"/>`).join("")}</g>
+    <path d="${d}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".8" transform="translate(24 24) scale(.86) translate(-24 -24)"/>${glyph}${pips}</svg>`;
+}
+const RK_I = {
+  quota: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>`,
+  train: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>`,
+  pr: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>`,
+  cost: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.4-5 .4 1.6 1.2 2.4 2.1 2.8C11 8.2 11.4 5.4 12 3z"/></svg>`,
+};
+function rankLab() {
+  const st = rankState(), r = RANKS[st.tier], nx = st.next, t = st.today, f1 = v => fmtN(v, 1), f0 = v => fmtN(v, 0);
+  const pct = nx ? Math.max(0, Math.min(100, (st.rp - r.min) / (nx.min - r.min) * 100)) : 100, net = t.total - st.cost;
+  const toNext = nx ? `Noch <b>${f0(nx.min - st.rp)} RP</b> bis ${rkEm(st.tier + 1, 16)} <b>${nx.n}</b>` : `<b>Höchster Rang – halte ihn!</b>`;
+  const gains = [["quota", "Aufgaben-Quote", t.quota, GAIN.quota], ["train", t.rest ? "Ruhetag" : "Training", t.train, GAIN.train], ["pr", "Neuer Rekord", t.pr, GAIN.pr]];
+  const fiberBar = (p, h = 12) => `<div class="rk-fb" style="height:${h}px"><i style="width:${p}%"></i></div>`;
+  const ledger = `<div class="rk-ledger">${gains.map(([k, l, v, mx]) => `<div><span class="rk-ic">${RK_I[k]}</span><span>${l}</span>${fiberBar(v / mx * 100, 6)}<b>+${f1(v)}</b></div>`).join("")}
+      <div class="cost"><span class="rk-ic">${RK_I.cost}</span><span>Tageskosten ${r.n}</span><i></i><b>−${f1(st.cost)}</b></div>
+      <div class="net"><span></span><span>Bilanz heute</span><i></i><b class="${net >= 0 ? "pos" : "neg"}">${net >= 0 ? "+" : "−"}${f1(Math.abs(net))} RP</b></div></div>`;
+  const ladder = (compact) => `<div class="rk-ladder ${compact ? "c" : ""}"><div class="rk-lh"><span></span><span>Rang</span><span>ab</span><span>kostet/Tag</span></div>${RANKS.map((x, i) => `<div class="${i === st.tier ? "on" : i > st.tier ? "lock" : ""}">${rkEm(i, compact ? 22 : 28)}<b>${x.n}</b><span>${f0(x.min)} RP</span><span>${String(x.cost).replace(".", ",")} RP</span></div>`).reverse().join("")}</div>`;
+  const ring = (p, sz = 150) => { const R = 62, C = 2 * Math.PI * R; return `<svg class="rk-ring" width="${sz}" height="${sz}" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--border)" stroke-width="9"/>
+    <circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C * p / 100} ${C}" transform="rotate(-90 75 75)"/>
+    <circle cx="75" cy="75" r="${R}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="9" stroke-dasharray="1 3" transform="rotate(-90 75 75)"/></svg>`; };
+  const tiles = `<div class="rk-tiles"><div><span class="rk-ic">${RK_I.quota}</span><small>Heute verdient</small><b>+${f1(t.total)} RP</b></div><div><span class="rk-ic">${RK_I.cost}</span><small>Tageskosten</small><b>−${f1(st.cost)} RP</b></div>
+      <div><span class="rk-ic">${RK_I.train}</span><small>Bilanz heute</small><b class="${net >= 0 ? "pos" : "neg"}">${net >= 0 ? "+" : "−"}${f1(Math.abs(net))} RP</b></div><div>${nx ? rkEm(st.tier + 1, 22) : ""}<small>${nx ? "Bis " + nx.n : "Rang"}</small><b>${nx ? f0(nx.min - st.rp) + " RP" : "Max"}</b></div></div>`;
+  const keys = Object.keys(MUS_N), fill = Math.round(pct / 100 * keys.length);
+  const V = [
+    ["Faser", "Großes Emblem, Fortschritt als Muskelfaser-Balken, Tagesbilanz als klare Rechnung.",
+      `<div class="rk-head">${rkEm(st.tier, 72)}<div><small>Dein Rang</small><h3>${r.n}</h3><span>${f0(st.rp)} RP</span></div></div>${fiberBar(pct)}<div class="rk-next">${toNext}</div>${ledger}`],
+    ["Leiter", "Alle Ränge untereinander – du siehst sofort, wo du stehst und was jeder Rang pro Tag kostet.",
+      `<div class="rk-head sm">${rkEm(st.tier, 44)}<div><h3>${r.n}</h3><span>${f0(st.rp)} RP · ${pct.toFixed(0)} % zum nächsten Rang</span></div></div>${fiberBar(pct, 8)}${ladder(false)}`],
+    ["Medaillon", "Emblem im Fortschrittsring, darunter vier klare Kacheln.",
+      `<div class="rk-med"><div class="rk-medw">${ring(pct)}<div class="rk-medc">${rkEm(st.tier, 76)}</div></div><h3>${r.n}</h3><span>${f0(st.rp)} RP</span><div class="rk-next">${toNext}</div></div>${tiles}`],
+    ["Schlicht", "Viel Ruhe, wenig Farbe: großer Name, dünne Linie, Ränge als Leiste zum Wischen.",
+      `<div class="rk-min"><small>Dein Rang</small><h2>${r.n}</h2><div class="rk-thin"><i style="width:${pct}%"></i></div><div class="rk-next">${toNext}</div>
+        <div class="rk-chips"><span>Heute +${f1(t.total)}</span><span>Kosten −${f1(st.cost)}</span><span class="${net >= 0 ? "pos" : "neg"}">Bilanz ${net >= 0 ? "+" : "−"}${f1(Math.abs(net))}</span></div>
+        <div class="rk-strip">${RANKS.map((x, i) => `<div class="${i === st.tier ? "on" : i > st.tier ? "lock" : ""}">${rkEm(i, 34)}<small>${x.n}</small></div>`).join("")}</div></div>`],
+    ["Körper", "Die Muskelfigur füllt sich mit jedem RP bis zum nächsten Rang – passend zur Muskelkarte.",
+      `<div class="rk-head sm">${rkEm(st.tier, 44)}<div><h3>${r.n}</h3><span>${f0(st.rp)} RP</span></div></div><div class="rk-body">${musSVG({ p: keys.slice(0, fill), s: keys.slice(fill, fill + 2) }, { labels: false })}</div><div class="rk-next" style="text-align:center">${toNext}</div>${ledger}`],
+  ];
+  const tabs = `<div class="rk-sec"><b>Einheitliche Leiste oben</b><small>Aktiver Knopf überall gleich gefüllt – wie bei To-Do und Notizen.</small>
+    <div class="switch rk-sw">${[["Rang", RK_I.pr], ["Erfolge", RK_I.quota], ["Bestwerte", RK_I.pr], ["Analyse", RK_I.train], ["Freunde", RK_I.quota]].map(([n, ic], i) => `<button class="${i === 0 ? "on" : ""}"><span class="rk-ic">${ic}</span>${n}</button>`).join("")}</div></div>`;
+  return `<div class="rk-lab"><p class="muted" style="font-size:12.5px;margin:0 0 10px">Nur du siehst diese Entwürfe. Alle zeigen deine echten Daten. Sag mir einfach die Nummer, die dir am besten gefällt.</p>${tabs}
+    <div class="rk-sec"><b>Neue Rang-Embleme</b><small>Gleicher Stil für alle Ränge: Metall, feine Fasern, Stufen-Punkte.</small><div class="rk-all">${RANKS.map((x, i) => `<div>${rkEm(i, 40)}<small>${x.n}</small></div>`).join("")}</div></div>
+    ${V.map(([n, d, h], i) => `<div class="rk-sec"><b>Entwurf ${i + 1} · ${n}</b><small>${d}</small><div class="card rk-card">${h}</div></div>`).join("")}</div>`;
+}
+function openRankLab() { if (!APP.admin) return;
+  $("#sheetInner").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:16px">🧪 Rang-Entwürfe</b><button class="mini" data-action="closesheet">${ICON.x}</button></div>${rankLab()}`;
+  showSheet(true); $("#sheetInner").scrollTop = 0; }
+document.addEventListener("click", e => { if (e.target.closest?.("[data-rklab]")) { e.stopImmediatePropagation(); openRankLab(); } }, true);
 // Animation: Pokal-Banner + Konfetti
 function celebrate(title, text) {
   document.querySelectorAll(".pr-banner, .confetti").forEach(x => x.remove());
