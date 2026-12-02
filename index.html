@@ -2666,6 +2666,13 @@ html:root.ui3 :focus:not(:focus-visible):not(input):not(textarea) { outline: non
 .gd-griptxt { margin: 8px 2px 0; font-size: 12.5px; opacity: .85; } .gd-griptxt b { color: var(--accent); }
 .sheet .inner, #w3 .gw-b { overscroll-behavior: contain; }
 .sheet { transition: transform .22s ease; } .sheet.drag { transition: none; }
+
+/* Runde 12 */
+.t3week.card { margin: 16px 0 4px; padding: 12px; } .t3week .cal .c { height: 46px; font-weight: 400; } .t3week .cal .wd { font-size: inherit; letter-spacing: 0; text-transform: none; }
+#view-todo .todo { min-height: 64px; padding: 6px 4px 6px 14px; } #view-todo .todo .ttext { font-size: 15px; font-weight: 600; }
+.gd-simple .mus3 { width: 100%; max-height: 240px; display: block; margin: 0 auto; }
+.t4fl + b .ice, b .ice { font-size: .7em; margin-left: 3px; }
+.switch.five button span { font-size: 10.5px; letter-spacing: 0; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -3047,12 +3054,18 @@ const dayInfo = k => {
   const count = d?.count ?? 0;
   return { count, total, complete: !!d?.complete };
 };
-function streak() {
-  let k = todayKey(), n = 0;
+// Serie: voll erledigte Tage zählen. Ein teilweise erledigter Tag friert die Serie ein (❄️ – sie zählt nicht weiter, geht aber nicht verloren).
+// Sie bricht erst an einem Tag, an dem gar nichts erledigt wurde.
+function streakInfo() {
+  const keys = Object.keys(S.days || {}).sort(), first = keys[0] || todayKey(); let k = todayKey(), n = 0, ice = false, last = null;
   if (!dayInfo(k).complete) k = keyOf(addDays(fromKey(k), -1));
-  while (dayInfo(k).complete) { n++; k = keyOf(addDays(fromKey(k), -1)); }
-  return n;
-}
+  for (let i = 0; i < 3660 && k >= first; i++) { const d = dayInfo(k);
+    if (d.complete) { n++; if (last === null) last = "full"; }
+    else if (d.count > 0 || d.total === 0) { if (last === null) { last = "ice"; ice = true; } }
+    else break;
+    k = keyOf(addDays(fromKey(k), -1)); }
+  return { n, ice }; }
+function streak() { return streakInfo().n; }
 
 /* ===================== START ===================== */
 function renderStartV1() {
@@ -3097,7 +3110,7 @@ function renderStartV1() {
         <div class="hero-text">
           <div class="big">${cnt === tasks.length ? "Quote erfüllt 🔥" : `Noch ${tasks.length - cnt} offen`}</div>
           <div class="stats">
-            <span class="chip streak-chip">${FLAME} ${streak()} Tage Serie</span>
+            <span class="chip streak-chip">${FLAME} ${streak()} Tage Serie${streakInfo().ice ? " ❄️" : ""}</span>
             <span class="chip accent">${esc(plan.name)}</span>
             ${S.allWo && S.daysFull ? (() => { const r = RANKS[rankState().tier]; return `<button class="chip" data-action="gorank" style="border-color:${r.god ? "#FF4FA3" : r.c}">${rIco(r)} <span class="${r.god ? "god-text" : ""}">${r.n}</span></button>`; })() : ""}
             ${openTodos ? `<button class="chip" data-action="gotodo">📝 ${openTodos} To-Do${openTodos > 1 ? "s" : ""}</button>` : ""}
@@ -3566,7 +3579,7 @@ function renderPerf() {
   const TITLES = { stats: "Deine Entwicklung", rank: "Dein Rang", awards: "Deine Erfolge", records: "Deine Bestwerte", friends: "Deine Freunde" };
   const pb = (v, l) => `<button class="${view === v ? "on" : ""}" data-action="pview" data-v="${v}">${l}</button>`;
   let html = `<header class="top"><div><div class="eyebrow">Leistung</div><h1>${TITLES[view] || TITLES.stats}</h1></div></header>
-    <div class="switch four five">${pb("rank", "⚡<span>Rang</span>")}${pb("awards", "🏅<span>Erfolge</span>")}${pb("records", "🏆<span>Bestwerte</span>")}${pb("stats", "📈<span>Auswertung</span>")}${pb("friends", "🤝<span>Freunde</span>")}</div>`;
+    <div class="switch four five">${pb("rank", "⚡<span>Rang</span>")}${pb("awards", "🏅<span>Erfolge</span>")}${pb("records", "🏆<span>Bestwerte</span>")}${pb("stats", "📈<span>Analyse</span>")}${pb("friends", "🤝<span>Freunde</span>")}</div>`;
   if (!all) { v.innerHTML = html + `<div class="card empty perf-card">Lade Daten …</div>`; return; }
   publishProfile(); setTimeout(frBadge, 0);
   if (view === "rank") { v.innerHTML = html + rankCard(); return; }
@@ -4316,6 +4329,7 @@ function uiSwitchHTML(th) {
     <button class="${v === "v3" ? "on" : ""}" data-v2a="ui" data-v="v3"><div class="pv v3"><i></i><b>MO</b><em></em></div><b class="t">Version 1</b><small>Standard · für alle</small></button>
     <button class="${v === "v1" ? "on" : ""} ${can1 ? "" : "lock"}" data-v2a="ui" data-v="v1"><div class="pv v1"><b></b><i style="top:50px"></i><i style="top:30px;left:50px"></i>${can1 ? "" : `<span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`}</div><b class="t">Klassik</b><small>${can1 ? (adm && !open1 ? "Tierwelten · nur für dich" : "Tierwelten & Rang-Designs") : "🔒 Noch gesperrt"}</small></button>
     <button class="lock soon" data-v2a="soon"><div class="pv v4"><i></i><i></i><i></i><span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></div><b class="t">Version 2</b><small>🔒 In Arbeit · bald</small></button></div>
+    ${adm ? `<button class="btn block uiv-adm" data-v2a="gddev" style="margin-bottom:8px">${gdDev() ? "🧪 Übungs-Animationen ausblenden" : "🧪 Übungs-Animationen anzeigen (Entwicklung)"}</button>` : ""}
     ${adm ? `<button class="btn block uiv-adm" data-v2a="v1open">${open1 ? "Klassik wieder sperren" : "Klassik für alle freischalten"}</button><small class="muted" style="display:block;margin-top:6px;font-size:11.5px">Nur du als Admin siehst diesen Knopf.</small>` : ""}`;
 }
 function v2PrefsHTML(th) {
@@ -4383,6 +4397,7 @@ document.addEventListener("click", e => {
   const a = el.dataset.v2a, th = curTheme();
   if (a === "soon") { toast("🔒 Version 2 ist noch in Arbeit – bald verfügbar"); return; }
   if (a === "v1open") { appSetCfg({ v1Open: !APP.cfg.v1Open }); return; }
+  if (a === "gddev") { if (!APP.admin) return; const on = !gdDev(); try { localStorage.setItem("gd-dev", on ? "1" : "0"); } catch {} toast(on ? "🧪 Übungs-Animationen an (nur bei dir)" : "Übungs-Animationen aus"); v2Reprefs(); return; }
   if (a === "aiurl") { const u = ($("#aiUrlIn")?.value || "").trim(); if (u && !/^https:\/\//.test(u)) { toast("Die Adresse muss mit https:// beginnen"); return; } appSetCfg({ aiUrl: u || null }); return; }
   if (a === "ui") { const cur = th.ui === "v1" ? "v1" : "v3"; if (cur === el.dataset.v) return;
     if (el.dataset.v === "v1" && !APP.admin && !APP.cfg.v1Open) { toast("🔒 Klassik ist noch gesperrt – bald verfügbar"); return; }
@@ -4747,7 +4762,7 @@ function v3TodayHTML() {
   const pct = tasks.length ? Math.round(cnt / tasks.length * 100) : 0, plan = planFor(appNow().getDay()), rk = S.allWo && S.daysFull ? RANKS[rankState().tier] : null;
   const monday = addDays(now, -((appNow().getDay() + 6) % 7)), openTodos = todosForToday().filter(t => !t.done).length;
   const week = [...Array(7)].map((_, i) => { const d = addDays(monday, i), dk = keyOf(d), inf = dayInfo(dk), fut = dk > k;
-    const cls = [inf.complete ? "full" : inf.count > 0 ? "part" : "", fut ? "future" : "", dk === k ? "today" : ""].join(" ");
+    const cls = [inf.complete ? "full" : inf.count > 0 ? "part" : "", fut ? "future" : "", dk === k ? "today sel" : ""].join(" ");
     const bar = !inf.complete && inf.count > 0 ? `<span class="bar"><i style="width:${(inf.count / inf.total) * 100}%"></i></span>` : "";
     return `<div class="c ${cls}">${d.getDate()}${bar}</div>`; }).join("");
   const openT = tasks.filter(t => !done[t.key]), doneT = tasks.filter(t => done[t.key]);
@@ -4760,14 +4775,14 @@ function v3TodayHTML() {
         <div class="t4txt"><small>Tagesfortschritt</small><b>${cnt}<span> von ${tasks.length}</span></b><em>${left ? `Noch ${left} ${left === 1 ? "Aufgabe" : "Aufgaben"} offen` : "Tagesquote erfüllt ✓"}</em></div>
       </div>
       <div class="t4stats">
-        <div><i class="t4fl">${typeof PF_I !== "undefined" ? PF_I.fire : FLAME}</i><b>${streak()}</b><small>Tage Serie</small></div>
+        <div><i class="t4fl">${typeof PF_I !== "undefined" ? PF_I.fire : FLAME}</i><b>${streak()}${streakInfo().ice ? `<span class="ice" title="Serie eingefroren – gestern nur teilweise erledigt">❄️</span>` : ""}</b><small>${streakInfo().ice ? "Serie eingefroren" : "Tage Serie"}</small></div>
         <div><i>${typeof peIco === "function" ? peIco(actIcon(plan.name, plan.type)) : "🏋️"}</i><b>${esc(plan.name)}</b><small>Training</small></div>
         ${rk ? `<button data-action="gorank" style="--rc:${rk.c}"><i class="t4rk">${rIco(rk)}</i><b>${esc(rk.n)}</b><small>Rang</small></button>` : ""}
       </div>
       ${openTodos ? `<button class="t4todo" data-action="gotodo"><span>📝 ${openTodos} offene${openTodos > 1 ? "" : "s"} To-Do${openTodos > 1 ? "s" : ""}</span><em>›</em></button>` : ""}
     </div>
     ${foodMini(k)}
-    <div class="t3week"><div class="cal">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<div class="wd">${w}</div>`).join("")}${week}</div></div>
+    <div class="card t3week"><div class="cal">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<div class="wd">${w}</div>`).join("")}${week}</div></div>
     ${notif}
     <h2>Offen${openT.length ? ` · ${openT.length}` : ""}</h2>
     <div class="tasks">${openT.length ? openT.map(t => taskHTML(t, false, k, true)).join("") : `<div class="t3empty">Alles erledigt – stark!</div>`}</div>
@@ -6254,7 +6269,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1796158468";
+const APP_VER = "1796242739";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -12739,7 +12754,17 @@ const GD_PREP = {
 function gdPrepHTML(key, S) { const L = GD_PREP[key] || S.basics.map(n => [n, "", ""]);
   return `<div class="gd-sec"><h4><i>1</i>Vorübungen – erst die Grundlagen</h4><p class="gd-wayhint">Ein paar Wochen trainieren, bis du die Ziele schaffst – dann mit Stufe 1 starten.</p>
     <div class="gd-grid">${L.map(([n, z, t, st]) => (n[0] === "@" ? gdItemCard(n, z, t) : gdItemCard(st != null && GD_SKILL[gdResolve(n)?.skill] ? `@${gdResolve(n).skill}:${st}` : n, z, t).replace(/<b>[^<]*<\/b>/, `<b>${esc(n)}</b>`))).join("")}</div></div>`; }
+const gdDev = () => { try { return !!(typeof APP !== "undefined" && APP.admin) && localStorage.getItem("gd-dev") === "1"; } catch { return false; } };
+function gdSimple(name) {
+  const g = gdResolve(name); let m = musOf(name, "");
+  if (!m.p.length && !m.s.length) m = g?.skill ? gdMus(g.S.n, g.S.mus) : g?.T ? gdMus(name, g.T.mus) : m;
+  let txt = "";
+  if (g?.skill) txt = `<p class="gd-intro">${g.S.intro}</p><ol class="gd-steps">${g.S.steps.map(st => `<li><b>${esc(st.n)}</b> – ${esc(st.t)}</li>`).join("")}</ol>`;
+  else if (g?.txt) { const [steps, tip] = g.txt; txt = `<ol class="gd-steps">${steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>${tip ? `<p class="gd-tip"><b>⚠️ Darauf achten:</b> ${esc(tip)}</p>` : ""}`; }
+  return `<div class="gd gd-simple">${musSVG(m)}${musLegend(m)}${gdGrip(name)}<div class="gd-sec"><h4>So geht's</h4>${txt || `<p class="gd-s3">Für diese Übung gibt es noch keine Beschreibung.</p>`}</div></div>`;
+}
 function gdHTML(name, compact = false) {
+  if (!gdDev()) return gdSimple(name);
   const g = gdResolve(name);
   if (!g) return `<div class="gd gd-none">Für „${esc(name)}“ gibt es noch keine Anleitung mit Bild.</div>`;
   if (g.skill) { const S = g.S, M = gdMus(S.n, S.mus), last = S.steps.length - 1;
