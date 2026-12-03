@@ -2734,10 +2734,107 @@ html:root.ui3 :focus:not(:focus-visible):not(input):not(textarea) { outline: non
 .rk3-fr { gap: 8px !important; } .rk3-fr span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 5px; border-radius: 99px; border: 1px solid var(--border); font-size: 12px; }
 
 .rks { display: inline-block; width: var(--s); height: var(--s); vertical-align: middle; flex: none; } .rks svg { display: block; overflow: visible; }
-.rks .pf-spin { transform-box: view-box; transform-origin: 50px 50px; animation: tSpin 26s linear infinite; } .rks .pf-spin.f { animation-duration: 9s; }
-.rks .pf-orbit { animation: tSpin 6s linear infinite; } .rks .rks-sh { animation: rksSh 4.5s ease-in-out infinite; } @keyframes rksSh { 0% { transform: translateX(0); } 45%, 100% { transform: translateX(150px); } } .rks .pf-pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: tGlow 2.4s ease-in-out infinite alternate; }
-.rks .pf-tw { transform-box: fill-box; transform-origin: 50% 50%; animation: tStar 2.4s ease-in-out infinite; }
+.rks:not(.rkf) .pf-spin { transform-box: view-box; transform-origin: 50px 50px; animation: tSpin 26s linear infinite; } .rks:not(.rkf) .pf-spin.f { animation-duration: 9s; }
+.rks:not(.rkf) .pf-orbit { animation: tSpin 6s linear infinite; } .rks .rks-sh { animation: rksSh 4.5s ease-in-out infinite; } @keyframes rksSh { 0% { transform: translateX(0); } 45%, 100% { transform: translateX(150px); } } .rks:not(.rkf) .pf-pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: tGlow 2.4s ease-in-out infinite alternate; }
+.rks:not(.rkf) .pf-tw { transform-box: fill-box; transform-origin: 50% 50%; animation: tStar 2.4s ease-in-out infinite; }
 .rks.rkf { position: relative; opacity: 1 !important; padding: 0 !important; } .rks.rkf span { opacity: 1 !important; padding: 0 !important; border: 0 !important; gap: 0 !important; font-size: inherit !important; } .rks.rkf .pav { display: inline-block !important; } .rks.rkf .pav-i { display: grid !important; border-radius: 50% !important; } .rks.rkf > .pav { position: absolute; left: 18.75%; top: 18.75%; margin: 0; }
+
+.switch.tabs3 button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 2px; line-height: 1.1; font-size: 10.5px; white-space: nowrap; }
+.switch.tabs3 button span:not(.rk-ic) { font-size: 10.5px !important; letter-spacing: 0; }
+.switch.three.tabs3 button, .switch.three.tabs3 button span:not(.rk-ic) { font-size: 11.5px !important; }
+html:root.ui3 #view-perf .switch.tabs3 [data-action=pview].on, html:root #view-perf .switch.tabs3 button.on { background: var(--accent) !important; color: var(--accent-ink) !important; box-shadow: none !important; }
+.switch.tabs3 .rk-ic { width: 19px; height: 19px; color: var(--muted); } .switch.tabs3 button.on .rk-ic { color: inherit; }
+.rkg { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; vertical-align: -.2em; color: var(--c); } .rkg svg { width: 100%; height: 100%; fill: currentColor; overflow: visible; }
+.rl-emo .rkg, .rl > span > .rkg { width: 17px; height: 17px; vertical-align: middle; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c) 45%, transparent)); }
+.rkg.disc { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3a3c48, #121318); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); filter: none; } .rkg.disc svg { width: 64%; height: 64%; }
+.rl.rk3l { grid-template-columns: 30px 1fr 96px 70px; gap: 12px; padding: 8px 10px; margin: 2px 0; } .rl.rk3l small { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rl.rk3l.lock .rkg.disc { filter: saturate(.45) brightness(.8); } .rl.rk3l.lock b { opacity: .7; }
+.rk3c .rk3-hero { display: grid; justify-items: center; text-align: center; padding: 4px 0 2px; position: relative; }
+.rk3c .rk3-tro { position: relative; margin: 6px 0 8px; } .rk3c .rk3-hero .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.rk3c .rk3-hero .rank-n { font-size: 30px; font-weight: 800; line-height: 1.1; margin: 2px 0; } .rk3c .rk3-hero .d { font-size: 13px; color: var(--muted); }
+.rk3-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 4px; }
+.rk3-pair > div { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, transparent); border: 1px solid var(--border); min-width: 0; }
+.rk3-pair .pav { margin: 6px 4px 6px 8px; } .rk3-pair span { display: grid; min-width: 0; } .rk3-pair small { font-size: 11px; color: var(--muted); } .rk3-pair b { font-size: 14px; } .rk3-pair .nx .rkt { filter: saturate(.55) brightness(.85); }
+.rkt { display: block; overflow: visible; }
+.rkt .rkt-tw { transform-box: fill-box; transform-origin: 50% 50%; animation: tStar 2.4s ease-in-out infinite; }
+.rkt .rkt-sp { transform-box: view-box; animation: tSpin 40s linear infinite; } .rkt .rkt-sp.s { animation-duration: 90s; } .rkt .rkt-sp.f { animation-duration: 9s; }
+.rkt .rkt-bd { filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); } .rkt .rkt-pu { transform-box: fill-box; transform-origin: 50% 100%; animation: tGlow 2.6s ease-in-out infinite alternate; }
+@keyframes rkDash { to { stroke-dashoffset: -64; } } .rkt .rkt-dash { animation: rkDash 3s linear infinite; }
+@keyframes rkSw { 0% { transform: translateX(0); } 55%, 100% { transform: translateX(360px); } } .rkt .rkt-sw { animation: rkSw 4.8s ease-in-out infinite; }
+.rkt .rkt-pl { animation: twinkle 2.6s ease-in-out infinite alternate; } .rkt .rkt-flk { transform-box: fill-box; transform-origin: 80% 100%; animation: pfFlk 1.1s ease-in-out infinite alternate; }
+.rkt .pf-spin { transform-box: view-box; transform-origin: 60px 60px; animation: tSpin 26s linear infinite; } .rkt .pf-spin.f { animation-duration: 9s; }
+.rkt .pf-orbit { transform-box: view-box; transform-origin: 60px 60px; animation: tSpin 6s linear infinite; } .rkt .pf-orbit2 { transform-box: view-box; transform-origin: 60px 60px; animation: tSpin 4s linear infinite; }
+.rkt .pf-orbit3 { transform-box: view-box; transform-origin: 60px 60px; animation: tSpin 3.2s linear infinite; } .rkt .pf-halo { animation: tOrb 1.8s ease-in-out infinite alternate; }
+.rkt .pf-pulse { transform-box: fill-box; transform-origin: 50% 50%; animation: tGlow 2.4s ease-in-out infinite alternate; }
+.rkt .pf-tw { transform-box: fill-box; transform-origin: 50% 50%; animation: tStar 2.4s ease-in-out infinite; } .rkt .pf-tw.b { animation-delay: -1.2s; }
+.rkt .pf-flk { transform-box: fill-box; transform-origin: 50% 100%; animation: pfFlk 1.1s ease-in-out infinite alternate; }
+.rk3c .rk3-tro { width: 230px; height: 272px; margin: 0 0 4px; position: relative; } .rk3c .rk3-tro canvas { width: 100%; height: 100%; display: block; position: relative; opacity: 0; transition: opacity .5s; } .rk3c .rk3-tro.on canvas { opacity: 1; }
+.rk3c .rk3-glow { position: absolute; inset: 12% 8% 18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--g) 38%, transparent), transparent); filter: blur(10px); animation: tGlow 3s ease-in-out infinite alternate; }
+.rk3c .rk3-sym { margin: 4px 0 10px; } .rk3-pair .nx .rks { filter: saturate(.6) brightness(.85); }
+.rk3-pair .nx img { width: 46px; height: 54px; object-fit: contain; flex: none; opacity: 0; transition: opacity .4s; filter: saturate(.7) brightness(.9); } .rk3-pair .nx.on img { opacity: 1; }
+.rk3c .rk3-top { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; }
+.rk3c .rk3-ringw { position: relative; width: 148px; height: 148px; flex: none; display: grid; place-items: center; } .rk3c .rk3-ringw > .rks { position: relative; z-index: 1; }
+.rk3c .rk3-pr { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); overflow: visible; } .rk3c .rk3-prc { animation: rkRing 1.1s cubic-bezier(.2,.8,.2,1) both; filter: drop-shadow(0 0 3px var(--rc)); } @keyframes rkRing { from { stroke-dashoffset: var(--c); } }
+.rk3c .rk3-info { min-width: 0; display: grid; gap: 2px; } .rk3c .rk3-info .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.rk3c .rk3-info .rank-n { font-size: 28px; font-weight: 800; line-height: 1.1; } .rk3c .rk3-info .d { font-size: 14px; } .rk3c .rk3-info .d2 { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.35; } .rk3c .rk3-info .d2 b { color: var(--text); } .rk3c .rk3-top-p { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 6px; padding: 4px 10px; border-radius: 999px; width: max-content; background: color-mix(in srgb, var(--rc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent); font-size: 12px; } .rk3c .rk3-top-p b { color: var(--rc); font-size: 13px; } .rk3c .rk3-top-p span { color: var(--muted); }
+.rk3c .rk3-info .d3 { font-size: 12px; color: var(--muted); }
+.rk3c.rk3god { position: relative; overflow: hidden; background: radial-gradient(70% 45% at 18% 8%, rgba(70,110,255,.42), transparent 70%), radial-gradient(60% 40% at 95% 18%, rgba(255,79,216,.28), transparent 70%), radial-gradient(70% 40% at 70% 55%, rgba(63,216,255,.16), transparent 70%), radial-gradient(50% 30% at 10% 85%, rgba(255,200,90,.12), transparent 70%), linear-gradient(165deg, #0b0f2a, #06081a 55%, #0a0618) !important; border-color: rgba(160,120,255,.45) !important; }
+.rk3c.rk3god > *:not(.rk3-stars):not(.rk3-shoot) { position: relative; z-index: 1; }
+.rk3c .rk3-stars { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; box-shadow: 97px 131px 0 0px rgba(255,184,238,.9), 194px 262px 0 0px rgba(159,233,255,.95), 291px 393px 0 0px rgba(255,226,154,.9), 18px 524px 0 .6px #fff, 115px 655px 0 0px rgba(255,184,238,.9), 212px 786px 0 0px rgba(159,233,255,.95), 309px 917px 0 0px rgba(255,226,154,.9), 36px 1048px 0 .6px #fff, 133px 129px 0 0px rgba(255,184,238,.9), 230px 260px 0 0px rgba(159,233,255,.95), 327px 391px 0 0px rgba(255,226,154,.9), 54px 522px 0 .6px #fff, 151px 653px 0 0px rgba(255,184,238,.9), 248px 784px 0 0px rgba(159,233,255,.95), 345px 915px 0 0px rgba(255,226,154,.9), 72px 1046px 0 .6px #fff, 169px 127px 0 0px rgba(255,184,238,.9), 266px 258px 0 0px rgba(159,233,255,.95), 363px 389px 0 0px rgba(255,226,154,.9), 90px 520px 0 .6px #fff, 187px 651px 0 0px rgba(255,184,238,.9), 284px 782px 0 0px rgba(159,233,255,.95), 11px 913px 0 0px rgba(255,226,154,.9), 108px 1044px 0 .6px #fff, 205px 125px 0 0px rgba(255,184,238,.9), 302px 256px 0 0px rgba(159,233,255,.95), 29px 387px 0 0px rgba(255,226,154,.9), 126px 518px 0 .6px #fff, 223px 649px 0 0px rgba(255,184,238,.9), 320px 780px 0 0px rgba(159,233,255,.95), 47px 911px 0 0px rgba(255,226,154,.9), 144px 1042px 0 .6px #fff, 241px 123px 0 0px rgba(255,184,238,.9), 338px 254px 0 0px rgba(159,233,255,.95), 65px 385px 0 0px rgba(255,226,154,.9), 162px 516px 0 .6px #fff, 259px 647px 0 0px rgba(255,184,238,.9), 356px 778px 0 0px rgba(159,233,255,.95), 83px 909px 0 0px rgba(255,226,154,.9), 180px 1040px 0 .6px #fff, 277px 121px 0 0px rgba(255,184,238,.9), 4px 252px 0 0px rgba(159,233,255,.95), 101px 383px 0 0px rgba(255,226,154,.9), 198px 514px 0 .6px #fff, 295px 645px 0 0px rgba(255,184,238,.9), 22px 776px 0 0px rgba(159,233,255,.95), 119px 907px 0 0px rgba(255,226,154,.9), 216px 1038px 0 .6px #fff, 313px 119px 0 0px rgba(255,184,238,.9), 40px 250px 0 0px rgba(159,233,255,.95), 137px 381px 0 0px rgba(255,226,154,.9), 234px 512px 0 .6px #fff, 331px 643px 0 0px rgba(255,184,238,.9), 58px 774px 0 0px rgba(159,233,255,.95), 155px 905px 0 0px rgba(255,226,154,.9), 252px 1036px 0 .6px #fff, 349px 117px 0 0px rgba(255,184,238,.9), 76px 248px 0 0px rgba(159,233,255,.95), 173px 379px 0 0px rgba(255,226,154,.9), 270px 510px 0 .6px #fff, 367px 641px 0 0px rgba(255,184,238,.9), 94px 772px 0 0px rgba(159,233,255,.95), 191px 903px 0 0px rgba(255,226,154,.9), 288px 1034px 0 .6px #fff, 15px 115px 0 0px rgba(255,184,238,.9), 112px 246px 0 0px rgba(159,233,255,.95), 209px 377px 0 0px rgba(255,226,154,.9), 306px 508px 0 .6px #fff, 33px 639px 0 0px rgba(255,184,238,.9), 130px 770px 0 0px rgba(159,233,255,.95), 227px 901px 0 0px rgba(255,226,154,.9), 324px 1032px 0 .6px #fff, 51px 113px 0 0px rgba(255,184,238,.9), 148px 244px 0 0px rgba(159,233,255,.95), 245px 375px 0 0px rgba(255,226,154,.9), 342px 506px 0 .6px #fff, 69px 637px 0 0px rgba(255,184,238,.9), 166px 768px 0 0px rgba(159,233,255,.95), 263px 899px 0 0px rgba(255,226,154,.9), 360px 1030px 0 .6px #fff, 87px 111px 0 0px rgba(255,184,238,.9), 184px 242px 0 0px rgba(159,233,255,.95), 281px 373px 0 0px rgba(255,226,154,.9), 8px 504px 0 .6px #fff, 105px 635px 0 0px rgba(255,184,238,.9), 202px 766px 0 0px rgba(159,233,255,.95), 299px 897px 0 0px rgba(255,226,154,.9), 26px 1028px 0 .6px #fff, 123px 109px 0 0px rgba(255,184,238,.9); animation: twinkle 3s ease-in-out infinite alternate; pointer-events: none; }
+.rk3c .rk3-shoot { position: absolute; top: 18px; left: -30%; width: 120px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #fff); transform: rotate(18deg); opacity: 0; animation: rkShoot 7s ease-in 2s infinite; pointer-events: none; }
+@keyframes rkShoot { 0% { transform: translate(0, 0) rotate(18deg); opacity: 0; } 4% { opacity: 1; } 14% { transform: translate(520px, 170px) rotate(18deg); opacity: 0; } 100% { opacity: 0; transform: translate(520px, 170px) rotate(18deg); } }
+.rk3c .rk3-spin { transform-box: view-box; transform-origin: 50px 50px; animation: tSpin 14s linear infinite; } .rk3c .rk3-spin.r { animation-duration: 40s; animation-direction: reverse; } .rk3c .rk3-cosb { filter: blur(2px); animation: twinkle 2.4s ease-in-out infinite alternate; }
+.rk3c.rk3god .rk3-top-p { background: linear-gradient(90deg, rgba(255,79,216,.22), rgba(63,216,255,.18)); border-color: rgba(200,160,255,.6); } .rk3c.rk3god .rk3-top-p b { background: linear-gradient(90deg, #FF8AE6, #9FE9FF, #FFE29A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Rang-Karte: feste Farbkombi, unabhängig von Farbgebung/Hell-Modus */
+html .rk3c.rank-card { --text: #f5f5f2; --muted: #a3a3ad; --border: rgba(255,255,255,.09); --surface: #19191d; --surface-2: #232328; --accent: var(--rc); --accent-text: var(--rc); --accent-edge: var(--rc); --accent-ink: #111; color: var(--text) !important; background-color: #151518 !important; border-color: color-mix(in srgb, var(--rc) 30%, rgba(255,255,255,.08)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html .rk3c .rank-today > div { background: #222227 !important; color: var(--text) !important; border-color: rgba(255,255,255,.06) !important; }
+html .rk3c .btn { background: #222227 !important; color: var(--text) !important; border-color: rgba(255,255,255,.08) !important; } html .rk3c summary { color: var(--rc) !important; } html .rk3c .note { color: var(--muted) !important; }
+html .rk3c .rl.rk3l b { color: var(--text); } html .rk3c .rl.rk3l.godrow b { color: inherit; }
+#rkasc { position: fixed; inset: 0; z-index: 9999; overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none; }
+#rkasc .ra-bg { position: absolute; inset: 0; opacity: 0; background: rgba(6,7,12,.74); -webkit-backdrop-filter: grayscale(1) brightness(.42) blur(3px); backdrop-filter: grayscale(1) brightness(.42) blur(3px); }
+#rkasc .ra-tint { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 42% at 50% 42%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%), radial-gradient(120% 70% at 50% 120%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
+#rkasc.god .ra-tint { background: radial-gradient(60% 45% at 50% 42%, rgba(122,92,255,.35), transparent 70%), radial-gradient(50% 40% at 15% 20%, rgba(255,79,216,.22), transparent 70%), radial-gradient(50% 40% at 85% 75%, rgba(63,216,255,.2), transparent 70%), linear-gradient(#090b22dd, #06061add); }
+#rkasc .ra-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#rkasc .ra-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 42%, #fff, color-mix(in srgb, var(--c) 55%, #fff) 35%, transparent 75%); }
+#rkasc .ra-emb { position: absolute; width: 0; height: 0; }
+#rkasc .ra-emb > * { position: absolute; left: 0; top: 0; translate: -50% -50%; will-change: transform, opacity; }
+#rkasc .ra-l { width: 250px; height: 250px; display: block; } #rkasc .ra-l > .rks { display: block; }
+#rkasc .ra-op, #rkasc .ra-np, #rkasc .ra-new { opacity: 0; }
+#rkasc .ra-ring { width: 304px; height: 304px; overflow: visible; opacity: 0; }
+#rkasc .ra-unr { display: grid; place-items: center; width: 250px; height: 250px; } #rkasc .ra-unr svg { width: 180px; height: 180px; display: block; }
+#rkasc .ra-glow { width: 400px; height: 400px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 45%, transparent), transparent); }
+#rkasc .ra-hint { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: #fff; opacity: 0; }
+#rkasc .ra-txt { position: absolute; left: 50%; width: min(340px, 88vw); text-align: center; opacity: 0; color: #f5f5f2; }
+#rkasc .ra-k { font-size: 11px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+#rkasc .ra-n { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 4px 0 10px; color: var(--c); text-shadow: 0 0 24px color-mix(in srgb, var(--c) 55%, transparent); }
+#rkasc .ra-s { font-size: 15px; color: #e8e8ee; } #rkasc .ra-s b { color: var(--c); } #rkasc .ra-s2 { font-size: 12.5px; color: rgba(255,255,255,.5); margin-top: 6px; }
+#rkasc .ra-btn { margin-top: 26px; width: 100%; padding: 14px; border: 0; border-radius: 14px; font: inherit; font-weight: 800; font-size: 15px; letter-spacing: .04em; color: #111; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 6px 24px color-mix(in srgb, var(--c) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.5); cursor: pointer; }
+#rkasc.god .ra-btn { background: linear-gradient(90deg, #ffffff, #9FE9FF 40%, #7A8CFF); }
+#rkasc.out { animation: raOut .4s ease forwards; } @keyframes raOut { to { opacity: 0; } }
+.ra-adm summary { list-style: none; } .ra-adm summary::-webkit-details-marker { display: none; } .ra-adm[open] summary { margin-bottom: 8px; }
+.ra-lab { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } .ra-lab .btn { font-size: 12.5px; padding: 9px 6px; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; } .ra-lab .btn:first-child { grid-column: 1 / -1; }
+html.ui3 .god-text, html.ui3 .rl.godrow b, html.ui3 .rank-card.god .rank-n { background-image: linear-gradient(90deg, #FFFFFF, #9FE9FF, #7A8CFF, #C9B5FF, #FFFFFF, #9FE9FF, #7A8CFF, #C9B5FF, #FFFFFF) !important; }
+html.ui3 .god-dot { background-image: linear-gradient(90deg, #FFFFFF, #9FE9FF, #7A8CFF, #C9B5FF, #FFFFFF, #9FE9FF, #7A8CFF, #C9B5FF, #FFFFFF) !important; }
+#rkasc .ra-n.god-text { text-shadow: none; filter: drop-shadow(0 0 14px rgba(127,190,255,.55)); }
+.achb { --s: 46px; position: relative; display: inline-grid; flex: none; width: var(--s); height: var(--s); border-radius: 30%; padding: calc(var(--s) * .055);
+  background: linear-gradient(150deg, var(--lt) 0%, var(--md) 32%, var(--dk) 58%, var(--md) 78%, var(--lt) 100%); box-shadow: 0 2px 8px rgba(0,0,0,.35), 0 0 12px color-mix(in srgb, var(--md) 25%, transparent); }
+.achb-r { display: grid; border-radius: 26%; padding: calc(var(--s) * .035); background: #07060b; }
+.achb-c { position: relative; display: grid; place-items: center; border-radius: 23%; overflow: hidden;
+  background: radial-gradient(120% 90% at 35% 20%, color-mix(in srgb, var(--md) 26%, #15151b), #0c0c11 70%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lt) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--lt) 55%, transparent); }
+.achb-c::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.14), transparent 45%); pointer-events: none; }
+.achb svg { width: 62%; height: 62%; fill: none; stroke: var(--g); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--g) 55%, transparent)); overflow: visible; }
+.achb svg .f { fill: var(--g); fill-opacity: .22; stroke: none; }
+.achb.off { box-shadow: none; } .achb.off svg { filter: none; opacity: .75; }
+.achb.god { background: linear-gradient(150deg, #FFFFFF, #9FE9FF, #7A8CFF, #C9B5FF, #FFFFFF, #9FE9FF) 0 0 / 300% 300%; animation: achGod 4s linear infinite; }
+@keyframes achGod { from { background-position: 0 0; } to { background-position: 150% 150%; } }
+html.ui3 .ach .ach-ico.ach3 { background: none !important; box-shadow: none !important; border: 0 !important; width: auto; height: auto; padding: 0; }
+.ach-drop { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 12px); z-index: 9998; display: flex; align-items: center; gap: 14px; padding: 12px 20px 12px 12px; border-radius: 22px; width: min(360px, 92vw);
+  background: rgba(18,18,24,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid color-mix(in srgb, var(--g) 45%, rgba(255,255,255,.08)); box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 18px color-mix(in srgb, var(--g) 20%, transparent);
+  transform: translate(-50%, -140%); opacity: 0; transition: transform .45s cubic-bezier(.2,.9,.25,1.15), opacity .3s; color: #f5f5f2; }
+.ach-drop.in { transform: translate(-50%, 0); opacity: 1; } .ach-drop span:last-child { display: grid; min-width: 0; } .ach-drop small { font-size: 12.5px; color: rgba(255,255,255,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ach-drop b { font-size: 17px; color: #f5f5f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ach-drop em { font-style: normal; font-weight: 800; font-size: 14.5px; color: var(--g); }
+
+html.ui3 .ach.unl:not(.god) { background-repeat: no-repeat !important; background-image: radial-gradient(130% 1100px at 0% 0%, color-mix(in srgb, var(--tc) 26%, transparent) 0%, color-mix(in srgb, var(--tc) 10%, transparent) 38%, transparent 68%) !important; background-size: 100% 1100px !important; background-position: 0 0 !important; }
+html.ui3 .ach.unl { border-color: color-mix(in srgb, var(--tc) 30%, var(--border)) !important; }
 </style>
 </head>
 <body>
@@ -2794,7 +2891,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, collection, query, where,
-  orderBy, limit, getDocs, onSnapshot, addDoc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  orderBy, limit, getDocs, onSnapshot, addDoc, deleteDoc, updateDoc, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===================== FIREBASE ===================== */
 const firebaseConfig = {
@@ -3014,7 +3111,7 @@ onAuthStateChanged(auth, async user => {
     if (u.exists() && u.data().plan) { const pl = u.data().plan; if (Array.isArray(pl.types)) TYPES = pl.types; if (pl.week) WEEK = { ...DEFAULT_WEEK, ...pl.week }; }
     const ud = u.exists() ? u.data() : {};
     S.pushOn = !!ud.push?.enabled && (ud.push?.tokens || []).length > 0;
-    S.rankSeen = typeof ud.rankSeen === "number" ? ud.rankSeen : null; S.rankBest = typeof ud.rankBest === "number" ? ud.rankBest : null;
+    S.rankSeen = typeof ud.rankSeen === "number" ? ud.rankSeen : null; S.rankPlaced = !!ud.rankPlaced; S.rankBest = typeof ud.rankBest === "number" ? ud.rankBest : null;
     S.dispName = ud.dispName || S.name; S.share = ud.shareStats === true; S.photo = ud.photo || ""; S.frame = typeof ud.frame === "number" ? ud.frame : 0;
     COSM_TEST_UNLOCK = false;
     S.needOnb = !u.exists() || ud.onboarded === false;
@@ -3614,17 +3711,18 @@ function niceTicks(min, max, n = 4) {
   const ticks = []; for (let v = lo; v <= hi + step / 2; v += step) ticks.push(+v.toFixed(6));
   return ticks;
 }
-function lineChart(series, { unit = "", dec = 1, height = 170, ctx = null } = {}) {
+function lineChart(series, { unit = "", dec = 1, height = 170, ctx = null, refs = [] } = {}) {
   const pts = series.flatMap(s => s.pts);
   if (!pts.length) return "";
   const W = 340, H = height, L = 36, Rm = 12, T = 14, B = 22;
   const xs = pts.map(p => fromKey(p.x).getTime()), x0 = Math.min(...xs), x1 = Math.max(...xs);
-  const ys = pts.map(p => p.y), ticks = niceTicks(Math.min(...ys), Math.max(...ys));
+  const ys = pts.map(p => p.y).concat(refs.map(r => r.y)), ticks = niceTicks(Math.min(...ys), Math.max(...ys));
   const y0 = ticks[0], y1 = ticks[ticks.length - 1];
   const X = k => x1 === x0 ? L + (W - L - Rm) / 2 : L + (fromKey(k).getTime() - x0) / (x1 - x0) * (W - L - Rm);
   const Y = v => T + (1 - (v - y0) / (y1 - y0 || 1)) * (H - T - B);
   let g = ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--border)" stroke-width="1"/>
     <text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" font-size="10" fill="var(--muted)">${fmtN(t, 1)}</text>`).join("");
+  g += refs.map(r => `<line x1="${L}" x2="${W - Rm - 16}" y1="${Y(r.y)}" y2="${Y(r.y)}" stroke="${r.color}" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="4 4"/>${r.glyph ? `<svg x="${W - Rm - 13}" y="${Y(r.y) - 7}" width="14" height="14" viewBox="0 0 24 24" fill="${r.color}" style="color:${r.color};overflow:visible">${r.glyph}</svg>` : ""}`).join("");
   const xl = [...new Set(pts.map(p => p.x))].sort();
   const lab = xl.length > 1 ? [xl[0], xl[xl.length - 1]] : xl;
   g += lab.map((k, i) => `<text x="${X(k)}" y="${H - 6}" text-anchor="${lab.length > 1 ? (i ? "end" : "start") : "middle"}" font-size="10" fill="var(--muted)">${dShort(k)}</text>`).join("");
@@ -3674,7 +3772,7 @@ function renderPerf() {
   const TITLES = { stats: "Deine Entwicklung", rank: "Dein Rang", awards: "Deine Erfolge", records: "Deine Bestwerte", friends: "Deine Freunde" };
   const pb = (v, l) => `<button class="${view === v ? "on" : ""}" data-action="pview" data-v="${v}">${l}</button>`;
   let html = `<header class="top"><div><div class="eyebrow">Leistung</div><h1>${TITLES[view] || TITLES.stats}</h1></div></header>
-    <div class="switch four five">${pb("rank", "⚡<span>Rang</span>")}${pb("awards", "🏅<span>Erfolge</span>")}${pb("records", "🏆<span>Bestwerte</span>")}${pb("stats", "📈<span>Analyse</span>")}${pb("friends", "🤝<span>Freunde</span>")}</div>`;
+    ${isV2() ? `<div class="switch four five tabs3">${[["rank", "Rang"], ["awards", "Erfolge"], ["records", "Bestwerte"], ["stats", "Analyse"], ["friends", "Freunde"]].map(([k, l]) => tabBtn(view === k, "pview", k, k, l)).join("")}</div>` : `<div class="switch four five">${pb("rank", "⚡<span>Rang</span>")}${pb("awards", "🏅<span>Erfolge</span>")}${pb("records", "🏆<span>Bestwerte</span>")}${pb("stats", "📈<span>Analyse</span>")}${pb("friends", "🤝<span>Freunde</span>")}</div>`}`;
   if (!all) { v.innerHTML = html + `<div class="card empty perf-card">Lade Daten …</div>`; return; }
   publishProfile(); setTimeout(frBadge, 0);
   if (view === "rank") { v.innerHTML = html + rankCard(); return; }
@@ -4085,13 +4183,15 @@ function rankState() {
     }
   }
   const tier = cur, today = dayGain(tk, woByDate);
-  return { rp, tier, peak, hist, today, cost: RANKS[tier].cost, next: RANKS[tier + 1] || null, floor: tier > 0 ? RANKS[tier].min - RANKS[tier].cost : 0 };
+  return { placed: firsts.length > 0, rp, tier, peak, hist, today, cost: RANKS[tier].cost, next: RANKS[tier + 1] || null, floor: tier > 0 ? RANKS[tier].min - RANKS[tier].cost : 0 };
 }
 // Auf-/Abstieg erkennen und einmal melden
 function checkRank() {
   if (!S.uid || !S.daysFull) return;
   if (!S.allWo) return;
-  const st = rankState(), seen = S.rankSeen, prevPeak = st.hist.slice(0, -1).reduce((m, h) => Math.max(m, rankOf(h.y)), 0);
+  const st = rankState(); setTimeout(zAchCheck, 50);
+  if (!S.rankPlaced && st.placed) { S.rankPlaced = true; setDoc(userRef(), { rankPlaced: true }, { merge: true }).catch(() => {}); if (isV2() && st.hist.length <= 2 && st.tier === 0) setTimeout(() => rkAsc(-1, 0, { pct: 0 }), 400); }
+  const seen = S.rankSeen, prevPeak = st.hist.slice(0, -1).reduce((m, h) => Math.max(m, rankOf(h.y)), 0);
   if (S.rankBest == null) { S.rankBest = Math.max(seen ?? st.tier, prevPeak); setDoc(userRef(), { rankBest: S.rankBest }, { merge: true }).catch(() => {}); }
   if (seen == null) { S.rankSeen = st.tier; setDoc(userRef(), { rankSeen: st.tier }, { merge: true }).catch(() => {}); return; }
   if (st.tier === seen) return;
@@ -4347,6 +4447,7 @@ function frameSVG(t) {
 function pAvatar(p, size = 40, opts = {}) {
   const t = typeof p.frame === "number" && p.frame >= 0 ? Math.min(10, p.frame) : -1, col = opts.col || (t >= 0 ? TIER_COL[t] : "var(--accent)");
   const inner = p.photo ? `<img src="${p.photo}" alt="">` : `<b style="font-size:${Math.round(size * .42)}px">${esc((p.name || "?").trim()[0] || "?").toUpperCase()}</b>`;
+  if (t >= 0 && !opts.plain && isV2()) return pAvatar3(p, t, size);
   const fr = t >= 0 && !opts.plain ? frameSVG(t) : null;
   return `<span class="pav ${fr ? "framed t" + t : ""}" style="--s:${size}px;--ac:${col}">${fr ? `<svg class="pav-b" viewBox="-40 -40 200 200">${fr.back}</svg>` : ""}<span class="pav-i">${inner}</span>${fr ? `<svg class="pav-f" viewBox="-40 -40 200 200">${fr.front}</svg>` : ""}</span>`;
 }
@@ -4426,6 +4527,7 @@ function uiSwitchHTML(th) {
     <button class="${v === "v1" ? "on" : ""} ${can1 ? "" : "lock"}" data-v2a="ui" data-v="v1"><div class="pv v1"><b></b><i style="top:50px"></i><i style="top:30px;left:50px"></i>${can1 ? "" : `<span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`}</div><b class="t">Klassik</b><small>${can1 ? (adm && !open1 ? "Tierwelten · nur für dich" : "Tierwelten & Rang-Designs") : "🔒 Noch gesperrt"}</small></button>
     <button class="lock soon" data-v2a="soon"><div class="pv v4"><i></i><i></i><i></i><span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></div><b class="t">Version 2</b><small>🔒 In Arbeit · bald</small></button></div>
     ${adm ? `<button class="btn block uiv-adm" data-rklab="1" style="margin-bottom:8px">🧪 Rang-Entwürfe ansehen</button>` : ""}
+    ${adm ? `<details class="uiv-adm ra-adm" style="margin-bottom:8px"><summary class="btn block">🧪 Rang-Aufstieg testen (nur Admin)</summary>${rkAscLab()}</details>` : ""}
     ${adm ? `<button class="btn block uiv-adm" data-v2a="gddev" style="margin-bottom:8px">${gdDev() ? "🧪 Übungs-Animationen ausblenden" : "🧪 Übungs-Animationen anzeigen (Entwicklung)"}</button>` : ""}
     ${adm ? `<button class="btn block uiv-adm" data-v2a="v1open">${open1 ? "Klassik wieder sperren" : "Klassik für alle freischalten"}</button><small class="muted" style="display:block;margin-top:6px;font-size:11.5px">Nur du als Admin siehst diesen Knopf.</small>` : ""}`;
 }
@@ -6241,7 +6343,7 @@ function rankSvg2(i) {
   if (i === 8) return `<svg viewBox="0 0 36 36">${g("rkl", "#e6e6ff", "#6a6bff", "#1a1680")}<path d="M18 2.5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L18 26.2 8.7 31l1.8-10.3L3 13.4l10.4-1.5z" fill="url(#rkl)" stroke="#14125e" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 9l2.4 4.9 5.4.8-3.9 3.8.9 5.4L18 21.4" fill="#fff" opacity=".22"/><path d="M13 13.5l2.6-.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M30 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#fff"/></svg>`;
   return null;
 }
-function rIco(r) { const i = RANKS.indexOf(r); const s = isV2() && i >= 0 ? rankSvg2(i) : null; return s ? `<span class="rico">${s}</span>` : r?.i ?? ""; }
+function rIco(r) { const i = RANKS.indexOf(r); if (i >= 0 && rkNew()) return rkGl(i); const s = isV2() && i >= 0 ? rankSvg2(i) : null; return s ? `<span class="rico">${s}</span>` : r?.i ?? ""; }
 // Farben umschalten: in Version 2/3 die neuen, in Version 1 die alten (Getter, damit ein Versionswechsel sofort greift)
 setTimeout(() => { try {
   RANKS.forEach((r, i) => { const old = r.c; if (!rankCol2(i)) return; Object.defineProperty(r, "c", { get: () => isV2() ? rankCol2(i) : old, configurable: true }); });
@@ -6372,7 +6474,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1796250355";
+const APP_VER = "1796333648";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -7098,6 +7200,7 @@ function pmPlanForDate(date) { if (pmMode() === "week") return null; const k = k
   const w = S.workout?.date === k ? S.workout : (S.allWo || []).find(x => x.date === k); return w && planByName(w.plan) || null; }
 
 function rankCard() {
+  if (rkNew()) return rankCard3();
   const st = rankState(), r = RANKS[st.tier], nx = st.next;
   const pct = nx ? Math.max(0, Math.min(100, (st.rp - r.min) / (nx.min - r.min) * 100)) : 100;
   const buffer = st.rp - r.min, danger = st.tier > 0 && st.rp - r.cost < st.floor, need = Math.ceil(st.floor - (st.rp - r.cost)), inBuf = st.tier > 0 && st.rp < r.min && !danger;
@@ -7443,7 +7546,7 @@ function frame3(t) {
   return { back: `<defs>${defs}${g.defs}</defs>` + back, front: g.front + front };
 }
 function pAvatar3(p, t, size) { const fr = frame3(t), inner = p.photo ? `<img src="${p.photo}" alt="">` : `<b style="font-size:${Math.round(size * .42)}px">${esc((p.name || "?").trim()[0] || "?").toUpperCase()}</b>`;
-  return `<span class="pav framed fr3 t${t}" style="--s:${size}px;--ac:${t >= 9 ? TIER_COL[t] : FR2_PAL[t][1]};--ac:${t >= 10 ? TIER_COL[t] : FR3_LET[t]}"><svg class="pav-b" viewBox="-40 -40 200 200">${fr.back}</svg><span class="pav-i">${inner}</span><svg class="pav-f" viewBox="-40 -40 200 200">${fr.front}</svg></span>`; }
+  return `<span class="pav framed fr3 t${t}" style="--s:${size}px;--ac:${t >= 9 ? TIER_COL[t] : FR2_PAL[t][1]};--ac:${t >= 10 ? "#A9E8FF" : FR3_LET[t]}"><svg class="pav-b" viewBox="-40 -40 200 200">${fr.back}</svg><span class="pav-i">${inner}</span><svg class="pav-f" viewBox="-40 -40 200 200">${fr.front}</svg></span>`; }
 function frame3Lab() { const me = typeof myProfile === "function" ? myProfile() : { name: "G" };
   return `<div class="rk-sec"><b>Profilrahmen – neuer Entwurf</b><small>Im Stil von Mythos und GOD-LEVEL: leuchtende Energiebögen, Aura, kreisende Teilchen und Funkeln – ohne künstliches 3D. Mythos ist wieder der ursprüngliche Rahmen, GOD-LEVEL bleibt.</small></div>
     <div class="fr2-list">${RANKS.map((r, t) => `<div class="fr2-row card"><div class="fr2-pics">${pAvatar3(me, t, 92)}</div><div class="fr2-txt"><b class="${r.god ? "god-text" : ""}" style="color:${t >= 9 ? "" : FR2_PAL[t][1]}">${r.n}</b><small>${FR3_INFO[t]}</small></div></div>`).join("")}</div>`; }
@@ -7465,21 +7568,307 @@ function rkEm3Lab() { const st = rankState(), r = RANKS[st.tier], nx = st.next;
         <div class="rk3-fr">${[st.tier, Math.min(10, st.tier + 3), 9].map(i => `<span>${rkEm3(i, 18)} ${RANKS[i].n}</span>`).join("")}</div></div></div></div>`; }
 
 // Rang-Symbole: exakt die Optik der Profilrahmen (gleicher Rahmen-Code), in der Mitte statt Buchstabe ein Rang-Zeichen in Buchstabenfarbe
-const RKS_INFO = ["Flamme", "Stern", "Sonne", "Kristall", "Diamant", "Wirbel", "Komet", "Pokal", "Nova", "Auge", "Krone"];
+const RKS_INFO = ["Flamme", "Stern", "Sonne", "Kristall", "Diamant", "Wirbel", "Lotus", "Lorbeer", "Nova", "Auge", "Krone"];
 const RKS_GLYPH = [
   `<path d="M12 1.5c2.2 3 5.8 5.6 5.6 11.2C17.4 18 14.9 22 12 22s-5.6-3.4-5.7-8.3c-.1-3.6 2.2-5.4 3-8.4.6 2 1.3 3 2.6 3.4-.5-2.4-.4-4.6.1-7.2z"/><path d="M12 12.5c1.4 1.7 2.6 3 2.5 5.1-.1 1.7-1.1 2.9-2.5 2.9s-2.4-1.2-2.5-2.8c-.1-1.6 1-2.4 1.4-3.6.3.6.6.9 1.1 1-.2-.9-.2-1.7 0-2.6z" fill="#000" opacity=".28"/>`,
   `<path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/>`,
   `<circle cx="12" cy="12" r="5.2"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${[...Array(8)].map((_, k) => { const a = k * Math.PI / 4; return `<path d="M${(12 + Math.cos(a) * 7.8).toFixed(1)} ${(12 + Math.sin(a) * 7.8).toFixed(1)}L${(12 + Math.cos(a) * 10.6).toFixed(1)} ${(12 + Math.sin(a) * 10.6).toFixed(1)}"/>`; }).join("")}</g>`,
   `<path d="M12 1l5 5.5-1 12L12 23l-4-4.5-1-12z"/><path d="M12 1v22M7 6.5l5 3.5 5-3.5" stroke="#000" stroke-opacity=".3" stroke-width="1" fill="none"/>`,
   `<path d="M2 9l4.5-5.5h11L22 9 12 21.5z"/><path d="M2 9h20M8.5 3.5L10 9l2 12.5L14 9l1.5-5.5" stroke="#000" stroke-opacity=".3" stroke-width="1" fill="none"/>`,
-  `<path d="M12 12m0 0c0-1.6 1.9-2 3-.9 1.8 1.8.4 5-2.4 5.3-3.7.4-6.1-3.2-5-6.6 1.4-4.3 6.7-5.6 10.2-3 4 3 3.7 9.2-.2 12.2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="1.8"/>`,
-  `<circle cx="15.5" cy="8.5" r="5"/><path d="M12 11.5L2 22l2.2-6.8L1.5 17l5-8.3 1.4 2.6L10 6z"/>`,
-  `<path d="M6 2.5h12v5.5c0 4.2-2.6 7-6 7.3-3.4-.3-6-3.1-6-7.3z"/><path d="M6 4.5H2.8c0 3.6 1.4 5.5 3.8 6.1M18 4.5h3.2c0 3.6-1.4 5.5-3.8 6.1" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M10.5 15h3l.6 3.5h-4.2zM7 18.5h10V22H7z"/>`,
+  `<path d="M13.30 12.00L13.50 12.25L13.64 12.56L13.72 12.93L13.72 13.33L13.62 13.75L13.43 14.18L13.14 14.58L12.76 14.95L12.28 15.25L11.73 15.47L11.11 15.59L10.45 15.59L9.76 15.47L9.07 15.22L8.41 14.83L7.81 14.30L7.28 13.66L6.86 12.90L6.56 12.04L6.42 11.12L6.43 10.14L6.62 9.15L6.99 8.17L7.53 7.24L8.25 6.39L9.14 5.66L10.16 5.06L11.30 4.64L12.54 4.41L13.83 4.39L15.14 4.59L16.43 5.02L17.66 5.68L18.79 6.56L19.78 7.64L20.60 8.90L21.20 10.32L21.57 11.85L21.68 13.46L21.52 15.09 M10.70 12.00L10.50 11.75L10.36 11.44L10.28 11.07L10.28 10.67L10.38 10.25L10.57 9.82L10.86 9.42L11.24 9.05L11.72 8.75L12.27 8.53L12.89 8.41L13.55 8.41L14.24 8.53L14.93 8.78L15.59 9.17L16.19 9.70L16.72 10.34L17.14 11.10L17.44 11.96L17.58 12.88L17.57 13.86L17.38 14.85L17.01 15.83L16.47 16.76L15.75 17.61L14.86 18.34L13.84 18.94L12.70 19.36L11.46 19.59L10.17 19.61L8.86 19.41L7.57 18.98L6.34 18.32L5.21 17.44L4.22 16.36L3.40 15.10L2.80 13.68L2.43 12.15L2.32 10.54L2.48 8.91" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="12" r="1.7"/>`,
+  `<g stroke="#000" stroke-opacity=".4" stroke-width=".7" stroke-linejoin="round"><path d="M12 18.2C7 18.4 2.8 16 1.2 11.6C5.2 11.2 9.2 13.4 12 18.2Z"/><path d="M12 18.2C17 18.4 21.2 16 22.8 11.6C18.8 11.2 14.8 13.4 12 18.2Z"/><path d="M12 18C7.8 16 5.2 11.8 5.6 6.8C9 8.6 11.4 12.6 12 18Z"/><path d="M12 18C16.2 16 18.8 11.8 18.4 6.8C15 8.6 12.6 12.6 12 18Z"/><path d="M12 2.4C15.4 6.2 15.6 13 12 18C8.4 13 8.6 6.2 12 2.4Z"/></g><path d="M5.5 20.2Q12 23 18.5 20.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="12" cy="9.5" r="1.3" fill="#fff" opacity=".75"/>`,
+  `${[-1, 1].map(d => `<g transform="${d < 0 ? "" : "matrix(-1 0 0 1 24 0)"}"><path d="M11 21.5C5.5 20 3 15.5 3.6 9.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>${[[4.2, 18.2, 20], [3.3, 14.6, 0], [3.4, 11, -20], [4.6, 7.6, -40], [7.4, 20.6, 60]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="1.5" ry="3" transform="rotate(${r} ${x} ${y})"/>`).join("")}${[[6.4, 16.6, 50], [6, 12.6, 30], [6.4, 9, 10]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="1.4" ry="2.8" transform="rotate(${r} ${x} ${y})"/>`).join("")}</g>`).join("")}<path d="M12 4.5l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z"/>`,
   `<path d="M12 .5l2 7 5.4-4.9-2.9 6.7 7 .7-6.6 2.6 5.3 4.6-6.9-1.6.7 7L12 16.5 8.4 22.6l.7-7-6.9 1.6 5.3-4.6L.9 10l7-.7L5 2.6l5.4 4.9z"/>`,
   `<path d="M1 12c3-5 7-7.5 11-7.5S20 7 23 12c-3 5-7 7.5-11 7.5S4 17 1 12z"/><circle cx="12" cy="12" r="5" fill="#000" opacity=".55"/><ellipse cx="12" cy="12" rx="1.5" ry="4.2"/>`,
-  `<path d="M2 19L1 6.5l6 4.8L12 2l5 9.3 6-4.8L22 19z"/><path d="M2 20.5h20V23H2z"/><circle cx="12" cy="14.5" r="2.2" fill="#000" opacity=".35"/>`];
-function rkSym(t, sz = 40) { t = Math.min(10, Math.max(0, t)); const fr = frame3(t), s = sz / 1.6, ac = t >= 10 ? TIER_COL[t] : FR3_LET[t];
+  `<g transform="translate(0 -1.3)"><path d="M2 19L1 6.5l6 4.8L12 2l5 9.3 6-4.8L22 19z"/><path d="M2 20.5h20V23H2z"/><circle cx="12" cy="14.5" r="2.2" fill="#000" opacity=".35"/>`];
+function rkSym(t, sz = 40) { t = Math.min(10, Math.max(0, t)); const fr = frame3(t), s = sz / 1.6, ac = t >= 10 ? "#A9E8FF" : FR3_LET[t];
   return `<span class="rks rkf" style="--s:${sz}px"><span class="pav framed fr3 t${t}" style="--s:${s.toFixed(1)}px;--ac:${ac}"><svg class="pav-b" viewBox="-40 -40 200 200">${fr.back}</svg><span class="pav-i"><svg viewBox="0 0 24 24" style="width:62%;height:62%;fill:currentColor;overflow:visible">${RKS_GLYPH[t]}</svg></span><svg class="pav-f" viewBox="-40 -40 200 200">${fr.front}</svg></span></span>`; }
+/* ---------- Neue Rang-Seite (erst nur Admin): Pokal mit Rahmen-Medaillon, Rang-Zeichen statt Medaillen ---------- */
+const rkNew = () => isV2();
+const rkLet = t => t >= 10 ? "#A9E8FF" : FR3_LET[t];
+// Rang-Zeichen allein (ohne Rahmen) – für Texte, Listen und Chips
+function rkGl(t, disc = false) { t = Math.max(0, Math.min(10, t));
+  return `<span class="rkg${disc ? " disc" : ""}" style="--c:${rkLet(t)}"><svg viewBox="0 0 24 24" aria-hidden="true">${RKS_GLYPH[t]}</svg></span>`; }
+// Pokal je Rang: eigene Form passend zum Rahmen-Motiv, kantig gebaut wie die Rahmen (Lichtkante – dunkler Spalt – Innenrand – zweifarbige Fläche mit Grat)
+function rkTrophy(t, w = 170) {
+  t = Math.max(0, Math.min(10, t)); const id = "tr" + (++FR2N), god = t >= 10, [lt, md, dk] = god ? ["#D6CCFF", "#6E5CFF", "#1C145E"] : t === 9 ? ["#F4E6FF", "#B983FF", "#5B2DBE"] : FR2_PAL[t], K = "#000000", W = "#ffffff";
+  const ol = fr3Mix(dk, K, .6), ac = rkLet(t), fr = frame3(t), f = v => (+v).toFixed(1), MR = `transform="matrix(-1 0 0 1 200 0)"`; let n = 0, cd = "";
+  const defs = `<linearGradient id="${id}F" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fr3Mix(dk, K, .25)}"/><stop offset=".1" stop-color="${md}"/><stop offset=".22" stop-color="${fr3Mix(lt, W, .55)}"/><stop offset=".3" stop-color="${lt}"/><stop offset=".44" stop-color="${md}"/><stop offset=".6" stop-color="${fr3Mix(dk, K, .1)}"/><stop offset=".74" stop-color="${md}"/><stop offset=".86" stop-color="${fr3Mix(lt, md, .3)}"/><stop offset="1" stop-color="${fr3Mix(md, dk, .5)}"/></linearGradient>
+    <linearGradient id="${id}G" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${fr3Mix(dk, K, .35)}"/><stop offset=".12" stop-color="${fr3Mix(md, dk, .3)}"/><stop offset=".26" stop-color="${fr3Mix(lt, md, .2)}"/><stop offset=".4" stop-color="${md}"/><stop offset=".6" stop-color="${fr3Mix(dk, K, .2)}"/><stop offset=".8" stop-color="${fr3Mix(md, dk, .2)}"/><stop offset="1" stop-color="${fr3Mix(lt, md, .4)}"/></linearGradient>
+    <linearGradient id="${id}sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${id}ao" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fr3Mix(lt, W, .4)}"/><stop offset=".45" stop-color="${md}"/><stop offset="1" stop-color="${dk}"/></linearGradient>
+    <linearGradient id="${id}r" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${lt}"/><stop offset=".5" stop-color="${md}"/><stop offset="1" stop-color="${fr3Mix(dk, K, .3)}"/></linearGradient>
+    <linearGradient id="${id}T" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fr3Mix(lt, W, .3)}"/><stop offset="1" stop-color="${md}"/></linearGradient>
+    <linearGradient id="${id}x" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF3D00"/><stop offset=".55" stop-color="#FF9A00"/><stop offset="1" stop-color="#FFF1A8"/></linearGradient>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7CFFE0" stop-opacity="0"/><stop offset=".3" stop-color="#7CFFE0"/><stop offset=".7" stop-color="#7FD8FF"/><stop offset="1" stop-color="#C98CFF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${id}h"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}X" x1="0" y1="1" x2=".2" y2="0"><stop offset="0" stop-color="#FF3D00"/><stop offset=".5" stop-color="#FF8A00"/><stop offset=".5" stop-color="#E05A00"/><stop offset="1" stop-color="#FFD36A"/></linearGradient>
+    <radialGradient id="${id}i" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3a3c48"/><stop offset="1" stop-color="#121318"/></radialGradient>
+    <radialGradient id="${id}o" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#e3ccff"/><stop offset=".65" stop-color="#7a3aff"/><stop offset="1" stop-color="#1a0838"/></radialGradient>
+    <radialGradient id="${id}s"><stop offset="0" stop-color="${md}" stop-opacity=".42"/><stop offset=".55" stop-color="${md}" stop-opacity=".14"/><stop offset="1" stop-color="${md}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}f"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+  const F = `url(#${id}F)</g>`, G = `url(#${id}G)`;
+  const RP = (pts, r = 5) => { const m = pts.length; let d = ""; for (let i = 0; i < m; i++) { const p = pts[i], a = pts[(i - 1 + m) % m], b = pts[(i + 1) % m], da = Math.hypot(a[0] - p[0], a[1] - p[1]) || 1, db = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1, ra = Math.min(r, da * .45), rb = Math.min(r, db * .45);
+    d += `${i ? "L" : "M"}${f(p[0] + (a[0] - p[0]) / da * ra)} ${f(p[1] + (a[1] - p[1]) / da * ra)}Q${f(p[0])} ${f(p[1])} ${f(p[0] + (b[0] - p[0]) / db * rb)} ${f(p[1] + (b[1] - p[1]) / db * rb)}`; } return d + "Z"; };
+  const P = (pts, r = 5) => RP(pts, r), sym = (h, r = 6) => RP([...h, ...h.slice().reverse().map(([x, y]) => [200 - x, y])], r);
+  // kantiges Bauteil wie ein Rahmenring
+  const B = (d, s = 1, g = F, x = "", hl) => { const c = `${id}c${++n}`; cd += `<clipPath id="${c}"><path d="${d}"/></clipPath>`;
+    return `<g ${x}><path d="${d}" fill="${g}"/><g clip-path="url(#${c})" fill="none" stroke-linejoin="round">${hl ? `<ellipse cx="${hl[0]}" cy="${hl[1]}" rx="${hl[2]}" ry="${hl[3]}" fill="url(#${id}h)" stroke="none"/>` : ""}<path d="${d}" stroke="url(#${id}r)" stroke-width="${f(15 * s)}"/><path d="${d}" stroke="#07060c" stroke-width="${f(10 * s)}"/><path d="${d}" stroke="url(#${id}b)" stroke-width="${f(6 * s)}"/><path d="${d}" stroke="#fff" stroke-opacity=".45" stroke-width="${f(Math.max(.9, 1.6 * s))}" transform="translate(.6 .9)"/><path d="${d}" fill="url(#${id}ao)" stroke="none"/><g transform="rotate(22 100 110)"><rect class="rkt-sw" x="-80" y="-80" width="34" height="380" fill="url(#${id}sw)" stroke="none"/></g></g><path d="${d}" fill="none" stroke="${ol}" stroke-width="${s < .5 ? 1.2 : 1.6}" stroke-linejoin="round"/></g>`; };
+  const both = (d, s) => B(d, s, F) + B(d, s, G, MR);
+  const plinth = (y, wt, wb, h) => `<path d="${P([[100 - wt, y], [100 + wt, y], [100 + wb, y + 5], [100 - wb, y + 5]])}" fill="url(#${id}T)" stroke="${ol}" stroke-width="2.2" stroke-linejoin="round"/>` + B(P([[100 - wb, y + 5], [100 + wb, y + 5], [100 + wb, y + h], [100 + wb - 3, y + h + 3], [100 - wb + 3, y + h + 3], [100 - wb, y + h]]), .5);
+  const knot = (y, r) => B(sym([[100 - r * .55, y - r * .8], [100 - r, y], [100 - r * .55, y + r * .8]], 4), .4) + `<circle cx="100" cy="${y}" r="${f(r * .32)}" fill="${ac}" stroke="${ol}" stroke-width="1"/>`;
+  const med = (cx, cy, k) => { const o = `<svg x="${f(cx - 100 * k)}" y="${f(cy - 100 * k)}" width="${f(200 * k)}" height="${f(200 * k)}" viewBox="-40 -40 200 200" overflow="visible">`;
+    return `${o}${fr.back}</svg>${o}<circle cx="60" cy="60" r="51" fill="url(#${id}i)"/><g transform="translate(60 60) scale(2.55) translate(-12 -12)" fill="${ac}" style="color:${ac}">${RKS_GLYPH[t]}</g></svg>${o}${fr.front}</svg>`; };
+  const spark = (x, y, s, c = "#fff", dl = 0) => `<path class="rkt-tw" style="animation-delay:${dl}s" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="${c}"/>`;
+  const star = (cx, cy, R, r, k, rot = -90) => P([...Array(k * 2)].map((_, i) => { const a = (rot + i * 180 / k) * Math.PI / 180, q = i % 2 ? r : R; return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; }));
+  const feathers = (list, g) => [-1, 1].map(dd => `<g ${dd > 0 ? MR : ""}>${list.map(([rx, ry, a, l, wd]) => { a *= Math.PI / 180; const ux = Math.cos(a), uy = Math.sin(a), tx = rx + ux * l, ty = ry + uy * l, mx = rx + ux * l * .5, my = ry + uy * l * .5;
+    const dfe = `M${rx} ${ry}Q${f(mx - uy * wd)} ${f(my + ux * wd)} ${f(tx)} ${f(ty)}Q${f(mx + uy * wd * .5)} ${f(my - ux * wd * .5)} ${rx} ${ry}Z`; return B(dfe, .3, dd > 0 ? G : F); }).join("")}</g>`).join("");
+  const ring = (cx, cy, r, wd, cls = "") => `<g class="${cls}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ol}" stroke-width="${wd + 4}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#${id}b)" stroke-width="${wd}"/><circle cx="${cx}" cy="${cy}" r="${r - wd * .18}" fill="none" stroke="#07060c" stroke-width="${f(wd * .22)}"/><circle cx="${cx}" cy="${cy}" r="${r + wd * .5}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.1" stroke-dasharray="22 16"/></g>`;
+  // dicker Stiel + Knauf + Fuß + Stufen
+  const cyl = (rx, ry, yt, h) => { const d = `M${f(100 - rx)} ${f(yt)}V${f(yt + h)}A${f(rx)} ${f(ry)} 0 0 0 ${f(100 + rx)} ${f(yt + h)}V${f(yt)}A${f(rx)} ${f(ry)} 0 0 1 ${f(100 - rx)} ${f(yt)}Z`;
+    return B(d, .55) + `<ellipse cx="100" cy="${f(yt)}" rx="${f(rx)}" ry="${f(ry)}" fill="url(#${id}T)" stroke="${ol}" stroke-width="2.2"/><ellipse cx="100" cy="${f(yt)}" rx="${f(rx * .86)}" ry="${f(ry * .86)}" fill="#07060c"/><ellipse cx="100" cy="${f(yt)}" rx="${f(rx * .8)}" ry="${f(ry * .8)}" fill="url(#${id}r)"/><ellipse cx="100" cy="${f(yt)}" rx="${f(rx * .66)}" ry="${f(ry * .66)}" fill="url(#${id}i)" stroke="${ol}" stroke-width="1"/>
+      <ellipse class="rkt-dash" cx="100" cy="${f(yt)}" rx="${f(rx * .93)}" ry="${f(ry * .93)}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1" stroke-dasharray="30 60"/><ellipse class="rkt-pu" cx="100" cy="${f(yt)}" rx="${f(rx * .5)}" ry="${f(ry * .5)}" fill="${ac}" opacity=".35"/>`; };
+  const foot = (y, steps = 1) => { const L = [...Array(steps)].map((_, j) => { const rx = 46 + j * 14; return [rx, rx * .21, y + 48 + j * 14, 12]; }); const lo = L[L.length - 1]; bot = lo[2] + lo[3] + lo[1];
+    return L.slice().reverse().map(q => cyl(...q)).join("") + B(sym([[86, y], [89, y + 16]], 4), .42, F, "", [92, y + 6, 4, 10]) + knot(y + 22, 16) + B(sym([[88, y + 32], [72, y + 40], [62, y + 50]], 8), .6, F, "", [76, y + 44, 10, 5]); };
+  const glyphHL = (x, y) => [x, y, 14, 30];
+  let s = "", cy = 74, k = .5, bot = 200, back = "";
+  if (t === 0) { // Glut
+    back = ring(100, 74, 66, 8) + `<g class="rkt-sp f" style="transform-origin:100px 74px"><circle cx="100" cy="4" r="4.2" fill="#FFB36B" stroke="${ol}" stroke-width="1.2"/></g>`
+      + [[36, 30, 1.6], [164, 44, 1.2], [24, 80, 1.4], [176, 98, 1.1], [54, 6, 1], [150, 2, 1.3]].map(([x, y, r], i) => `<circle class="rkt-tw" style="animation-delay:${i * .4}s" cx="${x}" cy="${y}" r="${r * 1.7}" fill="${i % 2 ? "#FFD58A" : "#FF8A3D"}"/>`).join("");
+    s = B(sym([[54, 42], [56, 70], [66, 94], [82, 110], [92, 114]], 12), 1, F, "", [70, 66, 10, 26]) + B(sym([[46, 30], [52, 44]], 5), .45) + foot(112); cy = 76; }
+  else if (t === 1) { // Sternenstaub
+    back = `<g class="rkt-sp" style="transform-origin:100px 78px">${[...Array(26)].map((_, i) => { const a = i * .2417; return `<circle cx="${f(100 + Math.cos(a) * 92)}" cy="${f(78 + Math.sin(a) * 82)}" r="${i % 3 ? .9 : 1.8}" fill="#fff" opacity="${i % 2 ? .5 : .95}"/>`; }).join("")}</g>` + B(star(100, 78, 100, 30, 4, -45), .5, F) + B(star(100, 78, 70, 22, 4), .4, G);
+    s = both(P([[58, 52], [36, 50], [26, 58], [26, 84], [36, 94], [60, 102], [60, 92], [42, 86], [36, 80], [36, 64], [42, 60], [58, 60]], 6), .36)
+      + B(sym([[58, 44], [58, 88], [68, 108], [86, 120], [94, 122]], 12), 1, F, "", [72, 70, 10, 28]) + B(sym([[64, 34], [56, 46]], 5), .42) + B(sym([[86, 22], [70, 34]], 8), .36) + B(star(100, 12, 15, 5, 4), .3)
+      + foot(118) + spark(170, 20, 4) + spark(30, 150, 3, "#fff", 1); cy = 80; k = .46; }
+  else if (t === 2) { // Sonne
+    back = `<g class="rkt-sp s" style="transform-origin:100px 72px">${[...Array(16)].map((_, i) => { const a = i * 22.5 * Math.PI / 180, w = .11, l = i % 2 ? 80 : 96; return B(P([[100 + Math.cos(a - w) * 50, 72 + Math.sin(a - w) * 50], [100 + Math.cos(a) * l, 72 + Math.sin(a) * l], [100 + Math.cos(a + w) * 50, 72 + Math.sin(a + w) * 50]], 3), .26, i % 2 ? G : F); }).join("")}</g>` + ring(100, 72, 60, 9);
+    s = both(P([[44, 48], [24, 46], [12, 58], [14, 80], [28, 96], [52, 104], [54, 94], [36, 88], [24, 76], [24, 62], [30, 56], [44, 58]], 7), .36)
+      + B(sym([[40, 40], [42, 62], [52, 86], [68, 102], [88, 112], [94, 114]], 14), 1, F, "", [62, 64, 12, 26]) + B(sym([[36, 30], [41, 42]], 5), .45) + foot(110, 2); cy = 72; k = .52; }
+  else if (t === 3) { // Polarlicht-Kristall
+    back = `<g class="rkt-pl"><path d="M-14 100C30 68 62 116 100 90S172 64 214 86" stroke="url(#${id}w)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-10 116C34 88 66 128 100 108S174 86 210 102" stroke="url(#${id}w)" stroke-width="5" fill="none" opacity=".7"/></g>`
+      + B(sym([[100, -8], [42, 26], [34, 112], [100, 150]].slice(0, 3).concat([[100, 150]]), 10), .45, G);
+    s = both(P([[56, 58], [22, 28], [30, 66], [52, 86]], 5), .34) + both(P([[56, 94], [26, 100], [54, 110]], 4), .28)
+      + B(sym([[94, 12], [62, 34], [52, 58], [56, 98], [76, 124], [94, 132]], 10), 1, F, "", [68, 62, 10, 30]) + `<path d="M62 34L100 52L138 34M52 58L100 52L148 58" stroke="#fff" stroke-opacity=".2" stroke-width="1.2" fill="none"/>`
+      + foot(128) + spark(174, 22, 4) + spark(26, 150, 3, "#fff", .8); cy = 78; }
+  else if (t === 4) { // Brillant im Orbit
+    back = B(P([[100, -10], [180, 66], [100, 150], [20, 66]], 14), .45, G) + `<ellipse cx="100" cy="66" rx="96" ry="22" fill="none" stroke="${lt}" stroke-opacity=".6" stroke-width="1.8" transform="rotate(-12 100 66)"/>`;
+    s = both(P([[50, 50], [26, 42], [20, 50], [34, 74], [58, 86], [58, 76], [40, 66], [32, 52], [48, 58]], 5), .34)
+      + B(sym([[74, 20], [44, 44], [46, 56], [62, 84], [84, 112], [94, 118]], 10), 1, F, "", [64, 56, 10, 24]) + `<path d="M46 50H154M74 20L84 50L100 20L116 50L126 20" stroke="#fff" stroke-opacity=".22" stroke-width="1.1" fill="none"/>`
+      + foot(114) + `<g class="rkt-sp f" style="transform-origin:100px 66px"><path d="M194 60L199 66L194 72L189 66Z" fill="${ac}" stroke="#fff" stroke-width=".8"/></g>` + spark(28, 14, 4); cy = 62; k = .46; }
+  else if (t === 5) { // Smaragd-Urne
+    const sc = "M70 48C44 30 18 40 20 62C21 78 38 84 46 72C52 64 44 56 38 60";
+    back = `<g class="rkt-sp f" style="transform-origin:100px 84px">${[0, 1, 2].map(i => `<path d="M${f(100 + Math.cos(i * 2.094) * 84)} ${f(84 + Math.sin(i * 2.094) * 84)}A84 84 0 0 1 ${f(100 + Math.cos(i * 2.094 + 1.2) * 94)} ${f(84 + Math.sin(i * 2.094 + 1.2) * 94)}" stroke="${[lt, md, ac][i]}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`).join("")}</g>`
+      + [-1, 1].map(dd => `<g ${dd > 0 ? MR : ""}><path d="M${f(100 + Math.cos(110 * Math.PI / 180) * 72)} ${f(102 + Math.sin(110 * Math.PI / 180) * 72)}A72 72 0 0 1 ${f(100 + Math.cos(214 * Math.PI / 180) * 72)} ${f(102 + Math.sin(214 * Math.PI / 180) * 72)}" fill="none" stroke="${ol}" stroke-width="5"/><path d="M${f(100 + Math.cos(110 * Math.PI / 180) * 72)} ${f(102 + Math.sin(110 * Math.PI / 180) * 72)}A72 72 0 0 1 ${f(100 + Math.cos(214 * Math.PI / 180) * 72)} ${f(102 + Math.sin(214 * Math.PI / 180) * 72)}" fill="none" stroke="${md}" stroke-width="2.4"/>${[...Array(16)].map((_, i) => { const dg = 116 + (i >> 1) * 13, side = i % 2 ? 1 : -1, a = dg * Math.PI / 180, x = 100 + Math.cos(a) * 72, y = 102 + Math.sin(a) * 72, la = (dg + 90 + side * 38) * Math.PI / 180, ux = Math.cos(la), uy = Math.sin(la), l = 17, wd = 6.5, tx = x + ux * l, ty = y + uy * l, mx = x + ux * l / 2, my = y + uy * l / 2;
+        return B(`M${f(x)} ${f(y)}Q${f(mx - uy * wd)} ${f(my + ux * wd)} ${f(tx)} ${f(ty)}Q${f(mx + uy * wd)} ${f(my - ux * wd)} ${f(x)} ${f(y)}Z`, .22, dd > 0 ? G : F); }).join("")}</g>`).join("");
+    s = [-1, 1].map(dd => `<g ${dd > 0 ? MR : ""}><path d="${sc}" fill="none" stroke="${ol}" stroke-width="14" stroke-linecap="round"/><path d="${sc}" fill="none" stroke="url(#${id}b)" stroke-width="9" stroke-linecap="round"/><path d="${sc}" fill="none" stroke="#07060c" stroke-width="2" stroke-linecap="round" transform="translate(.6 .6)" opacity=".5"/><path d="${sc}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="14 10" stroke-linecap="round" transform="translate(-1.4 -1.4)"/></g>`).join("")
+      + B(sym([[70, 32], [74, 44], [64, 54], [50, 72], [46, 94], [56, 116], [76, 130], [94, 134]], 12), 1, F, "", [62, 80, 10, 30]) + B(sym([[62, 22], [68, 34]], 5), .42) + foot(130); cy = 88; }
+  else if (t === 6) { // Rubin-Klingen
+    back = [-1, 1].map(dd => `<g ${dd > 0 ? MR : ""}>${B(P([[18, -6], [38, 0], [152, 114], [144, 122], [30, 8]], 1.5), .34, dd > 0 ? G : F)}<path d="M28 2L148 118" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>${B(P([[156, 126], [162, 120], [178, 136], [172, 142]], 3), .3, dd > 0 ? G : F)}${B(P([[132, 134], [160, 106], [168, 114], [140, 142]], 3), .3, dd > 0 ? G : F)}<circle cx="178" cy="143" r="5.5" fill="${ac}" stroke="${ol}" stroke-width="1.8"/></g>`).join("")
+      + `<g class="rkt-sp" style="transform-origin:100px 72px;animation-duration:7s"><path d="M26 122A84 84 0 0 1 58 2" stroke="${lt}" stroke-opacity=".75" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="58" cy="2" r="3.6" fill="#fff"/><g transform="rotate(180 100 72)"><path d="M26 122A84 84 0 0 1 58 2" stroke="${lt}" stroke-opacity=".75" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="58" cy="2" r="3.6" fill="#fff"/></g></g>`;
+    s = B(sym([[64, 28], [48, 42], [48, 78], [62, 102], [84, 116], [94, 118]], 12), 1, F, "", [62, 64, 10, 28]) + B(sym([[58, 20], [64, 30]], 5), .42) + B(star(100, 12, 11, 8, 8, -67.5), .3) + foot(114); cy = 72; }
+  else if (t === 7) { // Feuerring + Krone
+    const fl = P([[46, 54], [26, 48], [16, 32], [20, 52], [8, 44], [14, 68], [32, 88], [52, 96]], 4);
+    back = [...Array(14)].map((_, i) => { const a = i * 25.7 * Math.PI / 180, x = 100 + Math.cos(a) * 82, y = 76 + Math.sin(a) * 82; return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a * 180 / Math.PI + 90)})"><path class="rkt-flk" style="animation-delay:${i * .12}s" d="M-8 2Q-9 -11 0 -24Q4 -10 8 2Z" fill="url(#${id}x)" stroke="${ol}" stroke-width="1.4"/></g>`; }).join("") + ring(100, 76, 78, 10);
+    s = [-1, 1].map(dd => `<g ${dd > 0 ? MR : ""}><path class="rkt-flk" d="${fl}" fill="url(#${id}x)" stroke="${ol}" stroke-width="2.4" stroke-linejoin="round"/></g>`).join("")
+      + B(sym([[44, 40], [46, 70], [58, 96], [78, 112], [94, 116]], 14), 1, F, "", [62, 66, 12, 26]) + B(sym([[44, 44], [40, 16], [56, 30], [72, 8], [86, 26], [100, 4]], 3), .4)
+      + [[40, 14], [72, 6], [100, 2], [128, 6], [160, 14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="${ac}" stroke="${ol}" stroke-width="1.8"/><circle cx="${x - 1.4}" cy="${y - 1.4}" r="1.5" fill="#fff" opacity=".8"/>`).join("")
+      + foot(112, 2); cy = 74; k = .52; }
+  else if (t === 8) { // Nova
+    back = B(star(100, 72, 98, 46, 8, -90), .5, F) + `<g class="rkt-sp s" style="transform-origin:100px 72px"><circle cx="100" cy="72" r="100" fill="none" stroke="${lt}" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="4 6"/></g>`;
+    s = both(P([[50, 46], [30, 44], [22, 56], [26, 76], [40, 90], [58, 96], [60, 86], [44, 82], [34, 72], [32, 58], [38, 52], [50, 54]], 7), .36)
+      + B(sym([[48, 38], [50, 64], [62, 90], [80, 106], [94, 110]], 14), 1, F, "", [62, 62, 10, 24]) + B(sym([[44, 28], [49, 40]], 5), .45) + B(star(100, 12, 14, 5, 8), .26)
+      + foot(106, 2) + spark(178, 12, 5) + spark(20, 140, 3.4, "#fff", 1); cy = 70; }
+  else if (t === 9) { // Mythos
+    back = feathers([[44, 84, 170, 48, 18], [44, 72, 188, 58, 20], [46, 61, 206, 62, 20], [50, 50, 224, 56, 18]])
+      + `<g class="rkt-sp f" style="transform-origin:100px 72px"><circle cx="100" cy="-16" r="4.4" fill="${ac}"/><circle cx="100" cy="160" r="3.4" fill="${ac}"/></g>`;
+    s = both(P([[54, 72], [28, 64], [12, 42], [12, 2], [22, 30], [34, 46], [56, 52]], 5), .36)
+      + B(sym([[46, 34], [50, 62], [62, 90], [80, 106], [94, 110]], 14), 1, F, "", [62, 62, 10, 24]) + B(sym([[46, 38], [48, 20], [60, 30], [70, 12], [80, 28], [92, 8], [100, 22]], 3), .36)
+      + foot(106, 2); cy = 70; k = .52; }
+  else { // GOD
+    back = feathers([[48, 96, 168, 54, 19], [46, 84, 184, 66, 21], [48, 72, 200, 72, 22], [52, 60, 216, 68, 21], [58, 48, 232, 58, 19]])
+      + ring(100, 84, 70, 8, "rkt-pl") + `<ellipse cx="100" cy="-4" rx="28" ry="6.5" fill="none" stroke="${ol}" stroke-width="6.5"/><ellipse class="rkt-pl" cx="100" cy="-4" rx="28" ry="6.5" fill="none" stroke="url(#${id}b)" stroke-width="3.4"/>`;
+    s = both(P([[56, 56], [34, 48], [24, 62], [28, 84], [44, 100], [62, 106], [64, 96], [48, 92], [36, 80], [34, 64], [40, 58], [56, 64]], 7), .36)
+      + B(sym([[56, 46], [56, 80], [66, 102], [84, 118], [94, 122]], 14), 1, F, "", [70, 76, 10, 26]) + B(sym([[54, 36], [59, 48]], 5), .42) + B(sym([[82, 26], [66, 36]], 8), .36)
+      + `<circle cx="100" cy="16" r="12" fill="url(#${id}o)" stroke="${ol}" stroke-width="2.4"/><circle cx="96" cy="12" r="2.8" fill="#fff" opacity=".8"/>`
+      + foot(118, 3) + spark(182, 30, 5, "#FFB8EE") + spark(16, 34, 4, "#fff", .7) + spark(180, 150, 3.4, "#C9B5FF", 1.3) + spark(22, 160, 3, "#fff", .4) + `<g class="rkt-sp f" style="transform-origin:100px 84px"><circle cx="100" cy="-24" r="5" fill="url(#${id}o)"/><circle cx="100" cy="192" r="3.6" fill="url(#${id}o)"/><circle cx="8" cy="84" r="3" fill="#FF8AD8"/></g>`; cy = 84; }
+  const en = `<circle class="rkt-pu" cx="100" cy="${cy}" r="100" fill="url(#${id}s)"/>
+
+    <g class="rkt-sp f" style="transform-origin:100px ${cy}px">${[0, 1, 2].map(i => `<path d="M100 ${cy - 106}A106 106 0 0 1 ${f(100 + Math.sin(1.1) * 106)} ${f(cy - Math.cos(1.1) * 106)}" stroke="${[lt, md, ac][i]}" stroke-width="${2.2 - i * .4}" fill="none" stroke-linecap="round" opacity=".55" transform="rotate(${i * 120} 100 ${cy})"/>`).join("")}</g>`;
+  s = en + back + `<g class="rkt-bd">${s}</g>` + spark(70, cy - 30, 4.5, "#fff", .3) + spark(132, cy + 42, 3.2, "#fff", 1.6);
+  const H = 244, oy = Math.max(0, H - 10 - bot) / 2;
+  return `<svg class="rkt" viewBox="0 0 200 ${H}" width="${w}" height="${(w * H / 200).toFixed(0)}" aria-hidden="true"><defs>${defs}${cd}</defs><g transform="translate(0 ${f(oy + 8)})">
+    <ellipse cx="100" cy="${cy}" rx="96" ry="94" fill="url(#${id}s)"/><ellipse cx="100" cy="${bot + 2}" rx="70" ry="6" fill="url(#${id}f)"/>${s}${med(100, cy, k)}</g></svg>`;
+}
+// Symbole der oberen Reiter (überall gleiche Formatierung)
+const TAB_I = {
+  rank: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.2-7.5 10-4.3-1.8-7.5-5.4-7.5-10v-6z"/><path d="M8.5 12.5L12 9.5l3.5 3M8.5 16L12 13l3.5 3"/></svg>`,
+  awards: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l2.4 6M16 2.5l-2.4 6"/><circle cx="12" cy="15" r="6.5"/><path d="M12 11.8l1 2.1 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>`,
+  records: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5H4.5a3 3 0 0 0 3.2 4M16.5 5.5h3a3 3 0 0 1-3.2 4M12 13.5v3.5M8.5 20.5h7M10 17h4"/></svg>`,
+  stats: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17M5 16l4.5-5 3.5 3 6-7"/><path d="M15 7h4v4"/></svg>`,
+  friends: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 5.2a3.3 3.3 0 0 1 0 6.6M17.5 14.8c2.2.6 3.6 2.4 4 5.2"/></svg>`,
+  list: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="6" height="6" rx="1.5"/><path d="M5 7l1.2 1.2L8.4 5.8M13 7h7.5M13 17h7.5"/><rect x="3.5" y="14" width="6" height="6" rx="1.5"/></svg>`,
+  cal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg>`,
+  notes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.5z"/><path d="M14.5 3.5v5h5M8.5 13h7M8.5 16.5h4.5"/></svg>`,
+};
+const tabBtn = (on, act, v, key, label) => `<button class="${on ? "on" : ""}" data-action="${act}" data-v="${v}"><span class="rk-ic">${TAB_I[key]}</span><span>${label}</span></button>`;
+/* ---------- Echte 3D-Pokale (three.js, kostenlos über CDN): poliertes Metall mit Spiegelungen, sanft schwenkend ---------- */
+let RK3P = null;
+const rk3Lib = () => RK3P ||= import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
+const RK3_MET = ["#D08A55", "#E4E8EE", "#FFC94A", "#9DEBDD", "#6E95FF", "#3BD486", "#E8475F", "#FF9A3A", "#FF7BCB", "#C18BFF", "#8C78FF"];
+const RK3_CACHE = {};
+function rk3Build(T, t) {
+  const V = (x, y) => new T.Vector2(x, y), sm = (pts, n = 90) => new T.SplineCurve(pts.map(([x, y]) => V(x, y))).getPoints(n);
+  const flat = t === 3 || t === 4 || t === 6, seg = t === 3 ? 6 : t === 4 || t === 6 ? 8 : 128;
+  const metal = new T.MeshPhysicalMaterial({ color: RK3_MET[t], metalness: 1, roughness: t === 0 ? .32 : .16, clearcoat: .7, clearcoatRoughness: .08, envMapIntensity: 1.35, flatShading: flat,
+    iridescence: t >= 10 ? .8 : t === 9 ? .3 : 0, iridescenceIOR: 1.7, iridescenceThicknessRange: [180, 620] });
+  const smooth = new T.MeshPhysicalMaterial({ color: RK3_MET[t], metalness: 1, roughness: t === 0 ? .32 : .16, clearcoat: .7, clearcoatRoughness: .08, envMapIntensity: 1.35, iridescence: t >= 10 ? .8 : t === 9 ? .3 : 0, iridescenceIOR: 1.7, iridescenceThicknessRange: [180, 620] });
+  const ac = rkLet(t), gem = new T.MeshPhysicalMaterial({ color: ac, metalness: 0, roughness: .04, clearcoat: 1, clearcoatRoughness: 0, emissive: ac, emissiveIntensity: .35, envMapIntensity: 2, flatShading: true });
+  const g = new T.Group(), add = (geo, mat = metal, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
+  const mk = c => new T.MeshPhysicalMaterial({ color: c, metalness: 1, roughness: .14, clearcoat: .8, clearcoatRoughness: .06, envMapIntensity: 1.5, iridescence: t >= 10 ? .8 : t === 9 ? .3 : 0, iridescenceIOR: 1.7, iridescenceThicknessRange: [180, 620] });
+  const mLt = mk(fr3Mix(RK3_MET[t], "#ffffff", .45)), mDk = mk(fr3Mix(RK3_MET[t], "#000000", .45)), gap = new T.MeshStandardMaterial({ color: "#07060c", metalness: .3, roughness: .5 }), glow = new T.MeshBasicMaterial({ color: new T.Color(rkLet(t)).multiplyScalar(1.6) });
+  const spins = [];
+  const band = (R, y, k = 1, vert = false, z = 0) => { const grp = new T.Group(); grp.position.set(0, y, z); if (!vert) grp.rotation.x = Math.PI / 2; g.add(grp);
+    const tor = (r, tb, m) => { const o = new T.Mesh(new T.TorusGeometry(r, tb, 18, 120), m); grp.add(o); return o; };
+    tor(R, .085 * k, mLt); tor(R - .15 * k, .07 * k, gap); tor(R - .15 * k, .024 * k, glow); tor(R - .27 * k, .07 * k, mDk);
+    const dash = new T.Group(); grp.add(dash); const n = Math.round(18 + R * 10); for (let i = 0; i < n; i++) { if (i % 3 === 2) continue; const a = i / n * Math.PI * 2, d = new T.Mesh(new T.CapsuleGeometry(.012 * k, .14 * k * (1 + R * .3), 4, 8), new T.MeshBasicMaterial({ color: "#ffffff" }));
+      d.position.set(Math.cos(a) * (R + .11 * k), Math.sin(a) * (R + .11 * k), 0); d.rotation.z = a; dash.add(d); }
+    spins.push(dash); return grp; };
+  const lathe = (pts, y0 = 0, s = seg, mat = metal) => add(new T.LatheGeometry(pts.map(p => V(p.x ?? p[0], (p.y ?? p[1]))), s), mat, 0, y0);
+  // Sockel: runde Scheiben mit weichen Kanten, je Rang mehr Stufen
+  const steps = t >= 10 ? 3 : t >= 5 ? 2 : 1; let y = 0;
+  for (let i = 0; i < steps; i++) { const R = 1.16 - i * .2, h = .2; lathe([[0, 0], [R - .05, 0], [R, .03], [R + .01, h * .5], [R, h - .03], [R - .05, h], [0, h]].map(([a, b]) => [a, b]), y, seg === 128 ? 128 : seg); band(R + .02, y + h * .55, .8); y += h; }
+  // dicker Stiel mit Knauf
+  lathe(sm([[.62, 0], [.5, .06], [.34, .16], [.24, .32], [.22, .44], [.32, .52], [.34, .58], [.24, .66], [.19, .8], [.24, .94], [.34, 1.0]]).concat([V(0, 1.0)]).reduce((a, p, i) => i === 0 ? [V(0, 0), p] : [...a, p], []), y, 128, smooth); y += 1.0;
+  const yb = y;
+  // Kelchformen
+  const prof = {
+    goblet: [[.34, 0], [.62, .16], [.86, .52], [.98, 1.0], [1.02, 1.36]],
+    classic: [[.34, 0], [.7, .12], [.96, .42], [1.08, .86], [1.12, 1.32]],
+    wide: [[.34, 0], [.84, .1], [1.14, .36], [1.26, .76], [1.3, 1.22]],
+    urn: [[.34, 0], [.72, .1], [1.02, .42], [1.02, .8], [.72, 1.08], [.66, 1.24], [.84, 1.4]],
+    crystal: [[.34, 0], [.9, .34], [1.02, .9], [.94, 1.34]],
+    tall: [[.34, 0], [.62, .14], [.86, .5], [.98, 1.0], [1.04, 1.56]],
+  };
+  const form = ["goblet", "classic", "wide", "crystal", "classic", "urn", "classic", "wide", "tall", "classic", "tall"][t];
+  const out = sm(prof[form]), top = out[out.length - 1], lip = [V(top.x + .06, top.y + .02), V(top.x + .06, top.y + .1), V(top.x - .06, top.y + .1)];
+  const inner = out.slice().reverse().filter((p, i) => i % 6 === 0 && p.y > .2).map(p => V(Math.max(0, p.x - .07), p.y + .02));
+  lathe([V(0, -.02), ...out, ...lip, ...inner, V(0, .24)], yb, seg);
+  const rim = top.y + .1, R = top.x; band(R + .06, yb + rim - .02, 1);
+  // Edelstein vorne in Buchstabenfarbe mit Metallfassung
+  const gy = form === "urn" ? .62 : .78, gr = out.reduce((b, p) => Math.abs(p.y - gy) < Math.abs(b.y - gy) ? p : b).x;
+  const gm = add(new T.IcosahedronGeometry(.2, 1), gem, 0, yb + gy, gr + .03); gm.scale.set(1, 1, .55);
+  band(.33, yb + gy, .55, true, gr + .02);
+  if (form !== "crystal") { const by = form === "urn" ? 1.02 : .36; band(out.reduce((b, p) => Math.abs(p.y - by) < Math.abs(b.y - by) ? p : b).x + .04, yb + by, .6); }
+  // Henkel
+  const tube = (pts, r, taper = 0) => { const c = new T.CatmullRomCurve3(pts.map(([a, b, z = 0]) => new T.Vector3(a, b, z))), geo = new T.TubeGeometry(c, 80, r, 18);
+    if (taper) { const p = geo.attributes.position, n = 19; for (let i = 0; i <= 80; i++) { const cp = c.getPointAt(i / 80), k = 1 - taper * i / 80; for (let j = 0; j < n; j++) { const v = i * n + j; p.setXYZ(v, cp.x + (p.getX(v) - cp.x) * k, cp.y + (p.getY(v) - cp.y) * k, cp.z + (p.getZ(v) - cp.z) * k); } } geo.computeVertexNormals(); }
+    return geo; };
+  const hand = (pts, r, taper) => { const geo = tube(pts, r, taper); add(geo, smooth); const m2 = add(geo.clone(), smooth); m2.scale.x = -1; };
+  const atR = yy => out.reduce((b, p) => Math.abs(p.y - yy) < Math.abs(b.y - yy) ? p : b).x;
+  if (form === "classic" || form === "tall") hand([[atR(1.1) - .04, yb + 1.1], [R + .42, yb + 1.08], [R + .5, yb + .7], [atR(.36) + .3, yb + .34], [atR(.3) - .03, yb + .3]], .075);
+  if (form === "wide") hand([[atR(1.0) - .04, yb + 1.0], [R + .5, yb + 1.06], [R + .6, yb + .6], [atR(.3) + .34, yb + .2], [atR(.24) - .03, yb + .22]], .085);
+  if (form === "urn") hand([[.7, yb + 1.12], [1.3, yb + 1.3], [1.42, yb + .9], [1.18, yb + .7], [1.26, yb + .92]], .07);
+  if (form === "crystal") for (const sx of [-1, 1]) { const c = add(new T.OctahedronGeometry(.36, 0), gem, sx * 1.12, yb + .8, 0); c.scale.set(.45, 1.15, .45); c.rotation.z = -sx * .5; }
+  if (t === 9) hand([[atR(.9), yb + .9], [R + .4, yb + 1.0], [R + .62, yb + 1.5], [R + .4, yb + 2.1], [R + .1, yb + 2.4]], .13, .9);
+  // Deckel + Aufsatz
+  const lidOn = [1, 2, 3, 4, 5, 6, 8, 10].includes(t); let ty = yb + rim;
+  if (lidOn) { const d = form === "crystal" ? [[R + .02, 0], [R * .8, .28], [R * .3, .52], [0, .58]] : [[R + .02, 0], [R * .92, .14], [R * .62, .34], [R * .2, .46], [.12, .56], [.16, .62], [0, .64]]; lathe(sm(d, 60).concat([V(0, d[d.length - 1][1])]).reduce((a, p, i) => i === 0 ? [V(0, 0), p] : [...a, p], []), ty, seg); ty += form === "crystal" ? .58 : .64; }
+  const spin = [];
+  if (t === 1) add(new T.SphereGeometry(.17, 48, 32), smooth, 0, ty + .12);
+  if (t === 2) { add(new T.SphereGeometry(.16, 48, 32), gem, 0, ty + .14); for (let i = 0; i < 12; i++) { const c = add(new T.ConeGeometry(.04, .16, 12), smooth, Math.cos(i * .5236) * .26, ty + .14 + Math.sin(i * .5236) * .26); c.rotation.z = i * .5236 - Math.PI / 2; } }
+  if (t === 3 || t === 4) { const c = add(new T.OctahedronGeometry(.24, 0), gem, 0, ty + .22); c.scale.y = 1.4; spin.push(c); }
+  if (t === 5) { const c = add(new T.OctahedronGeometry(.2, 0), gem, 0, ty + .24); c.scale.set(.8, 1.6, .8); spin.push(c); }
+  if (t === 6) { const c = add(new T.IcosahedronGeometry(.2, 0), gem, 0, ty + .2); spin.push(c); }
+  if (t === 7) { for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, c = add(new T.ConeGeometry(.12, .42, 4), smooth, Math.cos(a) * (R + .02), yb + rim + .2, Math.sin(a) * (R + .02)); add(new T.SphereGeometry(.07, 24, 16), gem, Math.cos(a) * (R + .02), yb + rim + .44, Math.sin(a) * (R + .02)); } }
+  if (t === 8) { const sh = new T.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? .16 : .38; i ? sh.lineTo(Math.cos(a) * q, -Math.sin(a) * q) : sh.moveTo(Math.cos(a) * q, -Math.sin(a) * q); }
+    const st = add(new T.ExtrudeGeometry(sh, { depth: .08, bevelEnabled: true, bevelThickness: .05, bevelSize: .04, bevelSegments: 4 }), smooth, 0, ty + .42); st.geometry.center(); spin.push(st); }
+  if (t === 9) for (const sx of [-1, 1]) { const c = add(new T.OctahedronGeometry(.11, 0), gem, sx * (R - .1), yb + rim + .14, 0); }
+  if (t >= 10) { const orb = add(new T.SphereGeometry(.22, 48, 32), new T.MeshPhysicalMaterial({ color: "#B9A6FF", emissive: "#7A4DFF", emissiveIntensity: 1.1, roughness: .1, clearcoat: 1, iridescence: 1 }), 0, ty + .24);
+    const halo = add(new T.TorusGeometry(.36, .04, 16, 80), new T.MeshPhysicalMaterial({ color: "#FFE9A8", emissive: "#FFC94A", emissiveIntensity: .8, metalness: 1, roughness: .2 }), 0, ty + .72); halo.rotation.x = Math.PI / 2;
+    const orbit = new T.Group(); orbit.position.set(0, yb + .9, 0); g.add(orbit); for (let i = 0; i < 3; i++) { const o = new T.Mesh(new T.SphereGeometry(.06, 24, 16), gem); o.position.set(Math.cos(i * 2.094) * 1.45, Math.sin(i * 2.094) * .3, Math.sin(i * 2.094) * 1.45); orbit.add(o); } g.userData.orbit = orbit; }
+  g.userData.dash = spins; g.userData.spin = spin; g.userData.h = Math.max(ty + .9, yb + rim + .6);
+  return g;
+}
+function rk3Scene(T, renderer, t) {
+  const scene = new T.Scene(), pm = new T.PMREMGenerator(renderer), es = new T.Scene();
+  es.add(new T.Mesh(new T.BoxGeometry(12, 12, 12), new T.MeshBasicMaterial({ color: new T.Color("#1b1b22"), side: T.BackSide })));
+  const panel = (w, h, c, k, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+  panel(6, 3, "#ffffff", 7, 0, 5.5, 1); panel(1.2, 6, "#ffffff", 9, -5.5, 1, 2); panel(1.2, 6, "#ffe2b8", 6, 5.5, 1.5, -1); panel(5, 1.2, RK3_MET[t], 5, 0, 1, -5.5); panel(4, 4, "#ffffff", 1.4, 0, 0, 5.8); panel(8, 8, "#060608", 1, 0, -5.8, 0);
+  scene.environment = pm.fromScene(es, .03).texture; pm.dispose();
+  const key = new T.DirectionalLight("#ffffff", 1.6); key.position.set(-3, 5, 4); scene.add(key);
+  const rim = new T.DirectionalLight(rkLet(t), 2.4); rim.position.set(3, 2, -4); scene.add(rim);
+  const tro = rk3Build(T, t), h = tro.userData.h; scene.add(tro);
+  // weicher Kontaktschatten
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const cx = cv.getContext("2d"), gr = cx.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(0,0,0,.75)"); gr.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+  const sh = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), new T.MeshBasicMaterial({ map: new T.CanvasTexture(cv), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .002; scene.add(sh);
+  const cam = new T.PerspectiveCamera(24, 1, .1, 100); const cyy = h * .5; cam.position.set(0, cyy + h * .34, h * 3.05); cam.lookAt(0, cyy - h * .02, 0);
+  return { scene, cam, tro };
+}
+async function rk3Mount() {
+  const els = [...document.querySelectorAll("canvas.rk3d:not([data-on])")]; if (!els.length) return;
+  let T; try { T = await rk3Lib(); } catch (e) { return; }
+  for (const cv of els) { if (!cv.isConnected) continue; cv.dataset.on = "1"; const t = +cv.dataset.tier;
+    let renderer; try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "low-power" }); } catch (e) { continue; }
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); const W = cv.clientWidth || 220, H = cv.clientHeight || 260; renderer.setSize(W, H, false);
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = T.SRGBColorSpace;
+    const { scene, cam, tro } = rk3Scene(T, renderer, t); cam.aspect = W / H; cam.updateProjectionMatrix();
+    cv.closest(".rk3-tro")?.classList.add("on");
+    const t0 = performance.now(), loop = now => { if (!cv.isConnected) { renderer.dispose(); scene.traverse(o => { o.geometry?.dispose(); }); return; }
+      const s = (now - t0) / 1000; tro.rotation.y = Math.sin(s * .55) * .62; for (const m of tro.userData.spin) m.rotation.y = s * 1.2; tro.userData.dash.forEach((d, i) => d.rotation.z = s * (i % 2 ? -.5 : .5)); if (tro.userData.orbit) tro.userData.orbit.rotation.y = s * .9;
+      if (!document.hidden) renderer.render(scene, cam); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop); }
+}
+// Standbild eines Pokals (für „Als Nächstes“)
+async function rk3Snap(t, px = 160) { if (RK3_CACHE[t]) return RK3_CACHE[t]; const T = await rk3Lib(); const cv = document.createElement("canvas");
+  const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(px, Math.round(px * 1.18), false); r.toneMapping = T.ACESFilmicToneMapping; r.outputColorSpace = T.SRGBColorSpace;
+  const { scene, cam, tro } = rk3Scene(T, r, t); cam.aspect = 1 / 1.18; cam.updateProjectionMatrix(); tro.rotation.y = -.35; r.render(scene, cam); const url = cv.toDataURL("image/png"); r.dispose(); r.forceContextLoss?.(); return RK3_CACHE[t] = url; }
+async function rk3Thumbs() { for (const im of document.querySelectorAll("img.rk3s:not([src])")) { try { im.src = await rk3Snap(+im.dataset.tier); im.closest(".nx")?.classList.add("on"); } catch (e) {} } }
+
+// Platzierung: Top X % aller Spieler (zählt nur – kostet praktisch nichts); ohne Zugriff: unter deinen Freunden
+let rkTopBusy = false;
+async function rkTopPct() { const rp = Math.round(rankState().rp); if (rkTopBusy || (APP.top && APP.top.rp === rp && Date.now() - APP.top.at < 600000)) return; rkTopBusy = true;
+  let res = null;
+  try { const col = collection(db, "profiles"), [hi, all] = await Promise.all([getCountFromServer(query(col, where("rp", ">", rp))), getCountFromServer(query(col, where("rp", ">=", 0)))]);
+    const n = all.data().count, h = hi.data().count; if (n > 0) res = { pct: Math.max(1, Math.min(100, Math.ceil((h + 1) / Math.max(n, h + 1) * 100))), n: Math.max(n, h + 1), fr: false }; } catch {}
+  if (!res) { const fs = (typeof frFriends === "function" ? frFriends() : []).filter(f => !f.private), n = fs.length + 1, h = fs.filter(f => (f.rp || 0) > rp).length; if (n > 1) res = { pct: Math.max(1, Math.ceil((h + 1) / n * 100)), n, fr: true }; }
+  const old = APP.top?.pct; APP.top = { rp, at: Date.now(), ...(res || { pct: null }) }; rkTopBusy = false;
+  if (old !== APP.top.pct && S.tab === "perf" && (S.perfView || "rank") === "rank") renderPerf(); }
+// Effektfarbe je Rang (Kreis, Leuchten, Kurve) – echte Metallfarben
+const RK_FX = ["#D2884F", "#C3CEDA", "#FFC83D", "#7FE0D0", "#6EA8FF", "#3DDC84", "#FF4F6D", "#FF9A2E", "#FF6FD0", "#B57BFF", "#8FD8FF"];
+function rankCard3() {
+  const st = rankState(), r = RANKS[st.tier], nx = st.next, tier = st.tier;
+  if (!st.placed) return `<div class="card rank-card rk3c" style="--rc:#9a9aa6;--tc:#9a9aa6"><div class="rk3-top"><div class="rk3-ringw"><svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/></svg>
+      <svg viewBox="0 0 100 100" style="width:118px;height:118px;position:relative"><circle cx="50" cy="50" r="40" fill="#131318" stroke="#3a3a44" stroke-width="5"/><circle cx="50" cy="50" r="30" fill="none" stroke="#2a2a33" stroke-width="2" stroke-dasharray="4 6"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="800" fill="#5a5a66">?</text></svg></div>
+      <div class="rk3-info"><div class="k">Dein Rang</div><div class="rank-n">Ohne Rang</div><div class="d">Noch nicht eingestuft</div><div class="d2">Erledige deine <b>erste Aufgabe</b> – dann wirst du in <b>Bronze</b> eingestuft.</div></div></div>
+    <details class="rank-ladder" open><summary>Alle Ränge & Regeln</summary>${RANKS.map((x, i) => `<div class="rl rk3l lock ${x.god ? "godrow" : ""}" style="--rc:${rkLet(i)}">${rkGl(i, true)}<b>${x.n}</b><small>ab ${fmtN(x.min, 0)} RP</small><small>−${String(x.cost).replace(".", ",")}/Tag</small></div>`).slice().reverse().join("")}</details></div>`;
+  const pct = nx ? Math.max(0, Math.min(100, (st.rp - r.min) / (nx.min - r.min) * 100)) : 100;
+  const danger = tier > 0 && st.rp - r.cost < st.floor, need = Math.ceil(st.floor - (st.rp - r.cost)), inBuf = tier > 0 && st.rp < r.min && !danger;
+  const t = st.today, f1 = v => fmtN(v, 1), chartPts = st.hist.slice(-90), ac = RK_FX[tier];
+  const me = typeof myProfile === "function" ? myProfile() : { name: "?" };
+  return `<div class="card rank-card rk3c ${r.god ? "god rk3god" : ""}" style="--rc:${ac};--tc:${ac}">${r.god ? `<div class="rk3-stars"></div><div class="rk3-shoot"></div>` : ""}
+    <div class="rk3-top"><div class="rk3-ringw">${(() => { const C = 2 * Math.PI * 46, off = C * (1 - pct / 100), ang = (pct / 100 * 360 - 90) * Math.PI / 180;
+        if (r.god) return `<svg class="rk3-pr" viewBox="0 0 100 100"><defs><linearGradient id="rk3cos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#7A5CFF" stroke-opacity=".35" stroke-width="7" class="rk3-cosb"/><g class="rk3-spin"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#rk3cos)" stroke-width="3.8"/>${[0, 90, 180, 270].map(a => `<circle cx="${(50 + Math.cos(a * Math.PI / 180) * 46).toFixed(1)}" cy="${(50 + Math.sin(a * Math.PI / 180) * 46).toFixed(1)}" r="2.2" fill="#fff"/>`).join("")}</g><g class="rk3-spin r">${[...Array(14)].map((_, i) => { const a = i * 25.7 * Math.PI / 180, q = 50 + (i % 2 ? 4 : 1); return `<circle cx="${(50 + Math.cos(a) * q).toFixed(1)}" cy="${(50 + Math.sin(a) * q).toFixed(1)}" r="${i % 3 ? .6 : 1.1}" fill="${["#fff", "#FFB8EE", "#9FE9FF"][i % 3]}"/>`; }).join("")}</g></svg>`;
+        return `<svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc" cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct > 1 ? `<circle cx="${(50 + Math.cos(ang) * 46).toFixed(1)}" cy="${(50 + Math.sin(ang) * 46).toFixed(1)}" r="3.4" fill="#fff" stroke="${ac}" stroke-width="1.6"/>` : ""}</svg>`; })()}${rkSym(tier, 126)}</div>
+      <div class="rk3-info"><div class="k">Dein Rang</div><div class="rank-n ${r.god ? "god-text" : ""}">${r.n}</div><div class="d"><b>${fmtN(st.rp, 0)} RP</b>${nx ? ` · ${Math.floor(pct)} %` : ""}</div>
+        <div class="d2">${nx ? `Noch <b>${fmtN(nx.min - st.rp, 0)} RP</b> bis <b class="${nx.god ? "god-text" : ""}">${nx.n}</b>` : `<span class="god-text" style="font-weight:800">Höchster Rang. Halte ihn!</span>`}</div>
+        ${APP.top?.pct ? `<div class="rk3-top-p"><b>Top ${APP.top.pct} %</b><span>${APP.top.fr ? "deiner Freunde" : "aller Spieler"}</span></div>` : ""}${(setTimeout(rkTopPct, 0), "")}
+        ${st.peak > tier ? `<div class="d3">Bestwert: ${rkGl(st.peak)} ${RANKS[st.peak].n}</div>` : ""}</div></div>
+    ${inBuf ? `<div class="rank-warn">🛡️ <b>Puffer aktiv:</b> Du bist noch ${r.n}. Erst unter ${fmtN(st.floor, 0)} RP steigst du ab – noch ${fmtN(st.rp - st.floor, 0)} RP Luft.</div>` : ""}
+    ${danger ? `<div class="rank-warn danger">⚠️ <b>Gefahr: Abstieg!</b> Hol heute noch ${fmtN(need, 0)} RP, sonst bist du morgen ${rkGl(tier - 1)} ${RANKS[tier - 1].n}.</div>` : ""}
+    <div class="rank-today">
+      <div><span>Heute</span><b>+${f1(t.total)}</b></div><div><span>Quote</span><b>+${f1(t.quota)}</b></div>
+      <div><span>${t.rest ? "Ruhetag" : "Training"}</span><b>+${f1(t.train)}</b></div><div><span>Rekord</span><b>+${f1(t.pr)}</b></div>
+      <div><span>Kosten</span><b class="neg">−${f1(st.cost)}</b></div></div>
+    ${chartPts.length > 1 ? lineChart([{ color: ac, label: false, pts: chartPts.map(p => ({ ...p, tip: `${dShort(p.x)}: ${fmtN(p.y, 0)} RP · ${RANKS[p.t ?? rankOf(p.y)].n}` })) }], { dec: 0, height: 150, refs: (() => { const mx = Math.max(...chartPts.map(p => p.y)), lim = RANKS[Math.min(10, tier + 2)].min; return RANKS.map((x, i) => ({ y: x.min, color: rkLet(i), glyph: RKS_GLYPH[i], i })).filter(o => o.i > 0 && o.i >= tier && o.i <= tier + 2); })() }) : ""}
+    ${APP.admin ? `<button class="btn block" data-rklab="1" style="margin:10px 0 4px">🧪 Rang-Entwürfe ansehen (nur Admin)</button>` : ""}
+    <details class="rank-ladder" open><summary>Alle Ränge & Regeln</summary>
+      <div class="note" style="margin:6px 0 10px">Pro Tag: bis zu ${GAIN.quota} RP für deine Tagesquote (volle Punkte ab ${RANK_MIN_TASKS} Aufgaben), ${GAIN.train} RP für ein vollständig eingetragenes Training (an Ruhetagen automatisch), ${GAIN.pr} RP bei einer Bestleistung. Jeder Rang kostet täglich RP – je höher, desto mehr. Nach einem Aufstieg hast du einen Puffer in Höhe der Tageskosten.</div>
+      ${RANKS.map((x, i) => `<div class="rl rk3l ${i === tier ? "on" : ""} ${i > tier ? "lock" : ""} ${x.god ? "godrow" : ""}" style="--rc:${rkLet(i)}">${rkGl(i, true)}<b>${x.n}</b><small>ab ${fmtN(x.min, 0)} RP</small><small>−${String(x.cost).replace(".", ",")}/Tag</small></div>`).slice().reverse().join("")}
+    </details></div>`;
+}
+
 function rkSymLab() { const st = rankState(), r = RANKS[st.tier], nx = st.next;
   return `<div class="rk-sec"><b>Rang-Symbole</b><small>Gleiche Optik wie die Profilrahmen (derselbe Rahmen je Rang) – in der Mitte statt deines Buchstabens ein eigenes Rang-Zeichen in der Buchstabenfarbe.</small>
     <div class="card rk-showcase"><div class="rk3-grid">${RANKS.map((x, i) => `<div>${rkSym(i, 62)}<small class="${x.god ? "god-text" : ""}">${x.n}</small><small style="opacity:.55;margin-top:0">${RKS_INFO[i]}</small></div>`).join("")}</div></div>
@@ -7487,6 +7876,272 @@ function rkSymLab() { const st = rankState(), r = RANKS[st.tier], nx = st.next;
       <div class="rk3-ex"><div>${rkSym(st.tier, 22)} <b>${r.n}</b> · ${fmtN(st.rp, 0)} RP</div>${nx ? `<div>Noch <b>${fmtN(nx.min - st.rp, 0)} RP</b> bis ${rkSym(st.tier + 1, 20)} <b>${nx.n}</b></div>` : ""}
         <div class="rk3-fr">${[st.tier, Math.min(10, st.tier + 3), 9].map(i => `<span>${rkSym(i, 18)} ${RANKS[i].n}</span>`).join("")}</div></div></div>
     <div class="card rk-card" style="margin-top:8px"><div class="rk-head">${rkSym(st.tier, 72)}<div><small>Dein Rang</small><h3>${r.n}</h3><span>${fmtN(st.rp, 0)} RP</span></div></div></div></div>`; }
+
+/* ---------- Rang-Aufstieg v2: komplett per Zeitachse gesteuert (flüssig, exakt mittig) ----------
+   0–0,8 s Hintergrund grau · 0,45–2,1 s Kreis füllt sich (schnell → langsam) · bis 2,4 s Symbol glüht weiß und zittert
+   2,4 s Symbol zerspringt in Stücke · 2,5–3,9 s Energiebänder ziehen sich spiralförmig zusammen, neue Stücke fliegen ein und setzen sich zusammen
+   4,15 s Einschlag (Lichtsäule, Druckwelle, Funken) · Farbe kommt · danach Tippen → Text + Weiter */
+const RA_COL = t => t >= 10 ? "#8FD8FF" : RK_FX[Math.max(0, t)];
+function rkAscSound(to, place, oac) {
+  const a = oac || audio(); if (!a || (!oac && !sndOn())) return; const T = Math.max(0, Math.min(10, to)), t0 = a.currentTime + .05, sr = a.sampleRate;
+  const out = a.createGain(); out.gain.value = .85; const comp = a.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .3; out.connect(comp).connect(a.destination);
+  const rl = 4.2, ir = a.createBuffer(2, Math.floor(sr * rl), sr); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.4); }
+  const rv = a.createConvolver(); rv.buffer = ir; const rvlp = a.createBiquadFilter(); rvlp.type = "lowpass"; rvlp.frequency.value = 3800; const wet = a.createGain(); wet.gain.value = .6; rv.connect(rvlp).connect(wet).connect(out);
+  const bus = (dry, rev) => { const g = a.createGain(); g.gain.value = dry; g.connect(out); const s = a.createGain(); s.gain.value = rev; g.connect(s).connect(rv); return g; };
+  const dist = (k) => { const w = a.createWaveShaper(), cu = new Float32Array(2048); for (let i = 0; i < 2048; i++) { const x = i / 1023.5 - 1; cu[i] = Math.tanh(x * k) / Math.tanh(k); } w.curve = cu; w.oversample = "2x"; return w; };
+  const nb = a.createBuffer(1, sr * 4, sr), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const env = (p, at, pts) => { p.setValueAtTime(pts[0][1], at); for (const [tt, v, k] of pts.slice(1)) k === "e" ? p.exponentialRampToValueAtTime(Math.max(v, .0001), at + tt) : p.linearRampToValueAtTime(v, at + tt); };
+  const noise = (at, dur, type, fpts, q, g, dest) => { const n = a.createBufferSource(); n.buffer = nb; const f = a.createBiquadFilter(); f.type = type; f.Q.value = q; env(f.frequency, at, fpts); const gg = a.createGain(); env(gg.gain, at, g); n.connect(f).connect(gg).connect(dest); n.start(at, Math.random() * 2); n.stop(at + dur); };
+  const tone = (at, dur, type, fpts, g, dest, det = 0) => { const o = a.createOscillator(); o.type = type; o.detune.value = det; env(o.frequency, at, fpts); const gg = a.createGain(); env(gg.gain, at, g); o.connect(gg).connect(dest); o.start(at); o.stop(at + dur); };
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12), root = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46][T];
+  const D = bus(1, .3), H = bus(.8, .8);
+  // Trommel-Schlag (Taiko): tiefer Körper + Fell
+  const drum = (at, v, f = 62) => { tone(at, .9, "sine", [[0, f * 1.6], [.08, f, "e"], [.8, f * .7, "e"]], [[0, 0], [.004, v], [.8, .0001, "e"]], D); noise(at, .35, "lowpass", [[0, 900], [.3, 150, "e"]], .8, [[0, v * .7], [.3, .0001, "e"]], D); };
+  // „Braaam“: verzerrte tiefe Blechbläser mit Filter-Öffnung
+  const braam = (at, len, v, notes) => { const pre = a.createGain(), d = dist(2.4), f = a.createBiquadFilter(), g = a.createGain(); f.type = "lowpass"; f.Q.value = 1.1; env(f.frequency, at, [[0, 180], [.12, 1900, "e"], [len * .5, 700, "e"], [len, 250, "e"]]);
+    env(g.gain, at, [[0, 0], [.05, v], [len * .6, v * .7], [len, .0001, "e"]]); pre.gain.value = .35; pre.connect(d).connect(f).connect(g).connect(H);
+    notes.forEach(n => [-10, 0, 10].forEach(dt => { const o = a.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(n); o.detune.value = dt; o.connect(pre); o.start(at); o.stop(at + len + .05); })); };
+  // Chor „Aah“ (Formanten) – mächtige Fläche
+  const choir = (at, len, v, notes) => { const g = a.createGain(); env(g.gain, at, [[0, 0], [.5, v], [len * .7, v * .8], [len, .0001, "e"]]); g.connect(H);
+    notes.forEach(n => [-14, -5, 5, 14].forEach(dt => { const o = a.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(n); o.detune.value = dt; const v1 = a.createOscillator(), vg = a.createGain(); v1.frequency.value = 5 + Math.random(); vg.gain.value = 6; v1.connect(vg).connect(o.detune);
+      [[700, 7, 1], [1150, 8, .7], [2600, 9, .25]].forEach(([fq, q, m]) => { const f = a.createBiquadFilter(), mg = a.createGain(); f.type = "bandpass"; f.frequency.value = fq; f.Q.value = q; mg.gain.value = m; o.connect(f).connect(mg).connect(g); });
+      o.start(at); v1.start(at); o.stop(at + len + .05); v1.stop(at + len + .05); })); };
+  // 1) Aufladen: Grollen + Bass-Drone + schneller werdende Trommeln + umgekehrter Sog
+  noise(t0 + .2, 2.3, "lowpass", [[0, 90], [2.2, 400, "e"]], .8, [[0, 0], [2.1, .7], [2.2, 0]], D);
+  { const d = dist(1.8), f = a.createBiquadFilter(), g = a.createGain(); f.type = "lowpass"; env(f.frequency, t0 + .3, [[0, 150], [2.1, 900, "e"]]); env(g.gain, t0 + .3, [[0, 0], [2.05, .22], [2.1, 0]]); d.connect(f).connect(g).connect(D);
+    [-8, 8].forEach(dt => { const o = a.createOscillator(); o.type = "sawtooth"; o.detune.value = dt; env(o.frequency, t0 + .3, [[0, hz(root)], [2.1, hz(root + 5), "e"]]); o.connect(d); o.start(t0 + .3); o.stop(t0 + 2.45); }); }
+  [.55, 1.05, 1.45, 1.75, 1.98, 2.15, 2.27].forEach((x, i) => drum(t0 + x, .35 + i * .06, 55));
+  noise(t0 + .9, 1.5, "bandpass", [[0, 400], [1.45, 3500, "e"]], 1, [[0, 0], [1.4, .35], [1.5, 0]], H);
+  // Risse (Knacken, trocken)
+  [1350, 1480, 1600, 1720, 1820, 1910, 1990, 2060, 2150].forEach((ms, i) => { const at = t0 + ms / 1000; noise(at, .09, "bandpass", [[0, 1800 + i * 120], [.08, 900, "e"]], 2, [[0, .55], [.08, .0001, "e"]], D); tone(at, .12, "sine", [[0, 120], [.1, 60, "e"]], [[0, .3], [.1, .0001, "e"]], D); });
+  // 2) Zerbrechen: schwerer Bruch + Gesteinsbröckeln
+  const ts = t0 + 2.4; drum(ts, 1, 48); noise(ts, .5, "lowpass", [[0, 5000], [.45, 300, "e"]], .7, [[0, .9], [.45, .0001, "e"]], D);
+  for (let i = 0; i < 22; i++) noise(ts + .05 + Math.random() * .6, .07, "bandpass", [[0, 300 + Math.random() * 900], [.06, 200, "e"]], 3, [[0, .3 + Math.random() * .3], [.06, .0001, "e"]], H);
+  // 3) Sog: tiefes Anschwellen + steigender Drone-Akkord
+  noise(ts + .3, 1.5, "lowpass", [[0, 200], [1.42, 5000, "e"]], 1.2, [[0, 0], [1.3, .7], [1.45, .9], [1.48, 0]], D);
+  choir(ts + .4, 1.4, .05, [root + 12, root + 19]); braam(ts + .6, 1.15, .05, [root - 12 + 24, root + 7 + 12]);
+  // 4) Einschlag 4,15 s: Sub + Trommel + BRAAAM + Chor + Streicher
+  const ti = t0 + 4.15; tone(ti, 2.6, "sine", [[0, 70], [1.6, 28, "e"]], [[0, 0], [.004, 1.3], [2.4, .0001, "e"]], D); drum(ti, 1.2, 50);
+  noise(ti, 2, "lowpass", [[0, 2500], [1.8, 100, "e"]], .7, [[0, .9], [1.9, .0001, "e"]], D);
+  const chord = [root, root + 7, root + 12, root + 19, root + 24], len = 3.6 + T * .2; braam(ti, len, .55, chord.slice(0, 4));
+  choir(ti + .05, len + 1, .1 + T * .006, [root + 12, root + 19, root + 24, root + 28]);
+  { const g = a.createGain(), f = a.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 2600; env(g.gain, ti, [[0, 0], [.25, .05], [len, .035], [len + 1.4, .0001, "e"]]); f.connect(g).connect(H);
+    [root + 24, root + 31, root + 36].forEach(n => [-9, 9].forEach(dt => { const o = a.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(n); o.detune.value = dt; o.connect(f); o.start(ti); o.stop(ti + len + 1.5); })); }
+  // höhere Ränge: zweiter Schlag (wie ein „Ba-BAAM“) und Pauken-Wirbel
+  if (T >= 4) { drum(ti + .62, .8, 46); braam(ti + .62, 2.4, .32, [root - 12 + 12, root + 7]); }
+  if (T >= 7) for (let i = 0; i < 10; i++) drum(ti + 1.4 + i * .07, .15 + i * .03, 58);
+  if (T >= 7) drum(ti + 2.15, 1, 44);
+  if (T >= 10) { braam(ti + 2.15, 3.2, .45, [root + 2, root + 9, root + 14]); choir(ti + 2.15, 3.4, .12, [root + 14, root + 21, root + 26, root + 30]); }
+}
+function rkAscTap() { const a = audio(); if (!a || !sndOn()) return; const t = a.currentTime + .01, n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .6, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  n.buffer = b; const f = a.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(1800, t + .25); const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.25, t + .15); g.gain.exponentialRampToValueAtTime(.0001, t + .55);
+  n.connect(f).connect(g).connect(a.destination); n.start(t); n.stop(t + .6); }
+function rkAsc(from, to, opt = {}) {
+  $("#rkasc")?.remove(); to = Math.max(0, Math.min(10, to)); const place = from < 0, r = RANKS[to], col = RA_COL(to), oc = place ? "#9a9aa6" : RA_COL(from), god = to >= 10, SZ = 250;
+  let seed = 7 + to * 31; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = x => 1 - Math.pow(1 - x, 3), eo4 = x => 1 - Math.pow(1 - x, 4), ei = x => x * x * x, eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eob = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const startPct = opt.pct ?? (place ? 0 : .55), C = 2 * Math.PI * 47, W = document.createElement("div"); W.id = "rkasc"; W.className = god ? "god" : ""; W.style.setProperty("--c", col);
+  const wedge = (i, n, rot = 0) => { const a0 = (i / n) * 360 + rot, a1 = ((i + 1) / n) * 360 + rot, P = d => { const q = (d - 90) * Math.PI / 180; return `${(50 + Math.cos(q) * 160).toFixed(1)}% ${(50 + Math.sin(q) * 160).toFixed(1)}%`; }; return `polygon(50% 50%, ${P(a0)}, ${P((a0 + a1) / 2)}, ${P(a1)})`; };
+  const unr = `<span class="ra-unr"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#131318" stroke="#3a3a44" stroke-width="5"/><circle cx="50" cy="50" r="30" fill="none" stroke="#2a2a33" stroke-width="2" stroke-dasharray="4 6"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="800" fill="#5a5a66">?</text></svg></span>`;
+  // unregelmäßige Bruchstücke: zackige Risse von der Mitte nach außen + zackiger Innenring
+  const pieces = (sd, nc) => { let z = sd; const rr = () => (z = (z * 16807) % 2147483647) / 2147483647;
+    let ang = [...Array(nc)].map((_, i) => (i + .5 + (rr() - .5) * .75) / nc * 6.283 + sd % 7), RR = 25 + rr() * 6, RS = [0, 7, 15, RR, RR + 9, RR + 20, 52, 80, 120, 170];
+    const cuts = ang.map(a0 => { let a1 = a0; return RS.map((r, k) => { a1 += k ? (rr() - .5) * (k < 4 ? .32 : .16) : 0; return [r, a1]; }); });
+    const xy = ([r, q]) => `${(50 + Math.cos(q) * r).toFixed(1)}% ${(50 + Math.sin(q) * r).toFixed(1)}%`, K = 3, out = [];
+    for (let i = 0; i < nc; i++) { const c0 = cuts[i], c1 = cuts[(i + 1) % nc]; const wr = i === nc - 1 ? 6.2832 : 0, e0 = c0[RS.length - 1][1], e1 = c1[RS.length - 1][1] + wr, r0 = c0[K][1], r1 = c1[K][1] + wr;
+      const arc = [1, 2, 3].map(k => [170, e0 + (e1 - e0) * k / 4]), ring = [1, 2, 3].map(k => [RR + (rr() - .5) * 5, r0 + (r1 - r0) * k / 4]), mid = (e0 + e1) / 2;
+      if (rr() < .65) { out.push({ poly: [...c0.slice(0, K + 1), ...ring, ...c1.slice(0, K + 1).reverse()], a: mid, inner: 1, cut: c0 });
+        out.push({ poly: [...c0.slice(K), ...arc, ...c1.slice(K).reverse(), ...ring.slice().reverse()], a: mid, inner: 0, cut: c0, ring: [c0[K], ...ring, c1[K]] }); }
+      else out.push({ poly: [...c0, ...arc, ...c1.slice().reverse()], a: mid, inner: 0, cut: c0 }); }
+    return out.map(p => ({ ...p, clip: `polygon(${p.poly.map(xy).join(",")})` })); };
+  const PO = pieces(13 + (from + 1) * 7, 7 + (to % 2)), PN = pieces(29 + to * 11, god ? 9 : 8);
+  const oldS = place ? unr : rkSym(from, SZ), newS = rkSym(to, SZ), NO = PO.length, NN = PN.length;
+  W.innerHTML = `<div class="ra-bg"></div><div class="ra-tint"></div>
+    <div class="ra-emb"><div class="ra-glow"></div><svg class="ra-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2.2"/><circle class="ra-prc" cx="50" cy="50" r="47" fill="none" stroke="${oc}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - startPct)).toFixed(1)}" transform="rotate(-90 50 50)"/></svg>
+      <div class="ra-l ra-old">${oldS}</div>${PO.map(p => `<div class="ra-l ra-op" style="clip-path:${p.clip}">${oldS}</div>`).join("")}
+      ${PN.map(p => `<div class="ra-l ra-np" style="clip-path:${p.clip}">${newS}</div>`).join("")}<div class="ra-l ra-new">${newS}</div></div>
+    <canvas class="ra-fx"></canvas><div class="ra-flash"></div><div class="ra-hint">Tippen</div>
+    <div class="ra-txt"><div class="ra-k">${place ? "Einstufung" : "Rangaufstieg"}</div><div class="ra-n ${god ? "god-text" : ""}">${r.n}</div>
+      <div class="ra-s">${place ? `Du wurdest in <b>${r.n}</b> eingestuft.` : `Herzlichen Glückwunsch zum Aufstieg in <b>${r.n}</b>.`}</div>
+      <div class="ra-s2">${god ? "Ganz oben angekommen. Jetzt heißt es: halten." : `Ab jetzt kostet dein Rang ${String(r.cost).replace(".", ",")} RP pro Tag.`}</div>
+      <button class="ra-btn" data-raclose="1">Weiter</button></div>`;
+  document.body.appendChild(W);
+  const $q = s => W.querySelector(s), $a = s => [...W.querySelectorAll(s)];
+  const bg = $q(".ra-bg"), tint = $q(".ra-tint"), emb = $q(".ra-emb"), ring = $q(".ra-ring"), prc = $q(".ra-prc"), old = $q(".ra-old"), ops = $a(".ra-op"), nps = $a(".ra-np"), nw = $q(".ra-new"), glow = $q(".ra-glow"), flash = $q(".ra-flash"), hint = $q(".ra-hint"), txt = $q(".ra-txt"), cv = $q(".ra-fx"), cx = cv.getContext("2d");
+  let DPR = Math.min(2, devicePixelRatio || 1), Wd = 0, Ht = 0; const fit = () => { Wd = innerWidth; Ht = innerHeight; cv.width = Wd * DPR; cv.height = Ht * DPR; }; fit(); addEventListener("resize", fit);
+  const cols = god ? ["#9FE9FF", "#ffffff", "#7A8CFF", "#C9B5FF"] : [col, fr3Mix(col, "#ffffff", .45)];
+  // Leucht-Sprites statt teurem shadowBlur
+  const SPR = {}, spr = c => SPR[c] || (SPR[c] = (() => { const s = document.createElement("canvas"); s.width = s.height = 128; const g = s.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "#fff"); gr.addColorStop(.18, c); gr.addColorStop(.5, c + "55"); gr.addColorStop(1, c + "00"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return s; })());
+  const dot = (x, y, r, c, al) => { if (al <= 0) return; cx.globalAlpha = al; cx.drawImage(spr(c), x - r, y - r, r * 2, r * 2); };
+  const path = (pts, w, c, al) => { if (pts.length < 2 || al <= 0) return; for (const [k, ww, cc, aa] of [[0, w * 7, c, .12], [1, w * 2.6, c, .4], [2, w, "#ffffff", .9]]) { cx.globalAlpha = al * aa; cx.strokeStyle = cc; cx.lineWidth = ww; cx.lineCap = "round"; cx.lineJoin = "round"; cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.stroke(); } };
+  // Zufallswerte vorab (deterministisch)
+  const oldP = PO.map(p => ({ a: p.a + R(-.25, .25), d: (p.inner ? R(70, 140) : R(170, 280)), rot: R(-200, 200), s: R(.75, 1), dl: p.inner ? R(.05, .15) : R(0, .08), drift: R(-30, 30) }));
+  const newP = PN.map((p, i) => ({ a: p.a + R(-.4, .4), d: p.inner ? R(180, 260) : R(240, 360), sw: R(1.4, 2.6) * (i % 2 ? 1 : -1), rot: R(-280, 280), dl: R(0, .34), tr: [] }));
+  // Risse: Zeitpunkte (passen zum Knack-Sound)
+  const CR = [1350, 1480, 1600, 1720, 1820, 1910, 1990, 2060, 2150], crk = PO.filter(p => p.cut).map((p, i) => ({ pts: (() => { const c = p.cut, o = []; for (let k = 0; k < c.length; k++) { if (c[k][0] <= 30) { o.push(c[k]); continue; } const p0 = c[k - 1], f = (30 - p0[0]) / (c[k][0] - p0[0]); o.push([30, p0[1] + (c[k][1] - p0[1]) * f]); break; } return o; })(), t: CR[i % CR.length], ring: p.ring && p.ring.filter(() => 1), tr: CR[Math.min(CR.length - 1, i + 3)] }));
+  const ribbons = [...Array(god ? 6 : 4)].map((_, i) => ({ a: i / (god ? 6 : 4) * 6.283 + R(-.3, .3), R0: R(300, 380), sw: R(2, 2.8), dl: R(0, .25), c: cols[i % cols.length], w: R(2.2, 3.6) }));
+  const sparks = [...Array(god ? 120 : 70)].map((_, i) => { const a = R(0, 6.283), s = R(140, 620); return { a, s, l: R(.6, 1.6), c: cols[i % cols.length], z: R(1.5, 3.5) }; });
+  const rays = [...Array(god ? 28 : 18)].map(() => ({ a: R(0, 6.283), l: R(170, 460), w: R(1, 2.6) }));
+  const shards = [...Array(40)].map(() => ({ a: R(0, 6.283), s: R(160, 520), l: R(.4, .9), z: R(1, 2.6) }));
+  const stars = god ? [...Array(160)].map(() => ({ x: rnd(), y: rnd(), s: R(.5, 1.7), p: R(0, 6.28) })) : [];
+  let tapT = 0, closed = false, last = -1;
+  const T_FILL0 = 450, T_FILL1 = 2100, T_BURST = 2400, T_IN0 = 2550, T_IN1 = 3950, T_IMP = 4150, T_IDLE = 5400;
+  const render = t => {
+    if (closed) return; const tt = t / 1000;
+    // Mittelpunkt (nach Antippen wandert das Symbol nach oben)
+    const up = tapT ? eo(cl((t - tapT) / 700)) : 0, X = Wd / 2, Y = Ht * (.44 - .14 * up);
+    bg.style.opacity = cl(t / 800); tint.style.opacity = cl((t - T_IMP) / 1200);
+    emb.style.left = X + "px"; emb.style.top = Y + "px";
+    // Ring füllen + Symbol aufladen
+    const u = cl((t - T_FILL0) / (T_FILL1 - T_FILL0)), p = startPct + (1 - startPct) * eo4(u); prc.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
+    const full = t > T_FILL1; prc.style.stroke = full ? "#fff" : oc; ring.style.opacity = t < T_BURST ? cl(t / 500) : 0; ring.style.filter = full ? "drop-shadow(0 0 8px #fff)" : "";
+    const w = cl((t - 1500) / 900), shk = t > 1650 && t < T_BURST ? (t - 1650) / 750 * 3.2 : 0;
+    old.style.opacity = t < T_BURST ? cl(t / 500) : 0; old.style.filter = `brightness(${1 + w * w * 5}) saturate(${1 - w * .85})`;
+    old.style.transform = `translate(${(Math.sin(t * .11) * shk).toFixed(2)}px,${(Math.cos(t * .137) * shk).toFixed(2)}px) scale(${1 + w * .04})`;
+    // altes Symbol zerspringt in Stücke
+    const b = cl((t - T_BURST) / 1100);
+    ops.forEach((el, i) => { const q = oldP[i], v = cl((b - q.dl) / (1 - q.dl)); if (t < T_BURST || b >= 1) { el.style.opacity = 0; return; } const e = eo(v); el.style.opacity = (1 - Math.pow(v, 1.6)).toFixed(3);
+      el.style.filter = `brightness(${(4 - 2.6 * e).toFixed(2)}) saturate(${(.3 + .7 * e).toFixed(2)})`;
+      el.style.transform = `translate(${(Math.cos(q.a) * q.d * e + q.drift * v).toFixed(1)}px,${(Math.sin(q.a) * q.d * e + 40 * v * v).toFixed(1)}px) rotate(${(q.rot * e).toFixed(1)}deg) scale(${((1 - .25 * e) * q.s).toFixed(3)})`; });
+    // neue Stücke fliegen spiralförmig ein und setzen sich zusammen
+    const assembled = t >= T_IN1;
+    nps.forEach((el, i) => { const q = newP[i], v = cl(((t - T_IN0) / (T_IN1 - T_IN0) - q.dl) / (1 - .38)); if (t < T_IN0 || v <= 0 || t >= T_IN1) { el.style.opacity = 0; q.pos = null; return; }
+      const e = eio(v), rad = q.d * (1 - e), ang = q.a + q.sw * (1 - e), dx = Math.cos(ang) * rad, dy = Math.sin(ang) * rad;
+      el.style.opacity = cl(v * 4).toFixed(3); el.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${(q.rot * (1 - e)).toFixed(1)}deg) scale(${(.8 + .2 * e).toFixed(3)})`; q.pos = [X + dx, Y + dy, v]; });
+    // fertiges neues Symbol: zusammengesetzt (weiß) → Einschlag → Farbe
+    const im = cl((t - T_IMP) / 1100), pre = cl((t - T_IN1) / (T_IMP - T_IN1));
+    nw.style.opacity = assembled ? 1 : 0; const pop = t < T_IMP ? 1 + .04 * pre : 1 + (t < T_IMP + 500 ? (1 - eo(cl((t - T_IMP) / 500))) * .1 : 0);
+    nw.style.transform = `scale(${pop.toFixed(4)})`; nw.style.filter = t < T_IMP ? `brightness(${(1.8 + 5.2 * pre * pre).toFixed(3)}) saturate(${(1 - pre).toFixed(3)})` : `brightness(${(1 + 6 * Math.pow(1 - im, 2.2)).toFixed(3)}) saturate(${im.toFixed(3)})`;
+    nps.forEach(el => el.style.filter = "brightness(1.8)");
+    glow.style.opacity = t > T_IMP ? (cl((t - T_IMP) / 600) * (.8 + .2 * Math.sin(tt * 2.4))).toFixed(3) : (t > T_IN1 ? pre * .5 : 0);
+    // Blitze
+    const fl = Math.max(t > T_BURST ? Math.max(0, 1 - (t - T_BURST) / 380) * .55 : 0, t > T_IMP ? Math.max(0, 1 - (t - T_IMP) / 900) : 0); flash.style.opacity = fl.toFixed(3);
+    hint.style.opacity = t > T_IDLE + 500 && !tapT ? (.45 + .3 * Math.sin(tt * 3.2)).toFixed(3) : 0;
+    txt.style.opacity = tapT ? cl((t - tapT - 150) / 500) : 0; txt.style.transform = `translate(-50%, ${(18 * (1 - eo(cl((t - tapT - 150) / 700)))).toFixed(1)}px)`; txt.style.pointerEvents = tapT ? "auto" : "none"; txt.style.top = (Y + 168) + "px";
+    // ---------- Canvas ----------
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, Wd, Ht); cx.globalCompositeOperation = "lighter";
+    if (god && t > T_IMP) { const k = cl((t - T_IMP) / 1500); for (const s of stars) { cx.globalAlpha = k * (.3 + .7 * Math.abs(Math.sin(tt * 1.1 + s.p))); cx.fillStyle = "#fff"; cx.fillRect(s.x * Wd, s.y * Ht, s.s, s.s); } }
+    // Aufladen: Funken saugen sich ins Symbol
+    if (t > 900 && t < T_BURST) for (let i = 0; i < 26; i++) { const ph = ((tt * .9 + i / 26) % 1), a = i * 2.39, rr = 170 * (1 - ph * ph); dot(X + Math.cos(a) * rr, Y + Math.sin(a) * rr, 7, full ? "#ffffff" : oc, cl((t - 900) / 800) * ph * .9); }
+    if (t > CR[0] && t < T_BURST) for (const c of crk) { const g = cl((t - c.t) / 220); if (g <= 0) continue; const n = c.pts.length, upto = g * (n - 1), pts = [];
+        for (let k = 0; k <= Math.floor(upto); k++) pts.push(c.pts[k]); if (upto % 1 && Math.floor(upto) + 1 < n) { const p0 = c.pts[Math.floor(upto)], p1 = c.pts[Math.floor(upto) + 1], f = upto % 1; pts.push([p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f]); }
+        const px = pts.map(([r, q]) => [X + Math.cos(q) * r / 100 * SZ, Y + Math.sin(q) * r / 100 * SZ]); path(px, 1.3, oc, .95); const tip = px[px.length - 1]; if (g < 1) dot(tip[0], tip[1], 12, "#ffffff", .9);
+        if (c.ring && t > c.tr) { const g2 = cl((t - c.tr) / 200), rp = c.ring.slice(0, Math.max(2, Math.ceil(g2 * c.ring.length))).map(([r, q]) => [X + Math.cos(q) * r / 100 * SZ, Y + Math.sin(q) * r / 100 * SZ]); path(rp, 1.1, oc, .9 * g2); } }
+    if (t > T_BURST - 400 && t < T_BURST + 200) dot(X, Y, 110 + 60 * cl((t - T_BURST + 400) / 400), "#ffffff", t < T_BURST ? cl((t - T_BURST + 400) / 400) * .6 : (1 - (t - T_BURST) / 200) * .9);
+    // Zerspringen: Splitter-Funken + Blitz-Ring
+    if (b > 0 && b < 1) { for (const s of shards) { const e = eo(b), d = s.s * e; dot(X + Math.cos(s.a) * d, Y + Math.sin(s.a) * d * .85, 6 * s.z * (1 - b), "#ffffff", 1 - b); }
+      const rr = 40 + 260 * eo(b); cx.globalAlpha = (1 - b) * .9; cx.strokeStyle = oc; cx.lineWidth = 8 * (1 - b) + 1; cx.beginPath(); cx.ellipse(X, Y, rr, rr * .9, 0, 0, 6.283); cx.stroke(); }
+    // Energiebänder spiralen nach innen
+    const rb = (t - T_BURST - 100) / (T_IN1 - T_BURST - 100);
+    if (rb > 0 && rb < 1.1) for (const q of ribbons) { const hd = cl((rb - q.dl) / (1 - q.dl) * 1.05), tail = cl(hd - .45); if (hd <= 0) continue; const pts = [];
+      for (let k = 0; k <= 26; k++) { const s = tail + (hd - tail) * k / 26, rr = q.R0 * (1 - eio(s)) , ang = q.a + q.sw * eio(s); pts.push([X + Math.cos(ang) * rr * 1.15, Y + Math.sin(ang) * rr * .62]); }
+      path(pts, q.w, q.c, Math.min(1, (1 - tail) * 1.4)); const hp = pts[pts.length - 1]; dot(hp[0], hp[1], 16, q.c, .9); }
+    // Spuren der einfliegenden Stücke
+    for (const q of newP) { if (q.pos && q.pos[2] < 1) { q.tr.push([q.pos[0], q.pos[1]]); if (q.tr.length > 9) q.tr.shift(); path(q.tr, 2.2, cols[0], .55); dot(q.pos[0], q.pos[1], 22, cols[0], .55); } else q.tr = []; }
+    // Kern lädt sich vor dem Einschlag
+    if (t > T_IN1 - 300 && t < T_IMP + 100) dot(X, Y, 60 + 90 * pre, "#ffffff", .25 + .55 * pre);
+    // Lichtlinien quer
+    for (const [ts, len, str] of [[T_BURST, 650, .7], [T_IMP, 1100, 1]]) { const v = (t - ts) / len; if (v > 0 && v < 1) { const gr = cx.createLinearGradient(0, 0, Wd, 0); gr.addColorStop(0, col + "00"); gr.addColorStop(.35, col); gr.addColorStop(.5, "#ffffff"); gr.addColorStop(.65, col); gr.addColorStop(1, col + "00");
+      cx.globalAlpha = str * (1 - v); cx.fillStyle = gr; const h = 2 + (1 - v) * 5; cx.fillRect(0, Y - h / 2, Wd, h); cx.globalAlpha = str * (1 - v) * .35; cx.fillRect(0, Y - h * 3, Wd, h * 6); } }
+    // Einschlag: Lichtsäule, Strahlen, Druckwellen, Funken
+    const v = (t - T_IMP) / 1400;
+    if (v > 0 && v < 1) { const k = 1 - v, bw = 30 * k * k + 2, gb = cx.createLinearGradient(X - bw * 3, 0, X + bw * 3, 0); gb.addColorStop(0, col + "00"); gb.addColorStop(.4, col); gb.addColorStop(.5, "#ffffff"); gb.addColorStop(.6, col); gb.addColorStop(1, col + "00");
+      cx.globalAlpha = Math.min(1, k * 1.5); cx.fillStyle = gb; cx.fillRect(X - bw * 3, 0, bw * 6, Y); dot(X, Y, 230 * (1 - v * .5), col, k * .9); dot(X, Y, 120, "#ffffff", k);
+      for (const ry of rays) path([[X + Math.cos(ry.a) * 40, Y + Math.sin(ry.a) * 40], [X + Math.cos(ry.a) * ry.l * (.35 + eo(v)), Y + Math.sin(ry.a) * ry.l * (.35 + eo(v))]], ry.w, col, k * .8);
+      for (const [dl, mx, c2] of god ? [[0, 480, col], [.1, 340, "#7FE3FF"], [.2, 220, "#FF6FD8"]] : [[0, 440, col], [.12, 260, "#ffffff"]]) { const w2 = cl((v - dl) / (1 - dl)); if (w2 <= 0 || w2 >= 1) continue; const rr = 70 + eo(w2) * mx; cx.globalAlpha = (1 - w2) * .85; cx.strokeStyle = c2; cx.lineWidth = 12 * (1 - w2) + 1; cx.beginPath(); cx.ellipse(X, Y, rr, rr * .9, 0, 0, 6.283); cx.stroke(); } }
+    const sv = (t - T_IMP) / 1000; if (sv > 0) for (const s of sparks) { const age = sv / s.l; if (age >= 1) continue; const d = s.s * eo(Math.min(1, sv * 1.2)) * (1 - .25 * age), gy = 40 * sv * sv; dot(X + Math.cos(s.a) * d, Y + Math.sin(s.a) * d + gy, 5 * s.z * (1 - age * .6), s.c, (1 - age)); }
+    // Ruhe: aufsteigende Glut
+    if (t > T_IDLE) for (let i = 0; i < (god ? 22 : 14); i++) { const ph = ((tt * .28 + i * .618) % 1), x = X + Math.sin(i * 7.3 + tt * .6) * (40 + i * 4), y = Y + 70 - ph * 220; dot(x, y, 6, cols[i % cols.length], Math.sin(ph * Math.PI) * .7 * cl((t - T_IDLE) / 800)); }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+  };
+  W._render = render; W._tap = t => { if (!tapT) tapT = t; };
+  if (!opt.capture) { const t0 = performance.now(); if (!opt.mute) rkAscSound(to, place); if (navigator.vibrate) try { setTimeout(() => navigator.vibrate(30), T_BURST); setTimeout(() => navigator.vibrate([70, 40, 160]), T_IMP); } catch {}
+    const loop = now => { if (!W.isConnected || closed) return; last = now - t0; render(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    W.addEventListener("click", e => { if (e.target.closest("[data-raclose]")) { closed = true; W.classList.add("out"); setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); return; }
+      if (last > T_IDLE - 400 && !tapT) { tapT = last; rkAscTap(); } }); }
+  return W;
+}
+function rkAscLab() { const st = rankState();
+  return `<div class="rk-sec"><b>Rang-Aufstieg testen</b><small>Spielt die Aufstiegs-Animation mit Sound ab (Ton am Handy an). Tippe am Ende auf das Symbol für den Text.</small><button class="btn" data-action="achtest" style="margin-top:8px;width:100%">Erfolgs-Meldung testen</button>
+    <div class="ra-lab"><button class="btn" data-action="ratest" data-ft="-1:0">Einstufung → ${rkGl(0)} Bronze</button>${RANKS.slice(1).map((x, i) => `<button class="btn" data-action="ratest" data-ft="${i}:${i + 1}">${rkGl(i)} → ${rkGl(i + 1)} ${x.n}</button>`).join("")}</div></div>`; }
+
+/* ---------- Erfolge: Symbole statt Emojis, kleiner Rahmen in Rangfarben (eckig-rund) ---------- */
+const ZAG = {   // 24×24, Linien in currentColor; Klasse f = gefüllte Fläche (leicht transparent)
+  dumbbell: `<path class="f" d="M5 8h2.5v8H5zM16.5 8H19v8h-2.5z"/><path d="M2.5 10v4M21.5 10v4M5 8h2.5v8H5zM16.5 8H19v8h-2.5zM7.5 12h9"/>`,
+  flame: `<path class="f" d="M12 2.5c2.5 3.3 6 5.7 5.8 11C17.6 18.5 15 21.5 12 21.5s-5.8-3-5.9-7.6C6 10.6 8.4 9 9.2 6c.7 2 1.4 3 2.7 3.4-.5-2.4-.4-4.6.1-6.9z"/><path d="M12 2.5c2.5 3.3 6 5.7 5.8 11C17.6 18.5 15 21.5 12 21.5s-5.8-3-5.9-7.6C6 10.6 8.4 9 9.2 6c.7 2 1.4 3 2.7 3.4-.5-2.4-.4-4.6.1-6.9z"/>`,
+  check: `<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8"/>`,
+  week: `<rect class="f" x="3.5" y="5" width="17" height="15.5" rx="3"/><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/>`,
+  crown: `<path class="f" d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11z"/><path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11zM3 21h18"/>`,
+  trophy: `<path class="f" d="M7 3.5h10v5.5a5 5 0 0 1-10 0z"/><path d="M7 3.5h10v5.5a5 5 0 0 1-10 0zM7 5.5H4a3.2 3.2 0 0 0 3.4 4.2M17 5.5h3a3.2 3.2 0 0 1-3.4 4.2M12 14v3.5M8 21h8M9.5 17.5h5"/>`,
+  layers: `<path class="f" d="M12 3l9 4.8-9 4.8-9-4.8z"/><path d="M12 3l9 4.8-9 4.8-9-4.8zM3 12.2l9 4.8 9-4.8M3 16.4l9 4.8 9-4.8"/>`,
+  repeat: `<path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/>`,
+  plate: `<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/>`,
+  shoe: `<path class="f" d="M3 17.5V9l4 1.5L10 7l2.5 3.5c3.5 1 8.5 2 8.5 5.5v1.5z"/><path d="M3 17.5V9l4 1.5L10 7l2.5 3.5c3.5 1 8.5 2 8.5 5.5v1.5zM3 20.5h18M12.5 10.5l-1.5 2M15 11.3l-1.3 2"/>`,
+  road: `<path class="f" d="M9 3h6l4.5 18h-15z"/><path d="M9 3L4.5 21M15 3l4.5 18M12 5v2.5M12 10.5v3M12 16.5v3"/>`,
+  watch: `<circle class="f" cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M12 2.5V6M18.5 7l1.5-1.5"/>`,
+  hourglass: `<path class="f" d="M7 3h10c0 5-5 6-5 9 0-3-5-4-5-9z"/><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>`,
+  scale: `<rect class="f" x="3.5" y="3.5" width="17" height="17" rx="4"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 9.5a5 5 0 0 1 8 0l-2.4 2.4a1.6 1.6 0 0 0-3.2 0z"/>`,
+  flask: `<path class="f" d="M7.2 14h9.6l2.5 4.5a1.8 1.8 0 0 1-1.6 2.5H6.3a1.8 1.8 0 0 1-1.6-2.5z"/><path d="M9.5 3h5M10 3v6l-5.3 9.5A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.6-2.5L14 9V3M7.2 14h9.6"/>`,
+  list: `<rect class="f" x="4" y="3" width="16" height="18" rx="3"/><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8.5l1.2 1.2L11.5 7.5M13.5 8.5h3M8 14l1.2 1.2 2.3-2.2M13.5 14h3"/>`,
+  kettle: `<path class="f" d="M5 15.5a7 7 0 0 1 14 0c0 2.5-1.6 4.5-4 5H9c-2.4-.5-4-2.5-4-5z"/><path d="M5 15.5a7 7 0 0 1 14 0c0 2.5-1.6 4.5-4 5H9c-2.4-.5-4-2.5-4-5zM8.5 9.6V7a3.5 3.5 0 0 1 7 0v2.6"/>`,
+  zap: `<path class="f" d="M13.5 2L4.5 13.5H11L10 22l9-11.5h-6.5z"/><path d="M13.5 2L4.5 13.5H11L10 22l9-11.5h-6.5z"/>`,
+  boxes: `<path class="f" d="M3.5 12.5h8v8h-8zM12.5 12.5h8v8h-8zM8 4.5h8v8H8z"/><path d="M3.5 12.5h8v8h-8zM12.5 12.5h8v8h-8zM8 4.5h8v8H8z"/>`,
+  mountain: `<path class="f" d="M2 20L9 8l4 6.5 2.5-3.5L22 20z"/><path d="M2 20L9 8l4 6.5 2.5-3.5L22 20zM7.3 11l1.7 1.5 1.5-1.4"/>`,
+  target: `<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>`,
+  chart: `<path class="f" d="M3.5 20.5V16l4.5-5 3.5 3 6.5-7.5v14z"/><path d="M3.5 20.5h17M3.5 16l4.5-5 3.5 3 6.5-7.5M14.5 6.5H18V10"/>`,
+  moon: `<path class="f" d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>`,
+  timer: `<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/><path class="f" d="M12 12V7.5A4.5 4.5 0 1 1 7.5 12z"/>`,
+  compass: `<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/>`,
+  prism: `<path class="f" d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>`,
+  arm: `<path class="f" d="M4 18c0-6 2-10 5-12l2 2-1.5 3c2.5-.5 6.5 0 8.5 3s0 6-3 6z"/><path d="M4 18c0-6 2-10 5-12l2 2-1.5 3c2.5-.5 6.5 0 8.5 3s0 6-3 6H4z"/>`,
+  pill: `<rect class="f" x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="M9.7 9.4l4.6 5.2"/>`,
+  drop: `<path class="f" d="M12 2.5c3.8 4.6 6.5 8.3 6.5 11.8a6.5 6.5 0 0 1-13 0C5.5 10.8 8.2 7.1 12 2.5z"/><path d="M12 2.5c3.8 4.6 6.5 8.3 6.5 11.8a6.5 6.5 0 0 1-13 0C5.5 10.8 8.2 7.1 12 2.5zM9 14.5a3 3 0 0 0 3 3"/>`,
+  book: `<path class="f" d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/>`,
+  sleep: `<path class="f" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM15 3.5h3.5L15 7.5h3.5"/>`,
+  lotus: `<path class="f" d="M12 4c2.5 2.8 2.6 7.7 0 11.5C9.4 11.7 9.5 6.8 12 4z"/><path d="M12 4c2.5 2.8 2.6 7.7 0 11.5C9.4 11.7 9.5 6.8 12 4zM12 15.5c-3-1-5.5-3.8-5.6-7.4 2.6 1.2 4.8 4 5.6 7.4zM12 15.5c3-1 5.5-3.8 5.6-7.4-2.6 1.2-4.8 4-5.6 7.4zM12 15.5C7.8 16 4 14.5 2.5 11.5c3.6-.2 7.2 1.4 9.5 4zM12 15.5c4.2.5 8-1 9.5-4-3.6-.2-7.2 1.4-9.5 4zM6 19.5h12"/>`,
+  steps: `<path class="f" d="M7.5 3c1.8 0 3 2 3 4.5S9.3 12 7.5 12 4.5 10 4.5 7.5 5.7 3 7.5 3zM16.5 8c1.8 0 3 2 3 4.5S18.3 17 16.5 17s-3-2-3-4.5 1.2-4.5 3-4.5z"/><path d="M5.5 14.5h4v2a2 2 0 0 1-4 0zM14.5 19.5h4v.5a2 2 0 0 1-4 0z"/>`,
+  snow: `<path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2"/>`,
+  apple: `<path class="f" d="M12 8c-1.5-1.2-5.5-1.8-7 1.5-1.6 3.5.5 9.5 3.5 11 1.4.7 2.3.2 3.5.2s2.1.5 3.5-.2c3-1.5 5.1-7.5 3.5-11C17.5 6.2 13.5 6.8 12 8z"/><path d="M12 8c-1.5-1.2-5.5-1.8-7 1.5-1.6 3.5.5 9.5 3.5 11 1.4.7 2.3.2 3.5.2s2.1.5 3.5-.2c3-1.5 5.1-7.5 3.5-11C17.5 6.2 13.5 6.8 12 8zM12 8c0-2 1-4 3-5"/>`,
+  pen: `<path class="f" d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M15.5 4.5l4 4L9 19H5v-4zM13 7l4 4"/>`,
+  cap: `<path class="f" d="M12 4L1.5 9 12 14l10.5-5z"/><path d="M12 4L1.5 9 12 14l10.5-5zM6 11.5V16c3.5 2.7 8.5 2.7 12 0v-4.5M22.5 9v5"/>`,
+  glove: `<path class="f" d="M6 10.5C6 6.5 8.5 4 12 4h2.5c3 0 5 2.2 5 5.5v3.5c0 2.6-1.4 4.6-3.5 5.5V21H8v-3.5c-1.3-1-2-2.6-2-4.5z"/><path d="M6 10.5C6 6.5 8.5 4 12 4h2.5c3 0 5 2.2 5 5.5v3.5c0 2.6-1.4 4.6-3.5 5.5V21H8v-3.5c-1.3-1-2-2.6-2-4.5zM6 11h5.5a2 2 0 0 1 0 4H9M8 18h8"/>`,
+  waves: `<path d="M2.5 8.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 3-1.5M2.5 13c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 3-1.5M2.5 17.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 3-1.5"/>`,
+  bike: `<circle class="f" cx="6" cy="16" r="4"/><circle class="f" cx="18" cy="16" r="4"/><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h6l2 8M10 8l2.5 8H6M14.5 5H17"/>`,
+  pullup: `<path d="M3 4h18M8 4v4.5M16 4v4.5"/><circle class="f" cx="12" cy="10" r="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 8.5c1 3 2 4 4 4.5 2-.5 3-1.5 4-4.5M12 13v4.5M9.5 21l2.5-3.5 2.5 3.5"/>`,
+  pushup: `<path d="M2.5 20h19"/><circle class="f" cx="19" cy="9" r="2.2"/><circle cx="19" cy="9" r="2.2"/><path d="M17 11.5L4 15.5M15.5 12v8M4 15.5V20"/>`,
+  leg: `<path class="f" d="M9 3h5l-1 8 2.5 7.5H20V21h-8l-3-9.5z"/><path d="M9 3h5l-1 8 2.5 7.5H20V21h-8l-3-9.5z"/>`,
+  core: `<rect class="f" x="7" y="3.5" width="10" height="17" rx="4"/><rect x="7" y="3.5" width="10" height="17" rx="4"/><path d="M12 3.5v17M7 9h10M7 14.5h10"/>`,
+  heart: `<path class="f" d="M12 20.5s-8-4.6-8-10.5a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.9-8 10.5-8 10.5z"/><path d="M12 20.5s-8-4.6-8-10.5a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.9-8 10.5-8 10.5zM5 12h3.5l1.5-2.5 2.5 5L14 12h5"/>`,
+  sun: `<circle class="f" cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>`,
+  star: `<path class="f" d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/>`,
+  medal: `<path d="M8 2.5l2.5 6M16 2.5l-2.5 6"/><circle class="f" cx="12" cy="15" r="6.5"/><circle cx="12" cy="15" r="6.5"/><path d="M12 11.8l1 2.1 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/>`,
+};
+const ZACH_MAP = { dumbbell: "dumbbell", flame: "flame", check: "check", week: "week", crown: "crown", trophy: "trophy", layers: "layers", repeat: "repeat", plate: "plate", shoe: "shoe", scale: "scale", flask: "flask", list: "list",
+  sunrise: "sun", book: "book", speech: "pen", runs: "shoe", longrun: "road", clock: "hourglass", heavy: "kettle", manyreps: "zap", hold: "watch", bigday: "boxes", bigvol: "mountain", prday: "target",
+  strongweek: "chart", weekstreak: "week", month: "moon", scale2: "moon", tabata: "timer", sports: "compass", allround: "prism" };
+function zAchKey(c) { const k = c.icon || "", n = String(c.n || "").toLowerCase();
+  if (ZACH_MAP[k]) return ZACH_MAP[k];
+  const kw = (s, list) => { for (const [re, g] of list) if (re.test(s)) return g; return null; };
+  if (k.startsWith("grp_")) return kw(n + " " + k, [[/bein|leg|po|wade/, "leg"], [/bauch|core|rumpf/, "core"], [/rücken|pull|zieh|lat/, "pullup"], [/brust|push|drück|schulter/, "pushup"], [/arm|bizeps|trizeps/, "arm"], [/cardio|ausdauer|lauf/, "heart"]]) || "dumbbell";
+  if (k.startsWith("type_")) return kw(n, [[/pull|zieh|rücken/, "pullup"], [/push|drück|brust/, "pushup"], [/bein|leg|unterkörper/, "leg"], [/lauf|jogg|run/, "shoe"], [/kletter|boulder/, "mountain"], [/kick|box|kampf|mma|judo|karate/, "glove"], [/schwimm/, "waves"], [/rad|bike|fahrrad|spinning/, "bike"], [/yoga|dehn|stretch|mobil/, "lotus"], [/core|bauch/, "core"], [/ganzkörper|full/, "prism"], [/cardio|hiit|tabata/, "heart"]]) || "dumbbell";
+  if (k.startsWith("task_")) return kw(n, [[/kreatin|supplement|vitamin|tablette|omega|magnes|pille/, "pill"], [/wasser|trink|liter/, "drop"], [/schlaf|bett|früh ins/, "sleep"], [/lesen|buch|seite/, "book"], [/meditat|atem|achtsam/, "lotus"], [/dehn|stretch|yoga|mobil/, "lotus"], [/schritt|step|spazier|gehen/, "steps"], [/kalt|dusch|eis/, "snow"], [/essen|protein|kalorie|ernähr|obst|gemüse|koch/, "apple"], [/journal|tagebuch|schreib/, "pen"], [/lern|uni|studi|vokabel|sprache/, "cap"], [/train|gym|sport|work/, "dumbbell"], [/lauf|jogg/, "shoe"], [/handy|bildschirm|tiktok|social/, "zap"], [/zähne|zahn|hygiene|haut/, "drop"], [/aufsteh|morgen|früh/, "sun"]]) || "check";
+  return "medal"; }
+// kleines Abzeichen: Metallrahmen (mehrfarbig) – dunkler Spalt – feiner Innenring – dunkler Kern – Symbol in Rangfarbe
+function zAchBadge(c, ti, sz = 46) { const on = ti >= 0, t = Math.min(10, Math.max(0, ti));
+  const [lt, md, dk] = !on ? ["#55555e", "#3a3a42", "#26262c"] : t >= 10 ? ["#E9F7FF", "#8FA8FF", "#3A2A9A"] : t === 9 ? ["#F2E6FF", "#B983FF", "#5B2DBE"] : FR2_PAL[t];
+  const g = !on ? "#6b6b76" : t >= 10 ? "#A9E8FF" : FR3_LET[t];
+  return `<span class="achb ${on ? "" : "off"} ${t >= 10 && on ? "god" : ""}" style="--s:${sz}px;--lt:${lt};--md:${md};--dk:${dk};--g:${g}"><span class="achb-r"><span class="achb-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ZAG[zAchKey(c)] || ZAG.medal}</svg></span></span></span>`; }
+// kurze Meldung oben, wenn ein Erfolg eine neue Stufe erreicht
+function zAchToast(c, ti) { document.querySelector(".ach-drop")?.remove(); const el = document.createElement("div"); el.className = "ach-drop"; el.style.setProperty("--g", ti >= 10 ? "#A9E8FF" : RK_FX[ti]);
+  el.innerHTML = `${zAchBadge(c, ti, 54)}<span><small>Neue Stufe erreicht</small><b>${esc(c.n)}</b><em class="${ti >= 10 ? "god-text" : ""}">${RANKS[ti]?.n || ""}</em></span>`;
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("in")); el.addEventListener("click", () => { el.classList.remove("in"); setTimeout(() => el.remove(), 400); });
+  setTimeout(() => { el.classList.remove("in"); setTimeout(() => el.remove(), 450); }, 3600); }
+let zAchQ = [], zAchBusy = false;
+function zAchCheck() { if (!isV2() || !S.allWo || !S.daysFull) return; let seen = {}; try { seen = JSON.parse(localStorage.getItem("tracker-achlvl") || "null") || null; } catch { seen = null; }
+  const cats = achievements(S.allWo).cats.filter(c => !c.fromFriend), now = {}; cats.forEach(c => now[c.icon] = c.lvl);
+  if (seen) cats.forEach(c => { const was = seen[c.icon] ?? 0; if (c.lvl > was) { const ti = c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1; zAchQ.push([c, ti]); } });
+  try { localStorage.setItem("tracker-achlvl", JSON.stringify(now)); } catch {}
+  const next = () => { if (!zAchQ.length) { zAchBusy = false; return; } zAchBusy = true; const [c, ti] = zAchQ.shift(); zAchToast(c, ti); setTimeout(next, 4100); }; if (!zAchBusy && zAchQ.length) setTimeout(next, $("#rkasc") ? 9000 : 600); }
 
 function rankLab() {
   const st = rankState(), r = RANKS[st.tier], nx = st.next, t = st.today, f1 = v => fmtN(v, 1), f0 = v => fmtN(v, 0);
@@ -7517,8 +8172,8 @@ function rankLab() {
         <div class="rk-strip">${RANKS.map((x, i) => `<div class="${i === st.tier ? "on" : i > st.tier ? "lock" : ""}">${rkEm(i, 34)}<small>${x.n}</small></div>`).join("")}</div></div>`],
   ];
   const tabs = `<div class="rk-sec"><b>Einheitliche Leiste oben</b><small>Aktiver Knopf überall gleich gefüllt – wie bei To-Do und Notizen.</small>
-    <div class="switch rk-sw">${[["Rang", RK_I.pr], ["Erfolge", RK_I.quota], ["Bestwerte", RK_I.pr], ["Analyse", RK_I.train], ["Freunde", RK_I.quota]].map(([n, ic], i) => `<button class="${i === 0 ? "on" : ""}"><span class="rk-ic">${ic}</span>${n}</button>`).join("")}</div></div>`;
-  return `<div class="rk-lab"><p class="muted" style="font-size:12.5px;margin:0 0 10px">Nur du siehst diese Entwürfe, alle mit deinen echten Daten. Sag mir, welche Rahmen du schon gut findest und welche anders werden sollen – und welche Nummer beim Aufbau der Rang-Seite.</p>${tabs}
+    <div class="switch rk-sw">${[["Rang", TAB_I.rank], ["Erfolge", TAB_I.awards], ["Bestwerte", TAB_I.records], ["Analyse", TAB_I.stats], ["Freunde", TAB_I.friends]].map(([n, ic], i) => `<button class="${i === 0 ? "on" : ""}"><span class="rk-ic">${ic}</span>${n}</button>`).join("")}</div></div>`;
+  return `<div class="rk-lab"><p class="muted" style="font-size:12.5px;margin:0 0 10px">Nur du siehst diese Entwürfe, alle mit deinen echten Daten. Sag mir, welche Rahmen du schon gut findest und welche anders werden sollen – und welche Nummer beim Aufbau der Rang-Seite.</p>${rkAscLab()}${tabs}
     <h3 class="rk-h">Teil 1 · Profilrahmen</h3>${frame3Lab()}
     <h3 class="rk-h">Teil 2 · Rang-Symbole</h3>${rkSymLab()}
     <h3 class="rk-h">Teil 3 · Aufbau der Rang-Seite – 4 Entwürfe</h3>
@@ -7752,19 +8407,19 @@ function renderAwards(all, part) {
     <div class="tasks">${a.cats.map((c, ci) => {
       const pct = c.pct * 100;
       const ti = c.lvl ? (c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1) : -1;   // Index der erreichten Stufe in TIER
-      const col = c.lvl ? TIER_COL[ti] : "var(--muted)";
+      const col = c.lvl ? (isV2() ? RK_FX[ti] : TIER_COL[ti]) : "var(--muted)";
       const god = ti === TIER.length - 1;
       const sh = god ? "shine god-shine" : ti >= 8 ? "shine" : "";   // ab Legende schimmert der Hintergrund
       return `<div class="card ach ${c.lvl ? "unl" : "lock"} ${god ? "god" : ""} ${sh}" style="--tc:${c.lvl ? col : "transparent"}">
         <div class="ach-top">
-          <div class="ach-ico ${c.lvl ? "" : "off"} ${god ? "god ico-god" : ti >= 8 ? "ico-shine" : ""}" style="--tc:${c.lvl ? col : "var(--muted)"}">${achIco(c)}</div>
+          ${isV2() ? `<div class="ach-ico ach3">${zAchBadge(c, ti)}</div>` : `<div class="ach-ico ${c.lvl ? "" : "off"} ${god ? "god ico-god" : ti >= 8 ? "ico-shine" : ""}" style="--tc:${c.lvl ? col : "var(--muted)"}">${achIco(c)}</div>`}
           <div style="min-width:0;flex:1">
             <div class="ach-n">${esc(c.n)}</div>
             <div class="ach-l" style="color:${c.lvl ? col : "var(--muted)"}">${c.lvl ? (c.fmt ? `Stufe ${c.lvl}/${c.goals.length}` : `${rIco(RANKS[c.lvl - 1])} <span class="${TIER[c.lvl - 1] === "GOD-LEVEL" ? "god-text" : ""}">${TIER[c.lvl - 1]}</span> · Stufe ${c.lvl}/${c.goals.length}`) : "Noch keine Stufe"}</div>
           </div>
           <div class="ach-v">${c.fmt ? `<span style="font-size:15px" class="${c.v === 10 ? "god-text" : ""}">${c.fmt(c.v)}</span>` : `${fmtN(c.v, c.dec ? 1 : 0)}<small>${c.u}</small>`}</div>
         </div>
-        <div class="ach-bar"><i class="${god ? "god-bar" : ""}" style="width:${pct}%;background:${god ? "linear-gradient(90deg,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : "var(--accent)"}"></i></div>
+        <div class="ach-bar"><i class="${god ? "god-bar" : ""}" style="width:${pct}%;background:${isV2() && c.lvl ? (god ? "linear-gradient(90deg,#FFFFFF,#9FE9FF,#7A8CFF,#C9B5FF,#FFFFFF,#9FE9FF,#7A8CFF,#C9B5FF,#FFFFFF) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : `linear-gradient(90deg, ${fr3Mix(RK_FX[ti], "#000000", .3)}, ${RK_FX[ti]})`) : god ? "linear-gradient(90deg,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : "var(--accent)"}"></i></div>
         <div class="ach-f"><span>${c.next ? `${c.fmt ? `Nächstes Ziel: <b class="${c.next === 10 ? "god-text" : ""}">${c.fmt(c.next)}</b> erreichen` : `Nächste Stufe: ${rIco(RANKS[c.lvl])} <b class="${TIER[c.lvl] === "GOD-LEVEL" ? "god-text" : ""}">${TIER[c.lvl]}</b> bei <span style="white-space:nowrap">${fmtN(c.next, 0) + c.u}</span>`}` : `<span class="god-text" style="font-weight:800">Alle Stufen geschafft – Respekt!</span>`}</span>
           <span class="ach-dots">${c.goals.map((g, i) => { const t = c.fmt ? g : i; return `<i class="${i < c.lvl && t === TIER.length - 1 ? "god-dot" : ""}" style="background:${i < c.lvl ? TIER_COL[t] : "var(--surface-2)"}" title="${TIER[i]}: ${fmtN(g, 0)}${c.u}"></i>`; }).join("")}</span></div>
         ${friendLine(c)}
@@ -7864,7 +8519,7 @@ function renderTodoV1() {
   const view = S.todoView || "list";
   const sw = (v, l) => `<button class="${view === v ? "on" : ""}" data-action="todoview" data-v="${v}">${l}</button>`;
   let html = `<header class="top"><div><div class="eyebrow">To-Do</div><h1>${view === "notes" ? "Notizen" : view === "cal" ? "Kalender" : "Was noch ansteht"}</h1></div></header>
-    <div class="switch three">${sw("list", "☑️ Aufgaben")}${sw("cal", "📅 Kalender")}${sw("notes", "📝 Notizen")}</div>`;
+    ${isV2() ? `<div class="switch three tabs3">${[["list", "Aufgaben"], ["cal", "Kalender"], ["notes", "Notizen"]].map(([k, l]) => tabBtn(view === k, "todoview", k, k, l)).join("")}</div>` : `<div class="switch three">${sw("list", "☑️ Aufgaben")}${sw("cal", "📅 Kalender")}${sw("notes", "📝 Notizen")}</div>`}`;
   if (view === "notes") html += renderNotes();
   else {
     if (!S.todoDue) S.todoDue = todayKey();
@@ -9616,7 +10271,7 @@ function celebrateShow({ trophy, color, title, titleCls = "", sub, emo = "", btn
   return wrap;
 }
 function rankUpShow(tier) {
-  const r = RANKS[tier]; if (!r) return; const col = r.god ? "#FF8A00" : r.c;
+  const r = RANKS[tier]; if (!r) return; if (rkNew()) return rkAsc(tier - 1, tier); const col = r.god ? "#FF8A00" : r.c;
   celebrateShow({ trophy: trophySVG(tier), color: col, title: `${r.n}-Liga erreicht!`, titleCls: r.god ? "god-text" : "", tier,
     sub: (r.god ? "Ganz oben angekommen. Jetzt heißt es: halten!" : `Stark! Du bist aufgestiegen. Ab jetzt kostet dein Rang ${String(r.cost).replace(".", ",")} RP pro Tag – bleib dran.`) + `<br><small style="opacity:.7">Erreicht am ${tDate()}</small>` });
 }
@@ -11807,6 +12462,8 @@ document.addEventListener("click", async e => {
   else if (["worlduse", "wbg", "wstrip", "wdeco", "worldoff"].includes(a)) { a === "worlduse" ? worldUse(el.dataset.k) : a === "worldoff" ? setCosm({ world: null }) : worldToggle(el.dataset.k, a); reopenPrefs(); }
   else if (a === "godpre") { setCosm({ godColors: [...GOD_PRESETS[+el.dataset.v]] }); reopenPrefs(); }
   else if (a === "sideprop") { pickSide(el.dataset.w, el.dataset.side, el.dataset.k); reopenPrefs(); }
+  else if (a === "achtest") { closeSheet(); const cs = achievements(S.allWo || []).cats.filter(c => c.lvl); const c = cs[Math.floor(Math.random() * cs.length)] || { n: "Längste Haltezeit", icon: "hold" }; setTimeout(() => zAchToast(c, Math.floor(Math.random() * 11)), 300); }
+  else if (a === "ratest") { const [f, t] = el.dataset.ft.split(":").map(Number); closeSheet(); setTimeout(() => rkAsc(f, t), 250); }
   else if (a === "rutest") { closeSheet(); setTimeout(() => rankUpShow(+el.dataset.t), 300); }
   else if (a === "power") { setPower(el.dataset.v); reopenPrefs(); }
   else if (a === "prtest") { closeSheet(); setTimeout(() => prShow("Bankdrücken", "weight", "4 × 8 mit 62,5 kg", "60 kg"), 300); }
