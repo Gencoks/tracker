@@ -2774,7 +2774,7 @@ html:root.ui3 #view-perf .switch.tabs3 [data-action=pview].on, html:root #view-p
 .rk3-pair .nx img { width: 46px; height: 54px; object-fit: contain; flex: none; opacity: 0; transition: opacity .4s; filter: saturate(.7) brightness(.9); } .rk3-pair .nx.on img { opacity: 1; }
 .rk3c .rk3-top { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; }
 .rk3c .rk3-ringw { position: relative; width: 148px; height: 148px; flex: none; display: grid; place-items: center; } .rk3c .rk3-ringw > .rks { position: relative; z-index: 1; }
-.rk3c .rk3-pr { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); overflow: visible; } .rk3c .rk3-prc { animation: rkRing 1.1s cubic-bezier(.2,.8,.2,1) both; filter: drop-shadow(0 0 3px var(--rc)); } @keyframes rkRing { from { stroke-dashoffset: var(--c); } }
+.rk3c .rk3-pr { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); overflow: visible; } .rk3c .rk3-prc.anim { animation: rkRing 1.1s cubic-bezier(.2,.8,.2,1) both; } .rk3c .rk3-prc { filter: drop-shadow(0 0 3px var(--rc)); } @keyframes rkRing { from { stroke-dashoffset: var(--c); } }
 .rk3c .rk3-info { min-width: 0; display: grid; gap: 2px; } .rk3c .rk3-info .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .rk3c .rk3-info .rank-n { font-size: 28px; font-weight: 800; line-height: 1.1; } .rk3c .rk3-info .d { font-size: 14px; } .rk3c .rk3-info .d2 { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.35; } .rk3c .rk3-info .d2 b { color: var(--text); } .rk3c .rk3-top-p { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 6px; padding: 4px 10px; border-radius: 999px; width: max-content; background: color-mix(in srgb, var(--rc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent); font-size: 12px; } .rk3c .rk3-top-p b { color: var(--rc); font-size: 13px; } .rk3c .rk3-top-p span { color: var(--muted); }
 .rk3c .rk3-info .d3 { font-size: 12px; color: var(--muted); }
@@ -2791,24 +2791,27 @@ html .rk3c .rank-today > div { background: #222227 !important; color: var(--text
 html .rk3c .btn { background: #222227 !important; color: var(--text) !important; border-color: rgba(255,255,255,.08) !important; } html .rk3c summary { color: var(--rc) !important; } html .rk3c .note { color: var(--muted) !important; }
 html .rk3c .rl.rk3l b { color: var(--text); } html .rk3c .rl.rk3l.godrow b { color: inherit; }
 #rkasc { position: fixed; inset: 0; z-index: 9999; overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none; }
-#rkasc .ra-bg { position: absolute; inset: 0; opacity: 0; background: rgba(6,7,12,.74); -webkit-backdrop-filter: grayscale(1) brightness(.42) blur(3px); backdrop-filter: grayscale(1) brightness(.42) blur(3px); }
+#rkasc .ra-bg { position: absolute; inset: 0; opacity: 0; background: rgba(6,7,12,.72); }
+html.ra-on body > :not(#rkasc):not(script) { filter: grayscale(1) brightness(.5); transition: filter .8s; }
+#rkasc .ra-op, #rkasc .ra-np { contain: strict; } #rkasc .ra-op *, #rkasc .ra-np * { animation: none !important; } #rkasc.crk .ra-old { filter: brightness(.55) saturate(.7); }
+#rkasc.lit .ra-op { filter: brightness(1.6) saturate(.6); } #rkasc .ra-np { filter: brightness(1.8); }
 #rkasc .ra-tint { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 42% at 50% 42%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%), radial-gradient(120% 70% at 50% 120%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
 #rkasc.god .ra-tint { background: radial-gradient(60% 45% at 50% 42%, rgba(122,92,255,.35), transparent 70%), radial-gradient(50% 40% at 15% 20%, rgba(255,79,216,.22), transparent 70%), radial-gradient(50% 40% at 85% 75%, rgba(63,216,255,.2), transparent 70%), linear-gradient(#090b22dd, #06061add); }
 #rkasc .ra-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #rkasc .ra-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 42%, #fff, color-mix(in srgb, var(--c) 55%, #fff) 35%, transparent 75%); }
 #rkasc .ra-emb { position: absolute; width: 0; height: 0; }
 #rkasc .ra-emb > * { position: absolute; left: 0; top: 0; translate: -50% -50%; will-change: transform, opacity; }
-#rkasc .ra-l { width: 250px; height: 250px; display: block; } #rkasc .ra-l > .rks { display: block; }
+#rkasc .ra-l { width: var(--sz); height: var(--sz); display: block; } #rkasc .ra-l > .rks { display: block; }
 #rkasc .ra-op, #rkasc .ra-np, #rkasc .ra-new { opacity: 0; }
-#rkasc .ra-ring { width: 304px; height: 304px; overflow: visible; opacity: 0; }
-#rkasc .ra-unr { display: grid; place-items: center; width: 250px; height: 250px; } #rkasc .ra-unr svg { width: 180px; height: 180px; display: block; }
-#rkasc .ra-glow { width: 400px; height: 400px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 45%, transparent), transparent); }
+#rkasc .ra-ring { width: calc(var(--sz) * 1.216); height: calc(var(--sz) * 1.216); overflow: visible; opacity: 0; }
+#rkasc .ra-unr { display: grid; place-items: center; width: var(--sz); height: var(--sz); } #rkasc .ra-unr svg { width: 72%; height: 72%; display: block; }
+#rkasc .ra-glow { width: calc(var(--sz) * 1.6); height: calc(var(--sz) * 1.6); border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 45%, transparent), transparent); }
 #rkasc .ra-hint { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: #fff; opacity: 0; }
-#rkasc .ra-txt { position: absolute; left: 50%; width: min(340px, 88vw); text-align: center; opacity: 0; color: #f5f5f2; }
+#rkasc .ra-txt { position: absolute; left: 50%; width: min(300px, 82vw); text-align: center; opacity: 0; color: #f5f5f2; }
 #rkasc .ra-k { font-size: 11px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.55); }
-#rkasc .ra-n { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 4px 0 10px; color: var(--c); text-shadow: 0 0 24px color-mix(in srgb, var(--c) 55%, transparent); }
-#rkasc .ra-s { font-size: 15px; color: #e8e8ee; } #rkasc .ra-s b { color: var(--c); } #rkasc .ra-s2 { font-size: 12.5px; color: rgba(255,255,255,.5); margin-top: 6px; }
-#rkasc .ra-btn { margin-top: 26px; width: 100%; padding: 14px; border: 0; border-radius: 14px; font: inherit; font-weight: 800; font-size: 15px; letter-spacing: .04em; color: #111; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 6px 24px color-mix(in srgb, var(--c) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.5); cursor: pointer; }
+#rkasc .ra-n { font-size: 30px; font-weight: 800; line-height: 1.1; margin: 4px 0 8px; color: var(--c); text-shadow: 0 0 24px color-mix(in srgb, var(--c) 55%, transparent); }
+#rkasc .ra-s { font-size: 13.5px; color: #e8e8ee; } #rkasc .ra-s b { color: var(--c); } #rkasc .ra-s2 { font-size: 11.5px; color: rgba(255,255,255,.5); margin-top: 6px; }
+#rkasc .ra-btn { margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 13px; font: inherit; font-weight: 800; font-size: 14px; letter-spacing: .04em; color: #111; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 6px 24px color-mix(in srgb, var(--c) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.5); cursor: pointer; }
 #rkasc.god .ra-btn { background: linear-gradient(90deg, #ffffff, #9FE9FF 40%, #7A8CFF); }
 #rkasc.out { animation: raOut .4s ease forwards; } @keyframes raOut { to { opacity: 0; } }
 .ra-adm summary { list-style: none; } .ra-adm summary::-webkit-details-marker { display: none; } .ra-adm[open] summary { margin-bottom: 8px; }
@@ -2835,6 +2838,24 @@ html.ui3 .ach .ach-ico.ach3 { background: none !important; box-shadow: none !imp
 
 html.ui3 .ach.unl:not(.god) { background-repeat: no-repeat !important; background-image: radial-gradient(130% 1100px at 0% 0%, color-mix(in srgb, var(--tc) 26%, transparent) 0%, color-mix(in srgb, var(--tc) 10%, transparent) 38%, transparent 68%) !important; background-size: 100% 1100px !important; background-position: 0 0 !important; }
 html.ui3 .ach.unl { border-color: color-mix(in srgb, var(--tc) 30%, var(--border)) !important; }
+
+.lk { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(10,10,14,.78); color: #e6e6ea; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 2px 8px rgba(0,0,0,.5); }
+.lk svg { width: 16px; height: 16px; } .tp-lock .lk { width: 26px; height: 26px; } .tp-lock .lk svg { width: 14px; height: 14px; }
+html.ui3 .wl-t.lock .wp { filter: grayscale(1) brightness(.55); } html.ui3 .wl-t.lock .wp .lk { filter: none; } html.ui3 .wl-t.lock small { opacity: .55; }
+html.ui3 .wl-t .wp { display: grid; place-items: center; }
+html.ui3 .tp-t.lock .tp-ic > :not(.tp-lock) { filter: grayscale(1) brightness(.5); }
+.tp-sym { display: grid; place-items: center; position: relative; } .tp-sym > .rks { position: relative; }
+.wp-cam { width: 26px; height: 26px; color: var(--muted); }
+
+.mzt-ctl { margin-top: 10px; } .mzt-date { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; } .mzt-date b { font-size: 15px; white-space: nowrap; flex: none; } .mzt-date small { color: var(--muted); font-size: 12px; text-align: right; }
+.mzt-track { position: relative; height: 30px; } .mzt-ticks { position: absolute; left: 11px; right: 11px; top: 50%; height: 12px; translate: 0 -50%; pointer-events: none; }
+.mzt-ticks i { position: absolute; top: 0; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.mzt-track input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; height: 30px; }
+.mzt-track input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.mzt-track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent), 0 2px 6px rgba(0,0,0,.4); }
+.mzt-track input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text) 12%, transparent); } .mzt-track input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--accent); }
+.mzt-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin: 2px 0 14px; }
+.mz-fig .mz-m { transition: fill .18s linear; }
 </style>
 </head>
 <body>
@@ -3689,14 +3710,48 @@ function musAnalysis(all, from) {
   const top = keys.filter(k => rel(k) > 0).sort((a, b) => rel(b) - rel(a)).slice(0, 4), low = keys.filter(k => rel(k) < .2).sort((a, b) => rel(a) - rel(b)).slice(0, 4);
   const chipL = (l, c) => l.map(k => `<span class="mz-c ${c}">${MUS_N[k]}</span>`).join("");
   return `<div class="card perf-card mz">
-    <div class="perf-head"><div><div class="k">Muskel-Bilanz</div><div class="d">Was du im Zeitraum trainiert hast – auch Sport wie Klettern oder Kickboxen zählt mit.</div></div></div>
-    ${max ? `${musHeatSVG(lv)}<div class="mz-leg"><span>wenig</span><i></i><span>viel</span></div>
+    <div class="perf-head"><div><div class="k">Muskel-Bilanz</div><div class="d">Zieh den Regler durch den Zeitraum: Je kräftiger die Farbe, desto frischer wurde der Muskel trainiert – ohne Training verblasst er nach ein paar Tagen. Sport wie Klettern oder Kickboxen zählt mit.</div></div></div>
+    ${max ? `${MZ_TL || `${musSVG({ p: [], s: [] }).replace('class="mus3"', 'class="mus3 musheat"').replace(/<path class="mo" d="([^"]*)"><title>([^<]*)<\/title>/g, (q, d, t) => { const k = Object.keys(MUS_N).find(x => MUS_N[x] === t); return `<path class="mh${lv[k] || 0}" d="${d}"><title>${t}</title>`; })}<div class="mz-leg"><span>wenig</span><i></i><span>viel</span></div>`}
       <div class="mz-kpi"><div><b>${days.size}</b><small>Trainingstage</small></div><div><b>${Math.max(0, span - days.size)}</b><small>Ruhetage</small></div><div><b>${sets}</b><small>Sätze</small></div><div><b>${vol >= 1000 ? fmtN(vol / 1000, 1) + " t" : fmtN(vol, 0) + " kg"}</b><small>bewegt</small></div></div>
       ${top.length ? `<div class="mz-row"><small>Am meisten trainiert</small><div>${chipL(top, "hi")}</div></div>` : ""}
       ${low.length ? `<div class="mz-row"><small>Kam zu kurz</small><div>${chipL(low, "lo")}</div></div>` : ""}
       ${Object.keys(sports).length ? `<div class="mz-row"><small>Sport nebenbei</small><div>${Object.entries(sports).map(([n, c]) => `<span class="mz-c">${esc(n)} · ${c}×</span>`).join("")}</div></div>` : ""}`
     : `<div class="empty">In diesem Zeitraum gibt es noch keine Trainings mit eingetragenen Sätzen.</div>`}</div>`;
 }
+// Muskel-Verlauf: wie „frisch trainiert“ jeder Muskel an einem Tag ist (klingt nach ~5 Tagen ab), mit Schieberegler über den Zeitraum
+function musHeat2SVG() {
+  const base = MUS_BASE.head + MUS_BASE.hands + MUS_BASE.knees + MUS_BASE.feet, m = { p: [], s: [] };
+  const fig = (paths, dx, fib) => { const half = paths.map(([k, d]) => `<path class="mo mz-m" data-m="${k}" d="${d}"><title>${MUS_N[k]}</title></path>`).join(""), sil = `<path d="${MUS_SIL}"/>`, f = `<path class="mf" d="${fib}"/>`;
+    return `<g transform="translate(${dx} 0)"><g class="mb">${sil}<g transform="matrix(-1 0 0 1 120 0)">${sil}</g>${base}</g>${half}<g transform="matrix(-1 0 0 1 120 0)">${half}</g>${f}<g transform="matrix(-1 0 0 1 120 0)">${f}</g></g>`; };
+  return `<svg class="mus3 mz-fig" viewBox="0 0 250 244" role="img" aria-label="Muskel-Verlauf">${fig(MUS_F, 0, MUS_FIB_F)}${fig(MUS_B, 130, MUS_FIB_B)}<text x="60" y="241" class="mlab">vorne</text><text x="190" y="241" class="mlab">hinten</text></svg>`;
+}
+let MZT = null, MZ_TL = "";
+function musTimeline(all, from) {
+  const first = from === "0000" ? ((all.map(w => w.date).sort()[0]) || todayKey()) : from, tk = todayKey(), keys = Object.keys(MUS_N);
+  const byDay = {}; all.forEach(w => { if (w.date < keyOf(addDays(fromKey(first), -14)) || w.date > tk) return; const sc = byDay[w.date] || (byDay[w.date] = {});
+    const add = (m, wgt) => { m.p.forEach(k => sc[k] = (sc[k] || 0) + wgt); m.s.forEach(k => sc[k] = (sc[k] || 0) + wgt * .4); };
+    (w.exercises || []).forEach(e => { const n = exSets(e); if (n) add(musOf(e.name, e.group), n); });
+    if (w.run && (numv(w.run.km) || parseDur(w.run.minutes))) add(musOf("Laufen", "Ausdauer"), 3);
+    if (!(w.exercises || []).some(e => exSets(e)) && w.plan) { const m = musOf(w.plan, ""); if (m.p.length) add(m, 4); } });
+  const days = []; const cur = {}; const decay = Math.pow(.5, 1 / 3.5);   // Halbwertszeit 3,5 Tage
+  for (let d = addDays(fromKey(first), -14); keyOf(d) <= tk; d = addDays(d, 1)) { const k = keyOf(d); keys.forEach(m => cur[m] = (cur[m] || 0) * decay + (byDay[k]?.[m] || 0)); if (k >= first) days.push({ k, v: { ...cur }, did: !!byDay[k] }); }
+  let mx = 0; days.forEach(x => keys.forEach(m => mx = Math.max(mx, x.v[m]))); mx = mx || 1;
+  MZT = { days, mx };
+  const n = days.length, ticks = days.map((x, i) => x.did ? `<i style="left:${(n > 1 ? i / (n - 1) : 1) * 100}%"></i>` : "").join("");
+  return `<div class="mzt">${musHeat2SVG()}<div class="mz-leg"><span>lange her</span><i></i><span>frisch</span></div>
+    <div class="mzt-ctl"><div class="mzt-date"><b data-mzt-d></b><small data-mzt-s></small></div>
+      <div class="mzt-track"><div class="mzt-ticks">${ticks}</div><input type="range" min="0" max="${Math.max(0, n - 1)}" value="${Math.max(0, n - 1)}" data-mzt></div>
+      <div class="mzt-ends"><span>${n ? dShort(days[0].k) : ""}</span><span>Heute</span></div></div></div>`;
+}
+function mztPaint(i) { if (!MZT || !MZT.days.length) return; const x = MZT.days[Math.max(0, Math.min(MZT.days.length - 1, i))]; const box = document.querySelector(".mzt"); if (!box) return;
+  const acc = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#FFC400";
+  box.querySelectorAll(".mz-m").forEach(p => { const v = Math.min(1, x.v[p.dataset.m] / MZT.mx), q = v < .03 ? 0 : Math.pow(v, .6); p.style.fill = q ? `color-mix(in srgb, ${acc} ${Math.round(18 + q * 82)}%, #3a3a3f)` : ""; });
+  const d = fromKey(x.k), wd = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getDay()];
+  box.querySelector("[data-mzt-d]").textContent = x.k === todayKey() ? "Heute" : `${wd}, ${dShort(x.k)}`;
+  const top = Object.keys(MUS_N).filter(m => x.v[m] / MZT.mx > .25).sort((a, b) => x.v[b] - x.v[a]).slice(0, 3).map(m => MUS_N[m]);
+  box.querySelector("[data-mzt-s]").textContent = x.did ? `Training · ${top.join(", ")}` : top.length ? `Noch frisch: ${top.join(", ")}` : "Alles erholt"; }
+document.addEventListener("input", e => { const r = e.target.closest?.("[data-mzt]"); if (!r) return; const i = +r.value; requestAnimationFrame(() => mztPaint(i)); });
+
 function rangeStart() {
   const r = S.perfRange || "3m";
   return r === "all" ? "0000" : keyOf(addDays(new Date(), r === "1w" ? -7 : r === "4w" ? -28 : r === "3m" ? -91 : -182));
@@ -3711,16 +3766,17 @@ function niceTicks(min, max, n = 4) {
   const ticks = []; for (let v = lo; v <= hi + step / 2; v += step) ticks.push(+v.toFixed(6));
   return ticks;
 }
-function lineChart(series, { unit = "", dec = 1, height = 170, ctx = null, refs = [] } = {}) {
+function lineChart(series, { unit = "", dec = 1, height = 170, ctx = null, refs = [], rankAxis = null } = {}) {
   const pts = series.flatMap(s => s.pts);
   if (!pts.length) return "";
-  const W = 340, H = height, L = 36, Rm = 12, T = 14, B = 22;
+  const W = 340, H = height, L = rankAxis ? 62 : 36, Rm = 12, T = 14, B = 22;
   const xs = pts.map(p => fromKey(p.x).getTime()), x0 = Math.min(...xs), x1 = Math.max(...xs);
-  const ys = pts.map(p => p.y).concat(refs.map(r => r.y)), ticks = niceTicks(Math.min(...ys), Math.max(...ys));
+  const ys = pts.map(p => p.y).concat(refs.map(r => r.y)), ticks = rankAxis ? rankAxis.map(r => r.y) : niceTicks(Math.min(...ys), Math.max(...ys));
   const y0 = ticks[0], y1 = ticks[ticks.length - 1];
   const X = k => x1 === x0 ? L + (W - L - Rm) / 2 : L + (fromKey(k).getTime() - x0) / (x1 - x0) * (W - L - Rm);
   const Y = v => T + (1 - (v - y0) / (y1 - y0 || 1)) * (H - T - B);
-  let g = ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--border)" stroke-width="1"/>
+  let g = rankAxis ? (() => { let lastY = 1e9; return rankAxis.map(r => { const y = Y(r.y), show = lastY - y >= 15 || r.top; if (show) lastY = y;
+      return `<line x1="${L}" x2="${W - Rm}" y1="${y}" y2="${y}" stroke="var(--border)" stroke-width="1"/>${show ? `<svg x="${L - 30}" y="${y - 6}" width="12" height="12" viewBox="0 0 24 24" style="color:var(--muted);fill:var(--muted);overflow:visible;opacity:${r.top ? 1 : .8}">${r.glyph}</svg><text x="${L - 4}" y="${y + 3.5}" text-anchor="end" font-size="9" fill="var(--muted)">${fmtN(r.y, 0)}</text>` : ""}`; }).join(""); })() : ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--border)" stroke-width="1"/>
     <text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" font-size="10" fill="var(--muted)">${fmtN(t, 1)}</text>`).join("");
   g += refs.map(r => `<line x1="${L}" x2="${W - Rm - 16}" y1="${Y(r.y)}" y2="${Y(r.y)}" stroke="${r.color}" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="4 4"/>${r.glyph ? `<svg x="${W - Rm - 13}" y="${Y(r.y) - 7}" width="14" height="14" viewBox="0 0 24 24" fill="${r.color}" style="color:${r.color};overflow:visible">${r.glyph}</svg>` : ""}`).join("");
   const xl = [...new Set(pts.map(p => p.x))].sort();
@@ -3775,12 +3831,11 @@ function renderPerf() {
     ${isV2() ? `<div class="switch four five tabs3">${[["rank", "Rang"], ["awards", "Erfolge"], ["records", "Bestwerte"], ["stats", "Analyse"], ["friends", "Freunde"]].map(([k, l]) => tabBtn(view === k, "pview", k, k, l)).join("")}</div>` : `<div class="switch four five">${pb("rank", "⚡<span>Rang</span>")}${pb("awards", "🏅<span>Erfolge</span>")}${pb("records", "🏆<span>Bestwerte</span>")}${pb("stats", "📈<span>Analyse</span>")}${pb("friends", "🤝<span>Freunde</span>")}</div>`}`;
   if (!all) { v.innerHTML = html + `<div class="card empty perf-card">Lade Daten …</div>`; return; }
   publishProfile(); setTimeout(frBadge, 0);
-  if (view === "rank") { v.innerHTML = html + rankCard(); return; }
+  if (view === "rank") { v.innerHTML = html + rankCard(); if (v.querySelector(".rk3-prc.anim")) setTimeout(() => APP.rkRingDone = true, 1200); return; }
   if (view === "friends") { v.innerHTML = html + friendsCard(); return; }
   if (view === "awards") { v.innerHTML = html + renderAwards(all, "awards"); return; }
   if (view === "records") { v.innerHTML = html + renderAwards(all, "records"); return; }
   html += `<div class="seg" style="margin-top:12px">${chip("prange", "1w", rng, "7 Tage")}${chip("prange", "4w", rng, "4 Wo.")}${chip("prange", "3m", rng, "3 Mon.")}${chip("prange", "6m", rng, "6 Mon.")}${chip("prange", "all", rng, "Alles")}</div>`;
-  html += musAnalysis(all, from);
 
   /* --- 1. Kraft-Index pro Trainingsart --- */
   const gymTypes = ["Push", "Pull", "Ergänzungstraining", "Calisthenics"];
@@ -3901,8 +3956,8 @@ function renderPerf() {
   html += `<div class="card perf-card"><div class="perf-head"><div><div class="k">Konsistenz</div><div class="v">${weeks[6].y} %</div>
       <div class="d">Tagesquote letzte Woche ${deltaTxt(weeks[6].y, weeks[5].y, "Pkt.", 0)}</div></div></div>
     ${barChart(weeks, { unit: "%" })}<div class="note">Anteil der Tage pro Woche, an denen alle täglichen Aufgaben erledigt waren. Die laufende Woche ist heller.</div></div>`;
-
-  v.innerHTML = html;
+  MZ_TL = musTimeline(all, from); html += musAnalysis(all, from); MZ_TL = "";
+  v.innerHTML = html; if (MZT) mztPaint(MZT.days.length - 1);
 }
 
 /* ===================== TRAININGSPLAN BEARBEITEN ===================== */
@@ -4190,6 +4245,7 @@ function checkRank() {
   if (!S.uid || !S.daysFull) return;
   if (!S.allWo) return;
   const st = rankState(); setTimeout(zAchCheck, 50);
+  if (isV2() && st.next && st.rp >= st.next.min - 25) setTimeout(() => rkAscBuf(st.tier + 1, false), 3000); if (isV2() && !st.placed) setTimeout(() => rkAscBuf(0, true), 3000);
   if (!S.rankPlaced && st.placed) { S.rankPlaced = true; setDoc(userRef(), { rankPlaced: true }, { merge: true }).catch(() => {}); if (isV2() && st.hist.length <= 2 && st.tier === 0) setTimeout(() => rkAsc(-1, 0, { pct: 0 }), 400); }
   const seen = S.rankSeen, prevPeak = st.hist.slice(0, -1).reduce((m, h) => Math.max(m, rankOf(h.y)), 0);
   if (S.rankBest == null) { S.rankBest = Math.max(seen ?? st.tier, prevPeak); setDoc(userRef(), { rankBest: S.rankBest }, { merge: true }).catch(() => {}); }
@@ -4520,16 +4576,19 @@ function renderTrain() {
 
 // ---------- Einstellungen ----------
 // Version 3.1 = Standard für alle · Version 1 nur für Admins, bis sie freigeschaltet wird · dritter Platz = kommt bald
+function adminPrefsHTML() { const open1 = !!APP.cfg.v1Open;
+  return `<h2>Admin</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 10px">Nur du als Admin siehst diesen Bereich.</p>
+    <button class="btn block" data-rklab="1" style="margin-bottom:8px">Rang-Entwürfe ansehen</button>
+    <details class="ra-adm" style="margin-bottom:8px"><summary class="btn block">Rang-Aufstieg testen</summary>${rkAscLab()}</details>
+    <button class="btn block" data-v2a="gddev" style="margin-bottom:8px">${gdDev() ? "Übungs-Animationen ausblenden" : "Übungs-Animationen anzeigen (Entwicklung)"}</button>
+    <button class="btn block" data-v2a="v1open">${open1 ? "Klassik wieder sperren" : "Klassik für alle freischalten"}</button>`; }
 function uiSwitchHTML(th) {
   const v = th.ui === "v1" ? "v1" : "v3", adm = !!APP.admin, open1 = !!APP.cfg.v1Open, can1 = adm || open1;
   return `<div class="uiver">
     <button class="${v === "v3" ? "on" : ""}" data-v2a="ui" data-v="v3"><div class="pv v3"><i></i><b>MO</b><em></em></div><b class="t">Version 1</b><small>Standard · für alle</small></button>
-    <button class="${v === "v1" ? "on" : ""} ${can1 ? "" : "lock"}" data-v2a="ui" data-v="v1"><div class="pv v1"><b></b><i style="top:50px"></i><i style="top:30px;left:50px"></i>${can1 ? "" : `<span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`}</div><b class="t">Klassik</b><small>${can1 ? (adm && !open1 ? "Tierwelten · nur für dich" : "Tierwelten & Rang-Designs") : "🔒 Noch gesperrt"}</small></button>
-    <button class="lock soon" data-v2a="soon"><div class="pv v4"><i></i><i></i><i></i><span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></div><b class="t">Version 2</b><small>🔒 In Arbeit · bald</small></button></div>
-    ${adm ? `<button class="btn block uiv-adm" data-rklab="1" style="margin-bottom:8px">🧪 Rang-Entwürfe ansehen</button>` : ""}
-    ${adm ? `<details class="uiv-adm ra-adm" style="margin-bottom:8px"><summary class="btn block">🧪 Rang-Aufstieg testen (nur Admin)</summary>${rkAscLab()}</details>` : ""}
-    ${adm ? `<button class="btn block uiv-adm" data-v2a="gddev" style="margin-bottom:8px">${gdDev() ? "🧪 Übungs-Animationen ausblenden" : "🧪 Übungs-Animationen anzeigen (Entwicklung)"}</button>` : ""}
-    ${adm ? `<button class="btn block uiv-adm" data-v2a="v1open">${open1 ? "Klassik wieder sperren" : "Klassik für alle freischalten"}</button><small class="muted" style="display:block;margin-top:6px;font-size:11.5px">Nur du als Admin siehst diesen Knopf.</small>` : ""}`;
+    <button class="${v === "v1" ? "on" : ""} ${can1 ? "" : "lock"}" data-v2a="ui" data-v="v1"><div class="pv v1"><b></b><i style="top:50px"></i><i style="top:30px;left:50px"></i>${can1 ? "" : `<span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`}</div><b class="t">Klassik</b><small>${can1 ? (adm && !open1 ? "Tierwelten · nur für dich" : "Tierwelten & Rang-Designs") : "Noch gesperrt"}</small></button>
+    <button class="lock soon" data-v2a="soon"><div class="pv v4"><i></i><i></i><i></i><span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></div><b class="t">Version 2</b><small>In Arbeit · bald</small></button></div>
+`;
 }
 function v2PrefsHTML(th) {
   // alle Schriften für die Vorschau laden
@@ -4547,16 +4606,14 @@ function v2PrefsHTML(th) {
     <h2>Schriftart</h2><p class="muted p3note">Die Schriftgröße ist überall einheitlich festgelegt. Hier wählst du nur die Schriftart.</p>
     <div class="v2fonts">${V2_FONTS.map(([k, n, fam, css]) => `<button class="${font === k ? "on" : ""}" data-v2a="font" data-v="${k}"><b style="font-family:${css}">Aa Plan.</b><small>${n} · ${fam}</small></button>`).join("")}</div>
     <h2>Hintergrund</h2>
-    <div class="v2walls">${V2_WALLS.map(([k, n]) => `<button class="${wall === k ? "on" : ""}" data-v2a="wall" data-v="${k}"><div class="wp" data-wp="${k}">${k === "custom" ? "📷" : ""}</div>${n}</button>`).join("")}</div>
+    <div class="v2walls">${V2_WALLS.map(([k, n]) => `<button class="${wall === k ? "on" : ""}" data-v2a="wall" data-v="${k}"><div class="wp" data-wp="${k}">${k === "custom" ? `<svg class="wp-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.3" r="3.4"/></svg>` : ""}</div>${n}</button>`).join("")}</div>
     <h2>Rang-Hintergründe</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 10px">Jeder Rang schaltet einen frei – sie leuchten und bewegen sich ganz leicht. Ab GOD-LEVEL gibt es Galaxien.</p>
     <div class="v2walls wl-grid" data-wctx="prefs">${fxWallTiles(th)}${rankWallTiles(th)}</div>
     <input type="file" accept="image/*" id="v2wallIn" hidden>
     <div class="v2row"><div><b>Glas-Effekt</b><small>Kästchen lassen den Hintergrund durchscheinen</small></div><button class="v2tog ${th.glass2 !== false ? "on" : ""}" data-v2a="glass"></button></div>
     ${th.glass2 !== false ? `<div class="v2row v2sl"><div><b>Durchsichtigkeit</b><small>Wie stark der Hintergrund durch die Kästchen scheint</small></div><div class="v2slw"><input type="range" min="0" max="60" step="5" value="${100 - (th.glassA ?? 80)}" data-v2sl="glassA"><output>${100 - (th.glassA ?? 80)} %</output></div></div>` : ""}
 
-    ${trophyPrefsHTML(th)}${framePrefsHTML()}
-    <h2>Support</h2><button class="v2row fb-row" data-support="1"><div><b>💬 Wünsche & Verbesserungen</b><small>Design-Ideen, neue Funktionen oder Fehler direkt an den Entwickler schicken</small></div><span class="fb-go">›</span></button>
-    <button class="v2row fb-row" data-tipsreset="1"><div><b>ℹ️ Erklärungen erneut zeigen</b><small>Die kurzen Hinweise beim ersten Besuch jeder Seite noch einmal anzeigen</small></div><span class="fb-go">›</span></button>`;
+    ${framePrefsHTML()}${trophyPrefsHTML(th)}`;
 }
 // Vorschaubilder der Wallpaper in den Kacheln (nutzen dieselben Bilder wie die App)
 function v2WallPreviews() {
@@ -4577,6 +4634,7 @@ async function v2WallUpload(file) {
   try { localStorage.setItem("tracker-wall", data); } catch { toast("Das Bild ist zu groß für den Speicher."); return; }
   setTheme({ wall: "custom" }); v2Reprefs();
 }
+const LOCK3 = `<span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.8"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>`;
 const P3_OPEN = new Set(), PREF_IC = { "App-Version": "📱", "Farben": "🎨", "Akzentfarbe": "✨", "Schrift": "🔤", "Hintergrund": "🖼️", "Rang-Hintergründe": "🏔️", "Support": "💬", "Akku & Animationen": "🔋", "Pokale & Animationen": "🏆", "Profilrahmen": "⭕", "Erinnerung": "🔔", "Konto": "👤", "Admin": "🛠️" };
 function prefsAccordion() {
   const root = $("#sheetInner"); if (!root) return;
@@ -5994,7 +6052,7 @@ function rankWallCss(g) { const [c1, , c3] = g.c, A = rgba;
   return `radial-gradient(120% 70% at 18% 12%, ${A(c1, .22)}, transparent 62%), radial-gradient(110% 70% at 88% 82%, ${A(c3, .14)}, transparent 60%), linear-gradient(165deg, ${g.base}, #050507)`; }
 function rankWallTiles(th) {
   return GRADS.map((g, i) => { const u = UNLOCKS.find(x => x.k === "g" + i), open = !u || rankReached(u.tier), on = th.wall === "grad" && !th.wallKey && th.wallGrad === i;
-    return `<button class="wl-t ${on ? "on" : ""} ${open ? "" : "lock"}" data-wlg="${i}"><span class="wp" style="--wp:${rankWallGlow(g)}, ${rankWallCss(g)}">${open ? "" : "🔒"}</span><small>${g.n}</small></button>`; }).join("");
+    return `<button class="wl-t ${on ? "on" : ""} ${open ? "" : "lock"}" data-wlg="${i}"><span class="wp" style="--wp:${rankWallGlow(g)}, ${rankWallCss(g)}">${open ? "" : LOCK3}</span><small>${g.n}</small></button>`; }).join("");
 }
 
 // Leuchtende Farbflecken, die sich ganz leicht hin und her bewegen (statt statischer Fläche)
@@ -6474,7 +6532,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1796333648";
+const APP_VER = "1796335188";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -6806,6 +6864,11 @@ function softTone(len = 3, big = false) {
 
 // Einstellungen: Pokale ansehen, Animationen testen, Töne
 function trophyPrefsHTML(th) {
+  if (isV2()) return `<h2>Rang-Aufstieg</h2>
+    <div class="v2row"><div><b>Töne beim Aufstieg</b><small>Sound bei Rang-Aufstieg und neuen Bestwerten</small></div><button class="v2tog ${th.snd !== false ? "on" : ""}" data-v2a="snd"></button></div>
+    <p class="muted" style="font-size:12.5px;margin:10px 0 10px">Schau dir die Aufstiege an, die du schon erreicht hast.</p>
+    <div class="tp-grid">${RANKS.map((r, i) => { const got = (S.rankBest ?? 0) >= i;
+      return `<button class="tp-t ${got ? "" : "lock"}" data-action="${got ? "ratest" : ""}" data-ft="${i - 1}:${i}" ${got ? "" : `data-tplock="${i}"`}><span class="tp-ic tp-sym">${rkSym(i, 52)}${got ? "" : `<i class="tp-lock">${LOCK3}</i>`}</span><b class="${r.god ? "god-text" : ""}">${r.n}</b><small>${got ? "Ansehen" : "noch gesperrt"}</small></button>`; }).join("")}</div>`;
   return `<h2>Pokale & Animationen</h2>
     <div class="v2row"><div><b>Töne bei Animationen</b><small>Ein warmer, ruhiger Ton beim Rang-Aufstieg und bei neuen Bestwerten</small></div><button class="v2tog ${th.snd !== false ? "on" : ""}" data-v2a="snd"></button></div>
     <div class="tp-grid">${RANKS.map((r, i) => { const got = (S.rankBest ?? 0) >= i;
@@ -6816,7 +6879,7 @@ function framePrefsHTML() {
   const me = myProfile();
   return `<h2>Profilrahmen</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 10px">Jeder Rang schaltet einen Rahmen frei – Freunde sehen ihn in der Rangliste.</p>
     <div class="tp-grid fr3">${RANKS.map((r, i) => { const ok = myFrameOk(i);
-      return `<button class="tp-t ${ok ? "" : "lock"} ${me.frame === i ? "on" : ""}" data-fr3="${i}"><span class="fr3-av tp-ic">${pAvatar({ ...me, frame: i }, 46)}${ok ? "" : `<i class="tp-lock">🔒</i>`}</span><b>${FRAME_N[i]}</b><small>${me.frame === i ? "✓ aktiv" : ok ? "Auswählen" : "noch gesperrt"}</small></button>`; }).join("")}</div>`;
+      return `<button class="tp-t ${ok ? "" : "lock"} ${me.frame === i ? "on" : ""}" data-fr3="${i}"><span class="fr3-av tp-ic">${pAvatar({ ...me, frame: i }, 46)}${ok ? "" : `<i class="tp-lock">${LOCK3}</i>`}</span><b>${FRAME_N[i]}</b><small>${me.frame === i ? "✓ aktiv" : ok ? "Auswählen" : "noch gesperrt"}</small></button>`; }).join("")}</div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-fr3]"); if (!b) return; const t = +b.dataset.fr3;
   if (!myFrameOk(t)) { toast(`🔒 Schaltest du mit ${RANKS[t].n} frei`); return; }
@@ -6846,7 +6909,7 @@ const fxOk = w => rankReached(w.tier);
 function fxPrev(w) { return w.fx === "galaxy" ? `${w.glow.replace(/(\d+)% (\d+)% at/g, (m, a, b) => `${Math.min(90, a * 5)}% ${Math.min(90, b * 5)}% at`).split(", radial-gradient(1.4px")[0]}, ${w.css}` : `${w.glow}, ${w.css}`; }
 function fxWallTiles(th) {
   return FX_WALLS.map(w => { const ok = fxOk(w), on = th.wall === "grad" && th.wallFx && th.wallKey === w.k;
-    return `<button class="wl-t ${on ? "on" : ""} ${ok ? "" : "lock"}" data-wlfx="${w.k}"><span class="wp ${w.fx === "galaxy" ? "wpfx-galaxy" : ""}" style="--wp:${fxPrev(w)}">${ok ? "" : "🔒"}</span><small>${w.n}</small></button>`; }).join("");
+    return `<button class="wl-t ${on ? "on" : ""} ${ok ? "" : "lock"}" data-wlfx="${w.k}"><span class="wp ${w.fx === "galaxy" ? "wpfx-galaxy" : ""}" style="--wp:${fxPrev(w)}">${ok ? "" : LOCK3}</span><small>${w.n}</small></button>`; }).join("");
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-wlfx]"); if (!b) return; const w = FX_WALLS.find(x => x.k === b.dataset.wlfx);
   if (!fxOk(w)) { toast(`🔒 Wird mit ${RANKS[w.tier].n} freigeschaltet`); return; }
@@ -6856,7 +6919,7 @@ function rankFxUnlocks(tier) { return FX_WALLS.filter(w => w.tier === tier).map(
 
 document.addEventListener("click", e => {
   if (e.target.closest("[data-pr3test]")) { closeSheet(); setTimeout(() => pr3Show("Bankdrücken", "weight", "70 kg × 8", "67,5 kg × 8", "REKORD"), 150); return; }
-  const l = e.target.closest("[data-tplock]"); if (l) toast(`🔒 Den ${RANKS[+l.dataset.tplock].n}-Pokal bekommst du, sobald du ${RANKS[+l.dataset.tplock].n} erreichst`);
+  const l = e.target.closest("[data-tplock]"); if (l) toast(isV2() ? `Wird freigeschaltet, sobald du ${RANKS[+l.dataset.tplock].n} erreichst` : `🔒 Den ${RANKS[+l.dataset.tplock].n}-Pokal bekommst du, sobald du ${RANKS[+l.dataset.tplock].n} erreichst`);
 });
 
 /* ===================== Kurze Erklärungen beim ersten Besuch jeder Seite (einmalig, mit „i“) =====================
@@ -7850,7 +7913,7 @@ function rankCard3() {
   return `<div class="card rank-card rk3c ${r.god ? "god rk3god" : ""}" style="--rc:${ac};--tc:${ac}">${r.god ? `<div class="rk3-stars"></div><div class="rk3-shoot"></div>` : ""}
     <div class="rk3-top"><div class="rk3-ringw">${(() => { const C = 2 * Math.PI * 46, off = C * (1 - pct / 100), ang = (pct / 100 * 360 - 90) * Math.PI / 180;
         if (r.god) return `<svg class="rk3-pr" viewBox="0 0 100 100"><defs><linearGradient id="rk3cos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#7A5CFF" stroke-opacity=".35" stroke-width="7" class="rk3-cosb"/><g class="rk3-spin"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#rk3cos)" stroke-width="3.8"/>${[0, 90, 180, 270].map(a => `<circle cx="${(50 + Math.cos(a * Math.PI / 180) * 46).toFixed(1)}" cy="${(50 + Math.sin(a * Math.PI / 180) * 46).toFixed(1)}" r="2.2" fill="#fff"/>`).join("")}</g><g class="rk3-spin r">${[...Array(14)].map((_, i) => { const a = i * 25.7 * Math.PI / 180, q = 50 + (i % 2 ? 4 : 1); return `<circle cx="${(50 + Math.cos(a) * q).toFixed(1)}" cy="${(50 + Math.sin(a) * q).toFixed(1)}" r="${i % 3 ? .6 : 1.1}" fill="${["#fff", "#FFB8EE", "#9FE9FF"][i % 3]}"/>`; }).join("")}</g></svg>`;
-        return `<svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc" cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct > 1 ? `<circle cx="${(50 + Math.cos(ang) * 46).toFixed(1)}" cy="${(50 + Math.sin(ang) * 46).toFixed(1)}" r="3.4" fill="#fff" stroke="${ac}" stroke-width="1.6"/>` : ""}</svg>`; })()}${rkSym(tier, 126)}</div>
+        return `<svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc ${APP.rkRingDone ? "" : "anim"}" cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct > 1 ? `<circle cx="${(50 + Math.cos(ang) * 46).toFixed(1)}" cy="${(50 + Math.sin(ang) * 46).toFixed(1)}" r="3.4" fill="#fff" stroke="${ac}" stroke-width="1.6"/>` : ""}</svg>`; })()}${rkSym(tier, 126)}</div>
       <div class="rk3-info"><div class="k">Dein Rang</div><div class="rank-n ${r.god ? "god-text" : ""}">${r.n}</div><div class="d"><b>${fmtN(st.rp, 0)} RP</b>${nx ? ` · ${Math.floor(pct)} %` : ""}</div>
         <div class="d2">${nx ? `Noch <b>${fmtN(nx.min - st.rp, 0)} RP</b> bis <b class="${nx.god ? "god-text" : ""}">${nx.n}</b>` : `<span class="god-text" style="font-weight:800">Höchster Rang. Halte ihn!</span>`}</div>
         ${APP.top?.pct ? `<div class="rk3-top-p"><b>Top ${APP.top.pct} %</b><span>${APP.top.fr ? "deiner Freunde" : "aller Spieler"}</span></div>` : ""}${(setTimeout(rkTopPct, 0), "")}
@@ -7861,7 +7924,7 @@ function rankCard3() {
       <div><span>Heute</span><b>+${f1(t.total)}</b></div><div><span>Quote</span><b>+${f1(t.quota)}</b></div>
       <div><span>${t.rest ? "Ruhetag" : "Training"}</span><b>+${f1(t.train)}</b></div><div><span>Rekord</span><b>+${f1(t.pr)}</b></div>
       <div><span>Kosten</span><b class="neg">−${f1(st.cost)}</b></div></div>
-    ${chartPts.length > 1 ? lineChart([{ color: ac, label: false, pts: chartPts.map(p => ({ ...p, tip: `${dShort(p.x)}: ${fmtN(p.y, 0)} RP · ${RANKS[p.t ?? rankOf(p.y)].n}` })) }], { dec: 0, height: 150, refs: (() => { const mx = Math.max(...chartPts.map(p => p.y)), lim = RANKS[Math.min(10, tier + 2)].min; return RANKS.map((x, i) => ({ y: x.min, color: rkLet(i), glyph: RKS_GLYPH[i], i })).filter(o => o.i > 0 && o.i >= tier && o.i <= tier + 2); })() }) : ""}
+    ${chartPts.length > 1 ? lineChart([{ color: ac, label: false, pts: chartPts.map(p => ({ ...p, tip: `${dShort(p.x)}: ${fmtN(p.y, 0)} RP · ${RANKS[p.t ?? rankOf(p.y)].n}` })) }], { dec: 0, height: 170, rankAxis: RANKS.map((x, i) => ({ y: x.min, glyph: RKS_GLYPH[i], i, top: i === Math.min(10, tier + 1) })).filter(o => o.i <= Math.min(10, tier + 1)) }) : ""}
     ${APP.admin ? `<button class="btn block" data-rklab="1" style="margin:10px 0 4px">🧪 Rang-Entwürfe ansehen (nur Admin)</button>` : ""}
     <details class="rank-ladder" open><summary>Alle Ränge & Regeln</summary>
       <div class="note" style="margin:6px 0 10px">Pro Tag: bis zu ${GAIN.quota} RP für deine Tagesquote (volle Punkte ab ${RANK_MIN_TASKS} Aufgaben), ${GAIN.train} RP für ein vollständig eingetragenes Training (an Ruhetagen automatisch), ${GAIN.pr} RP bei einer Bestleistung. Jeder Rang kostet täglich RP – je höher, desto mehr. Nach einem Aufstieg hast du einen Puffer in Höhe der Tageskosten.</div>
@@ -7936,11 +7999,20 @@ function rkAscSound(to, place, oac) {
 function rkAscTap() { const a = audio(); if (!a || !sndOn()) return; const t = a.currentTime + .01, n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * .6, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   n.buffer = b; const f = a.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(1800, t + .25); const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.25, t + .15); g.gain.exponentialRampToValueAtTime(.0001, t + .55);
   n.connect(f).connect(g).connect(a.destination); n.start(t); n.stop(t + .6); }
+
+// Sound vorab berechnen (OfflineAudioContext) → auf dem Handy kein Knacken/Verzerren, klingt wie am PC
+const RA_SND = {};
+function rkAscBuf(to, place) { const k = to + (place ? "p" : ""); if (RA_SND[k]) return RA_SND[k];
+  const a = audio(); if (!a || !(window.OfflineAudioContext || window.webkitOfflineAudioContext)) return null; const sr = Math.min(48000, a.sampleRate || 44100), OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  let o; try { o = new OC(2, Math.ceil(sr * 11), sr); } catch { return null; }
+  rkAscSound(to, place, o); return RA_SND[k] = o.startRendering().then(b => { const ch = [b.getChannelData(0), b.getChannelData(1)]; let mx = 0; for (const c of ch) for (let i = 0; i < c.length; i += 3) mx = Math.max(mx, Math.abs(c[i])); if (mx > .98) { const g = .98 / mx; for (const c of ch) for (let i = 0; i < c.length; i++) c[i] *= g; } return b; }).catch(() => (delete RA_SND[k], null)); }
+function rkAscPlay(buf) { const a = audio(); if (!a || !buf) return; const s = a.createBufferSource(); s.buffer = buf; s.connect(a.destination); s.start(a.currentTime + .02); return s; }
+
 function rkAsc(from, to, opt = {}) {
-  $("#rkasc")?.remove(); to = Math.max(0, Math.min(10, to)); const place = from < 0, r = RANKS[to], col = RA_COL(to), oc = place ? "#9a9aa6" : RA_COL(from), god = to >= 10, SZ = 250;
+  $("#rkasc")?.remove(); to = Math.max(0, Math.min(10, to)); const place = from < 0, r = RANKS[to], col = RA_COL(to), oc = place ? "#9a9aa6" : RA_COL(from), god = to >= 10, SZ = Math.round(Math.max(170, Math.min(230, innerWidth * .52, innerHeight * .27)));
   let seed = 7 + to * 31; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = x => 1 - Math.pow(1 - x, 3), eo4 = x => 1 - Math.pow(1 - x, 4), ei = x => x * x * x, eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eob = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-  const startPct = opt.pct ?? (place ? 0 : .55), C = 2 * Math.PI * 47, W = document.createElement("div"); W.id = "rkasc"; W.className = god ? "god" : ""; W.style.setProperty("--c", col);
+  const startPct = opt.pct ?? (place ? 0 : .55), C = 2 * Math.PI * 47, W = document.createElement("div"); W.id = "rkasc"; W.className = god ? "god" : ""; W.style.setProperty("--c", col); W.style.setProperty("--sz", SZ + "px");
   const wedge = (i, n, rot = 0) => { const a0 = (i / n) * 360 + rot, a1 = ((i + 1) / n) * 360 + rot, P = d => { const q = (d - 90) * Math.PI / 180; return `${(50 + Math.cos(q) * 160).toFixed(1)}% ${(50 + Math.sin(q) * 160).toFixed(1)}%`; }; return `polygon(50% 50%, ${P(a0)}, ${P((a0 + a1) / 2)}, ${P(a1)})`; };
   const unr = `<span class="ra-unr"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#131318" stroke="#3a3a44" stroke-width="5"/><circle cx="50" cy="50" r="30" fill="none" stroke="#2a2a33" stroke-width="2" stroke-dasharray="4 6"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="800" fill="#5a5a66">?</text></svg></span>`;
   // unregelmäßige Bruchstücke: zackige Risse von der Mitte nach außen + zackiger Innenring
@@ -7968,7 +8040,7 @@ function rkAsc(from, to, opt = {}) {
   document.body.appendChild(W);
   const $q = s => W.querySelector(s), $a = s => [...W.querySelectorAll(s)];
   const bg = $q(".ra-bg"), tint = $q(".ra-tint"), emb = $q(".ra-emb"), ring = $q(".ra-ring"), prc = $q(".ra-prc"), old = $q(".ra-old"), ops = $a(".ra-op"), nps = $a(".ra-np"), nw = $q(".ra-new"), glow = $q(".ra-glow"), flash = $q(".ra-flash"), hint = $q(".ra-hint"), txt = $q(".ra-txt"), cv = $q(".ra-fx"), cx = cv.getContext("2d");
-  let DPR = Math.min(2, devicePixelRatio || 1), Wd = 0, Ht = 0; const fit = () => { Wd = innerWidth; Ht = innerHeight; cv.width = Wd * DPR; cv.height = Ht * DPR; }; fit(); addEventListener("resize", fit);
+  let DPR = Math.min(1.25, devicePixelRatio || 1), Wd = 0, Ht = 0; const fit = () => { Wd = innerWidth; Ht = innerHeight; cv.width = Wd * DPR; cv.height = Ht * DPR; }; fit(); addEventListener("resize", fit);
   const cols = god ? ["#9FE9FF", "#ffffff", "#7A8CFF", "#C9B5FF"] : [col, fr3Mix(col, "#ffffff", .45)];
   // Leucht-Sprites statt teurem shadowBlur
   const SPR = {}, spr = c => SPR[c] || (SPR[c] = (() => { const s = document.createElement("canvas"); s.width = s.height = 128; const g = s.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "#fff"); gr.addColorStop(.18, c); gr.addColorStop(.5, c + "55"); gr.addColorStop(1, c + "00"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return s; })());
@@ -7978,7 +8050,12 @@ function rkAsc(from, to, opt = {}) {
   const oldP = PO.map(p => ({ a: p.a + R(-.25, .25), d: (p.inner ? R(70, 140) : R(170, 280)), rot: R(-200, 200), s: R(.75, 1), dl: p.inner ? R(.05, .15) : R(0, .08), drift: R(-30, 30) }));
   const newP = PN.map((p, i) => ({ a: p.a + R(-.4, .4), d: p.inner ? R(180, 260) : R(240, 360), sw: R(1.4, 2.6) * (i % 2 ? 1 : -1), rot: R(-280, 280), dl: R(0, .34), tr: [] }));
   // Risse: Zeitpunkte (passen zum Knack-Sound)
-  const CR = [1350, 1480, 1600, 1720, 1820, 1910, 1990, 2060, 2150], crk = PO.filter(p => p.cut).map((p, i) => ({ pts: (() => { const c = p.cut, o = []; for (let k = 0; k < c.length; k++) { if (c[k][0] <= 30) { o.push(c[k]); continue; } const p0 = c[k - 1], f = (30 - p0[0]) / (c[k][0] - p0[0]); o.push([30, p0[1] + (c[k][1] - p0[1]) * f]); break; } return o; })(), t: CR[i % CR.length], ring: p.ring && p.ring.filter(() => 1), tr: CR[Math.min(CR.length - 1, i + 3)] }));
+  const CR = [1350, 1480, 1600, 1720, 1820, 1910, 1990, 2060, 2150], crk = PO.filter(p => p.cut && !p.inner).map((p, i) => ({ src: p.cut, pts: (() => { const c = p.cut, o = []; for (let k = 0; k < c.length; k++) { if (c[k][0] <= 30) { o.push(c[k]); continue; } const p0 = c[k - 1], f = (30 - p0[0]) / (c[k][0] - p0[0]); o.push([30, p0[1] + (c[k][1] - p0[1]) * f]); break; } return o; })(), t: 0, ring: p.ring && p.ring.filter(() => 1), tr: CR[Math.min(CR.length - 1, i + 3)] }));
+  { const ord = crk.map((_, i) => i).sort(() => rnd() - .5); ord.forEach((ci, j) => { crk[ci].t = CR[Math.min(CR.length - 1, j)] + (j >= CR.length ? (j - CR.length + 1) * 40 : 0); crk[ci].tr = CR[Math.min(CR.length - 1, j + 3)]; }); }
+  oldP.forEach((q, i) => { const c = crk.find(x => x.src === PO[i].cut); q.ct = c ? c.t : CR[2]; });
+  crk.forEach((c, i) => { c.w = R(.2, 1.4); c.br = []; const n = c.pts.length; if (n < 3) return; const nb = 1 + Math.floor(R(0, 2.6));
+    for (let j = 0; j < nb; j++) { const at = R(.25, .85), idx = Math.min(n - 2, Math.max(1, Math.floor(at * (n - 1)))), [r0, q0] = c.pts[idx], side = rnd() < .5 ? -1 : 1, len = R(4, 11), pts = [[r0, q0]];
+      let r = r0, q = q0; for (let k = 0; k < 4; k++) { r += len / 4 * R(.3, 1); q += side * (len / 4) / Math.max(8, r) * R(.7, 1.9) + (rnd() - .5) * .05; if (r > 30) r = 30; pts.push([r, q]); } c.br.push({ at, pts }); } });
   const ribbons = [...Array(god ? 6 : 4)].map((_, i) => ({ a: i / (god ? 6 : 4) * 6.283 + R(-.3, .3), R0: R(300, 380), sw: R(2, 2.8), dl: R(0, .25), c: cols[i % cols.length], w: R(2.2, 3.6) }));
   const sparks = [...Array(god ? 120 : 70)].map((_, i) => { const a = R(0, 6.283), s = R(140, 620); return { a, s, l: R(.6, 1.6), c: cols[i % cols.length], z: R(1.5, 3.5) }; });
   const rays = [...Array(god ? 28 : 18)].map(() => ({ a: R(0, 6.283), l: R(170, 460), w: R(1, 2.6) }));
@@ -7989,20 +8066,24 @@ function rkAsc(from, to, opt = {}) {
   const render = t => {
     if (closed) return; const tt = t / 1000;
     // Mittelpunkt (nach Antippen wandert das Symbol nach oben)
-    const up = tapT ? eo(cl((t - tapT) / 700)) : 0, X = Wd / 2, Y = Ht * (.44 - .14 * up);
+    const up = tapT ? eo(cl((t - tapT) / 700)) : 0, X = Wd / 2, Y = Ht * .44 - (Ht * .44 - Math.max(SZ * .62 + 14, Ht / 2 - (SZ * .08 + 215) / 2)) * up;
     bg.style.opacity = cl(t / 800); tint.style.opacity = cl((t - T_IMP) / 1200);
     emb.style.left = X + "px"; emb.style.top = Y + "px";
     // Ring füllen + Symbol aufladen
     const u = cl((t - T_FILL0) / (T_FILL1 - T_FILL0)), p = startPct + (1 - startPct) * eo4(u); prc.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
     const full = t > T_FILL1; prc.style.stroke = full ? "#fff" : oc; ring.style.opacity = t < T_BURST ? cl(t / 500) : 0; ring.style.filter = full ? "drop-shadow(0 0 8px #fff)" : "";
     const w = cl((t - 1500) / 900), shk = t > 1650 && t < T_BURST ? (t - 1650) / 750 * 3.2 : 0;
-    old.style.opacity = t < T_BURST ? cl(t / 500) : 0; old.style.filter = `brightness(${1 + w * w * 5}) saturate(${1 - w * .85})`;
+    old.style.opacity = t < T_BURST ? cl(t / 500) : 0; if (t >= CR[0] && !W.classList.contains("crk")) W.classList.add("crk");
     old.style.transform = `translate(${(Math.sin(t * .11) * shk).toFixed(2)}px,${(Math.cos(t * .137) * shk).toFixed(2)}px) scale(${1 + w * .04})`;
     // altes Symbol zerspringt in Stücke
     const b = cl((t - T_BURST) / 1100);
-    ops.forEach((el, i) => { const q = oldP[i], v = cl((b - q.dl) / (1 - q.dl)); if (t < T_BURST || b >= 1) { el.style.opacity = 0; return; } const e = eo(v); el.style.opacity = (1 - Math.pow(v, 1.6)).toFixed(3);
-      el.style.filter = `brightness(${(4 - 2.6 * e).toFixed(2)}) saturate(${(.3 + .7 * e).toFixed(2)})`;
-      el.style.transform = `translate(${(Math.cos(q.a) * q.d * e + q.drift * v).toFixed(1)}px,${(Math.sin(q.a) * q.d * e + 40 * v * v).toFixed(1)}px) rotate(${(q.rot * e).toFixed(1)}deg) scale(${((1 - .25 * e) * q.s).toFixed(3)})`; });
+    if (t >= T_BURST && !W.classList.contains("lit")) W.classList.add("lit");
+    const prog = cl((t - CR[0]) / (T_BURST - CR[0])), sx = Math.sin(t * .11) * shk, sy = Math.cos(t * .137) * shk;
+    ops.forEach((el, i) => { const q = oldP[i];
+      if (t >= CR[0] && t < T_BURST) { const d = cl((t - q.ct) / 260) * (.6 + 3.2 * prog * prog) * SZ / 230; el.style.opacity = 1;
+        el.style.transform = `translate(${(Math.cos(q.a) * d + sx).toFixed(2)}px,${(Math.sin(q.a) * d + sy).toFixed(2)}px) rotate(${(q.rot * .006 * d).toFixed(2)}deg)`; return; }
+      const v = cl((b - q.dl) / (1 - q.dl)); if (t < T_BURST || b >= 1) { el.style.opacity = 0; return; } const e = eo(v); el.style.opacity = (1 - Math.pow(v, 1.6)).toFixed(3);
+            el.style.transform = `translate(${(Math.cos(q.a) * q.d * e + q.drift * v).toFixed(1)}px,${(Math.sin(q.a) * q.d * e + 40 * v * v).toFixed(1)}px) rotate(${(q.rot * e).toFixed(1)}deg) scale(${((1 - .25 * e) * q.s).toFixed(3)})`; });
     // neue Stücke fliegen spiralförmig ein und setzen sich zusammen
     const assembled = t >= T_IN1;
     nps.forEach((el, i) => { const q = newP[i], v = cl(((t - T_IN0) / (T_IN1 - T_IN0) - q.dl) / (1 - .38)); if (t < T_IN0 || v <= 0 || t >= T_IN1) { el.style.opacity = 0; q.pos = null; return; }
@@ -8012,21 +8093,29 @@ function rkAsc(from, to, opt = {}) {
     const im = cl((t - T_IMP) / 1100), pre = cl((t - T_IN1) / (T_IMP - T_IN1));
     nw.style.opacity = assembled ? 1 : 0; const pop = t < T_IMP ? 1 + .04 * pre : 1 + (t < T_IMP + 500 ? (1 - eo(cl((t - T_IMP) / 500))) * .1 : 0);
     nw.style.transform = `scale(${pop.toFixed(4)})`; nw.style.filter = t < T_IMP ? `brightness(${(1.8 + 5.2 * pre * pre).toFixed(3)}) saturate(${(1 - pre).toFixed(3)})` : `brightness(${(1 + 6 * Math.pow(1 - im, 2.2)).toFixed(3)}) saturate(${im.toFixed(3)})`;
-    nps.forEach(el => el.style.filter = "brightness(1.8)");
+    
     glow.style.opacity = t > T_IMP ? (cl((t - T_IMP) / 600) * (.8 + .2 * Math.sin(tt * 2.4))).toFixed(3) : (t > T_IN1 ? pre * .5 : 0);
     // Blitze
     const fl = Math.max(t > T_BURST ? Math.max(0, 1 - (t - T_BURST) / 380) * .55 : 0, t > T_IMP ? Math.max(0, 1 - (t - T_IMP) / 900) : 0); flash.style.opacity = fl.toFixed(3);
     hint.style.opacity = t > T_IDLE + 500 && !tapT ? (.45 + .3 * Math.sin(tt * 3.2)).toFixed(3) : 0;
-    txt.style.opacity = tapT ? cl((t - tapT - 150) / 500) : 0; txt.style.transform = `translate(-50%, ${(18 * (1 - eo(cl((t - tapT - 150) / 700)))).toFixed(1)}px)`; txt.style.pointerEvents = tapT ? "auto" : "none"; txt.style.top = (Y + 168) + "px";
+    txt.style.opacity = tapT ? cl((t - tapT - 150) / 500) : 0; txt.style.transform = `translate(-50%, ${(18 * (1 - eo(cl((t - tapT - 150) / 700)))).toFixed(1)}px)`; txt.style.pointerEvents = tapT ? "auto" : "none"; txt.style.top = (Y + SZ * .68) + "px";
     // ---------- Canvas ----------
     cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, Wd, Ht); cx.globalCompositeOperation = "lighter";
     if (god && t > T_IMP) { const k = cl((t - T_IMP) / 1500); for (const s of stars) { cx.globalAlpha = k * (.3 + .7 * Math.abs(Math.sin(tt * 1.1 + s.p))); cx.fillStyle = "#fff"; cx.fillRect(s.x * Wd, s.y * Ht, s.s, s.s); } }
     // Aufladen: Funken saugen sich ins Symbol
     if (t > 900 && t < T_BURST) for (let i = 0; i < 26; i++) { const ph = ((tt * .9 + i / 26) % 1), a = i * 2.39, rr = 170 * (1 - ph * ph); dot(X + Math.cos(a) * rr, Y + Math.sin(a) * rr, 7, full ? "#ffffff" : oc, cl((t - 900) / 800) * ph * .9); }
-    if (t > CR[0] && t < T_BURST) for (const c of crk) { const g = cl((t - c.t) / 220); if (g <= 0) continue; const n = c.pts.length, upto = g * (n - 1), pts = [];
-        for (let k = 0; k <= Math.floor(upto); k++) pts.push(c.pts[k]); if (upto % 1 && Math.floor(upto) + 1 < n) { const p0 = c.pts[Math.floor(upto)], p1 = c.pts[Math.floor(upto) + 1], f = upto % 1; pts.push([p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f]); }
-        const px = pts.map(([r, q]) => [X + Math.cos(q) * r / 100 * SZ, Y + Math.sin(q) * r / 100 * SZ]); path(px, 1.3, oc, .95); const tip = px[px.length - 1]; if (g < 1) dot(tip[0], tip[1], 12, "#ffffff", .9);
-        if (c.ring && t > c.tr) { const g2 = cl((t - c.tr) / 200), rp = c.ring.slice(0, Math.max(2, Math.ceil(g2 * c.ring.length))).map(([r, q]) => [X + Math.cos(q) * r / 100 * SZ, Y + Math.sin(q) * r / 100 * SZ]); path(rp, 1.1, oc, .9 * g2); } }
+    if (t > CR[0] && t < T_BURST) { const P2 = ([r, q]) => [X + Math.cos(q) * r / 100 * SZ, Y + Math.sin(q) * r / 100 * SZ], grow = (pts, g) => { const n = pts.length, up = g * (n - 1), o = []; for (let k = 0; k <= Math.floor(up); k++) o.push(pts[k]);
+        if (up % 1 && Math.floor(up) + 1 < n) { const p0 = pts[Math.floor(up)], p1 = pts[Math.floor(up) + 1], f = up % 1; o.push([p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f]); } return o; };
+      const lines = []; for (const c of crk) { const g = eo(cl((t - c.t) / (c.t === CR[0] ? 420 : 200))); if (g <= 0) continue; const pts = grow(c.pts, g).map(P2); lines.push([pts, 1, g, c.w]);
+        for (const b of c.br) { const gb = cl((g - b.at) / (1 - b.at) * 1.6); if (gb > 0) lines.push([grow(b.pts, gb).map(P2), .6, gb, c.w]); }
+        if (c.ring && t > c.tr) { const g2 = cl((t - c.tr) / 220); lines.push([c.ring.slice(0, Math.max(2, Math.ceil(g2 * c.ring.length))).map(P2), .7, g2, c.w]); } }
+      cx.globalCompositeOperation = "source-over"; cx.lineCap = "round"; cx.lineJoin = "miter";
+      const stroke = (pts, w, col, a, dx = 0, dy = 0) => { cx.globalAlpha = a; cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x + dx, y + dy) : cx.moveTo(x + dx, y + dy)); cx.stroke(); };
+      for (const [pts, k, g, w] of lines) { if (pts.length < 2) continue; const ww = (.75 + w * .35) * k * (SZ / 230) + prog * .5 * k;
+        stroke(pts, ww + 1.2, "#000000", .28); stroke(pts, ww, "#040306", .95); stroke(pts, Math.max(.4, ww * .45), "#ffffff", .5 * k, -ww * .7, -ww * .5); }
+      cx.globalCompositeOperation = "lighter";
+      for (const [pts, k, g] of lines) if (g < 1 && k === 1) { const tip = pts[pts.length - 1]; dot(tip[0], tip[1], 4, "#ffffff", .7); } }
+    if (t > 1500 && t < T_BURST) dot(X, Y, SZ * .62, "#ffffff", w * w * .55);
     if (t > T_BURST - 400 && t < T_BURST + 200) dot(X, Y, 110 + 60 * cl((t - T_BURST + 400) / 400), "#ffffff", t < T_BURST ? cl((t - T_BURST + 400) / 400) * .6 : (1 - (t - T_BURST) / 200) * .9);
     // Zerspringen: Splitter-Funken + Blitz-Ring
     if (b > 0 && b < 1) { for (const s of shards) { const e = eo(b), d = s.s * e; dot(X + Math.cos(s.a) * d, Y + Math.sin(s.a) * d * .85, 6 * s.z * (1 - b), "#ffffff", 1 - b); }
@@ -8055,9 +8144,11 @@ function rkAsc(from, to, opt = {}) {
     cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
   };
   W._render = render; W._tap = t => { if (!tapT) tapT = t; };
-  if (!opt.capture) { const t0 = performance.now(); if (!opt.mute) rkAscSound(to, place); if (navigator.vibrate) try { setTimeout(() => navigator.vibrate(30), T_BURST); setTimeout(() => navigator.vibrate([70, 40, 160]), T_IMP); } catch {}
-    const loop = now => { if (!W.isConnected || closed) return; last = now - t0; render(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-    W.addEventListener("click", e => { if (e.target.closest("[data-raclose]")) { closed = true; W.classList.add("out"); setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); return; }
+  if (!opt.capture) { document.documentElement.classList.add("ra-on"); let t0 = performance.now(), go = false;
+    const start = buf => { if (go) return; go = true; t0 = performance.now(); if (buf) rkAscPlay(buf); };
+    if (opt.mute) start(null); else { const pr = rkAscBuf(to, place); if (pr) { pr.then(start); setTimeout(() => start(null), 2500); } else { start(null); rkAscSound(to, place); } } if (navigator.vibrate) try { setTimeout(() => navigator.vibrate(30), T_BURST); setTimeout(() => navigator.vibrate([70, 40, 160]), T_IMP); } catch {}
+    const loop = now => { if (!W.isConnected || closed) return; last = go ? now - t0 : 0; render(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    W.addEventListener("click", e => { if (e.target.closest("[data-raclose]")) { closed = true; W.classList.add("out"); document.documentElement.classList.remove("ra-on"); setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); return; }
       if (last > T_IDLE - 400 && !tapT) { tapT = last; rkAscTap(); } }); }
   return W;
 }
@@ -11985,7 +12076,7 @@ function meadowSetup(c) {
 // Voll = alles bewegt sich · Ausgewogen (Standard) = Hintergrund bewegt sich, Karten-Deko steht still, Pause nach 2 Min. ohne Berührung · Akku sparen = alles steht still
 const PWR = { mode: (() => { try { return localStorage.getItem("tracker-power") || "balanced"; } catch { return "balanced"; } })(), level: "balanced", low: false, idle: false };
 function powerApply() {
-  PWR.level = PWR.mode === "saver" || (PWR.mode !== "full" && PWR.low) ? "saver" : PWR.mode;
+  PWR.level = isV2() ? "full" : PWR.mode === "saver" || (PWR.mode !== "full" && PWR.low) ? "saver" : PWR.mode;
   const r = document.documentElement; r.classList.toggle("pw-saver", PWR.level === "saver"); r.classList.toggle("pw-full", PWR.level === "full");
   const pause = document.hidden || PWR.level === "saver" || PWR.idle;
   r.classList.toggle("pw-pause", pause);
@@ -11996,7 +12087,7 @@ function powerApply() {
 function setPower(m) { PWR.mode = m; try { localStorage.setItem("tracker-power", m); } catch {} powerApply(); }
 document.addEventListener("visibilitychange", powerApply);
 // nach 2 Minuten ohne Berührung pausiert der Hintergrund (nicht im Modus „Voll“)
-let idleT = 0; const wake = () => { clearTimeout(idleT); if (PWR.idle) { PWR.idle = false; powerApply(); } idleT = setTimeout(() => { if (PWR.level !== "full") { PWR.idle = true; powerApply(); } }, 120000); };
+let idleT = 0; const wake = () => { clearTimeout(idleT); if (PWR.idle) { PWR.idle = false; powerApply(); } idleT = setTimeout(() => { if (PWR.level !== "full" && !isV2()) { PWR.idle = true; powerApply(); } }, 120000); };
 ["pointerdown", "scroll", "keydown", "touchstart"].forEach(e => addEventListener(e, wake, { passive: true, capture: true })); wake();
 // Akku fast leer → automatisch sparen (wo der Browser das verrät)
 try { navigator.getBattery?.().then(b => { const upd = () => { PWR.low = !b.charging && b.level <= .2; powerApply(); }; b.addEventListener("levelchange", upd); b.addEventListener("chargingchange", upd); upd(); }); } catch {}
@@ -12026,16 +12117,19 @@ function openPrefs() {
       <span style="flex:1;text-align:left">${custom ? "Eigene Farbe bearbeiten" : "Farbe mischen oder Farbcode eingeben …"}</span>${custom ? `<b style="font-variant-numeric:tabular-nums">${th.accent.toUpperCase()}</b>` : ""}</button>
     `)}
     ${cosmPrefsHTML(th)}`}
-    <h2>Akku & Animationen</h2>
+    ${isV2() ? "" : `<h2>Akku & Animationen</h2>
     <div class="opt-grid">${[["full", "⚡", "Voll", "alles bewegt sich"], ["balanced", "⚖️", "Ausgewogen", "Standard"], ["saver", "🔋", "Akku sparen", "alles steht still"]].map(([k, e, n, d]) =>
       `<button class="opt ${PWR.mode === k ? "on" : ""}" data-action="power" data-v="${k}"><span class="oe">${e}</span><span><b>${n}</b><small>${d}</small></span></button>`).join("")}</div>
-    <div class="note" style="margin:8px 0 0">Ausgewogen: Hintergrund und Tiere bewegen sich, die Karten-Deko steht still, und nach 2 Minuten ohne Berührung hält alles an, bis du wieder tippst. Bei unter 20 % Akku (ohne Ladekabel) wird automatisch gespart. Im Hintergrund oder bei ausgeschaltetem Bildschirm läuft nichts.${PWR.low ? " <b>Gerade aktiv: Akku fast leer → Sparmodus.</b>" : ""}</div>
+    <div class="note" style="margin:8px 0 0">Ausgewogen: Hintergrund und Tiere bewegen sich, die Karten-Deko steht still, und nach 2 Minuten ohne Berührung hält alles an, bis du wieder tippst. Bei unter 20 % Akku (ohne Ladekabel) wird automatisch gespart. Im Hintergrund oder bei ausgeschaltetem Bildschirm läuft nichts.${PWR.low ? " <b>Gerade aktiv: Akku fast leer → Sparmodus.</b>" : ""}</div>`}
     <h2>Erinnerung</h2>
     <button class="btn block" style="justify-content:space-between" data-action="settings"><span>${ICON.bell.replace("<svg", '<svg width="18" height="18"')} Erinnerungen</span><b>${remindTxt()}</b></button>
     ${isV2() ? "" : `<h2>Tägliche Aufgaben</h2>
     <button class="btn block" data-action="resettasks">Auf Standard-Aufgaben zurücksetzen</button>`}
+    ${isV2() ? `<h2>Support</h2><button class="v2row fb-row" data-support="1"><div><b>Wünsche & Verbesserungen</b><small>Design-Ideen, neue Funktionen oder Fehler direkt an den Entwickler schicken</small></div><span class="fb-go">›</span></button>
+    <button class="v2row fb-row" data-tipsreset="1"><div><b>Erklärungen erneut zeigen</b><small>Die kurzen Hinweise beim ersten Besuch jeder Seite noch einmal anzeigen</small></div><span class="fb-go">›</span></button>` : ""}
     <h2>Konto</h2>
     <button class="btn block" data-action="logout">${ICON.out.replace("<svg", '<svg width="18" height="18"')} Abmelden</button>
+    ${APP.admin ? adminPrefsHTML() : ""}
     <p class="muted" style="font-size:12px;text-align:center;margin:18px 0 4px" data-action="testtap">Tracker${S.code ? ` · Freundescode ${S.code}` : ""}</p>`;
   showSheet(true); if (isV2()) v2WallPreviews();
 }
