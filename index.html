@@ -2862,7 +2862,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .rl-emo .rkg, .rl > span > .rkg { filter: none !important; }
 .perf-card, .rank-card, .ach { contain: layout paint; }
 .gc-card { padding: 12px 10px; margin-top: 12px; } .gc-empty { display: flex; align-items: center; gap: 12px; padding: 14px; } .gc-empty div { flex: 1; display: grid; gap: 3px; } .gc-empty small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
-.gc-top { display: flex; align-items: center; gap: 8px; padding: 0 4px 8px; } .gc-top b { font-size: 18px; } .gc-top small { flex: 1; color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gc-top { display: flex; align-items: center; gap: 8px; padding: 0 4px 8px; } .gc-top b { font-size: 17px; } .cv-sw { margin: 0 0 4px; } .gc-top small { flex: 1; color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gc-add { width: 42px; height: 34px; border-radius: 17px; border: 0; display: grid; place-items: center; background: #6B8AFF; color: #fff; } .gc-add svg { width: 20px; height: 20px; }
 .gc-wd, .gc-grid { display: grid; grid-template-columns: repeat(7, 1fr); } .gc-wd span { text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 4px; }
 .gc-grid { border-top: 1px solid var(--border); } .gc-c { min-height: 74px; display: flex; flex-direction: column; gap: 2px; padding: 3px 1px 4px; border: 0; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); background: none; color: var(--text); text-align: left; overflow: hidden; font: inherit; }
@@ -2878,6 +2878,16 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .gc-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .gc-col { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 10px; border: 1px solid var(--border); background: none; color: var(--text); font: inherit; min-width: 0; }
 .gc-col i { width: 16px; height: 16px; border-radius: 50%; background: var(--g); flex: none; } .gc-col small { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gc-col.on { border-color: var(--g); box-shadow: 0 0 0 1.5px var(--g) inset; }
 .gc-del { color: #ff6b6b !important; } .gc-sel { max-width: 46%; }
+
+.gc-grid2 { border-top: 1px solid var(--border); }
+.gc-wk { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto; row-gap: 2px; padding-bottom: 3px; border-bottom: 1px solid var(--border); min-height: 78px;
+  background: linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / calc(100% / 7) 100%; }
+.gc-dn { border: 0; background: none; color: var(--text); font: inherit; display: grid; place-items: center; padding: 3px 0 1px; } .gc-dn span { font-size: 12px; font-weight: 600; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; }
+.gc-dn.out { opacity: .4; } .gc-dn.today span { background: #6B8AFF; color: #fff; } .gc-dn.sel:not(.today) span { box-shadow: 0 0 0 1.5px var(--text) inset; }
+.gc-bar { margin: 0 2px; border: 0; border-radius: 3px; background: var(--g); color: #111; font: inherit; font-size: 9.5px; line-height: 1.35; text-align: left; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.gc-bar.cl { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; } .gc-bar.cr { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.gc-wk .gc-c { min-height: 0; border: 0; padding: 0 1px; background: none; } .gc-wk .gc-c.out { opacity: .4; }
+.gc-hello { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 26px 18px; } .gc-hello svg { width: 44px; height: 44px; color: var(--accent); } .gc-hello b { font-size: 18px; } .gc-hello small { color: var(--muted); font-size: 13px; line-height: 1.4; max-width: 300px; } .gc-hello .btn { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -3354,7 +3364,13 @@ const GC_COL = { "1": ["Lavendel", "#8E99D6"], "2": ["Salbei", "#4AA594"], "3": 
 const GC_REM = [["def", "Wie in Google eingestellt"], ["none", "Keine Erinnerung"], ["0", "Zum Zeitpunkt"], ["5", "5 Minuten vorher"], ["10", "10 Minuten vorher"], ["15", "15 Minuten vorher"], ["30", "30 Minuten vorher"], ["60", "1 Stunde vorher"], ["120", "2 Stunden vorher"], ["1440", "1 Tag vorher"], ["10080", "1 Woche vorher"]];
 const GC = { tok: null, exp: 0, email: "", calCol: "#BFC85A", cache: {}, busy: {} };
 try { Object.assign(GC, JSON.parse(localStorage.getItem("tracker-gc") || "{}"), { cache: {}, busy: {} }); } catch {}
-const gcSave = () => { try { localStorage.setItem("tracker-gc", JSON.stringify({ tok: GC.tok, exp: GC.exp, email: GC.email, calCol: GC.calCol, linked: GC.linked, defCol: GC.defCol, defRem: GC.defRem })); } catch {} };
+const gcSave = () => { try { localStorage.setItem("tracker-gc", JSON.stringify({ tok: GC.tok, exp: GC.exp, email: GC.email, calCol: GC.calCol, linked: GC.linked, defCol: GC.defCol, defRem: GC.defRem, appNotif: GC.appNotif })); } catch {} };
+// Erinnerungen der App für Termine (nur wenn eingeschaltet; läuft, solange die App offen ist)
+let gcTimers = [];
+function gcPlan() { gcTimers.forEach(clearTimeout); gcTimers = []; if (!GC.appNotif || !("Notification" in window) || Notification.permission !== "granted") return;
+  const now = Date.now(), seen = new Set(); Object.values(GC.cache).forEach(c => c.items.forEach(e => { if (seen.has(e.id) || !e.start.dateTime) return; seen.add(e.id);
+    const mins = e.reminders?.useDefault === false ? (e.reminders.overrides || []).map(o => o.minutes) : [+(GC.defRem && GC.defRem !== "def" ? GC.defRem : 10)];
+    mins.forEach(m => { const at = new Date(e.start.dateTime).getTime() - m * 60000; if (at > now && at - now < 864e5) gcTimers.push(setTimeout(() => { try { new Notification(e.summary || "Termin", { body: gcTime(e) + (e.location ? " · " + e.location : ""), tag: "gc-" + e.id + m }); } catch {} }, at - now)); }); })); }
 const gcOk = () => !!GC.tok && Date.now() < GC.exp - 60000;
 let gcAuth = null;
 async function gcConnect() {
@@ -3379,10 +3395,15 @@ const gcMonthKey = (y, m) => `${y}-${pad(m + 1)}`;
 async function gcLoad(y, m, force) { const k = gcMonthKey(y, m), c = GC.cache[k]; if (!gcOk() || GC.busy[k] || (!force && c && Date.now() - c.at < 90000)) return;
   GC.busy[k] = 1; try { const a = new Date(y, m, 1), b = new Date(y, m + 1, 1); a.setDate(a.getDate() - 7); b.setDate(b.getDate() + 7);
     const q = new URLSearchParams({ timeMin: a.toISOString(), timeMax: b.toISOString(), singleEvents: "true", orderBy: "startTime", maxResults: "800" });
-    const j = await gcApi("calendars/primary/events?" + q); GC.cache[k] = { at: Date.now(), items: (j?.items || []).filter(e => e.status !== "cancelled") };
+    if (!GC.cals || Date.now() - (GC.calsAt || 0) > 600000) { try { const [cl, co] = await Promise.all([gcApi("users/me/calendarList?minAccessRole=reader"), gcApi("colors")]);
+        GC.cals = (cl?.items || []).filter(c => c.selected !== false && !c.hidden).map(c => ({ id: c.id, col: c.backgroundColor, w: /owner|writer/.test(c.accessRole), primary: !!c.primary }));
+        GC.evCols = {}; Object.entries(co?.event || {}).forEach(([id, v]) => GC.evCols[id] = GC_COL[id]?.[1] || v.background); Object.entries(co?.calendar || {}).forEach(([id, v]) => { if (!GC.evCols[id]) GC.evCols[id] = v.background; });
+        const pr = GC.cals.find(c => c.primary); if (pr?.col) GC.calCol = pr.col; GC.calsAt = Date.now(); } catch { GC.cals = GC.cals || [{ id: "primary", col: GC.calCol, w: true, primary: true }]; } }
+    const all = await Promise.all(GC.cals.map(c => gcApi(`calendars/${encodeURIComponent(c.id)}/events?` + q).then(j => (j?.items || []).map(e => ({ ...e, _cid: c.id, _cc: c.col, _w: c.w }))).catch(() => [])));
+    GC.cache[k] = { at: Date.now(), items: all.flat().filter(e => e.status !== "cancelled") }; gcPlan();
     if (S.tab === "cal") keepScroll(renderCal);
   } catch (e) { if (String(e.message) === "token" && S.tab === "cal") keepScroll(renderCal); } finally { delete GC.busy[k]; } }
-const gcColor = e => e.colorId && GC_COL[e.colorId] ? GC_COL[e.colorId][1] : GC.calCol;
+const gcColor = e => (e.colorId && (GC.evCols?.[e.colorId] || GC_COL[e.colorId]?.[1])) || e._cc || GC.calCol;
 // Tage, die ein Termin abdeckt (ganztägig: Ende exklusiv)
 function gcDays(e) { const allDay = !!e.start.date, s = fromKey(allDay ? e.start.date : keyOf(new Date(e.start.dateTime))); let en = allDay ? fromKey(e.end.date) : new Date(e.end.dateTime);
   if (allDay) en = addDays(en, -1); else if (en.getHours() === 0 && en.getMinutes() === 0 && en > s) en = addDays(en, -1);
@@ -3392,15 +3413,22 @@ function gcByDay(y, m) { const items = GC.cache[gcMonthKey(y, m)]?.items || [], 
 const gcTime = e => e.start.date ? "Ganztägig" : `${new Date(e.start.dateTime).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}–${new Date(e.end.dateTime).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
 // Karte im Überblick: Monat wie in Google + Tagesliste
 function gcCardHTML(y, mo) {
-  if (!GC.linked) return `<div class="card gc-card gc-empty"><div><b>Google Kalender</b><small>Verknüpfe deinen Kalender, dann siehst du hier alle Termine und kannst neue direkt anlegen.</small></div><button class="btn primary" data-action="gcconnect">Verknüpfen</button></div>`;
+  if (!GC.linked) return `<div class="card gc-card gc-hello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+    <b>Füge deinen Kalender hinzu</b><small>Verknüpfe deinen Google Kalender: Du siehst hier alle Termine in ihren Farben und kannst neue direkt anlegen, bearbeiten und löschen.</small><button class="btn primary" data-action="gcconnect">Google Kalender hinzufügen</button></div>`;
   if (!gcOk()) return `<div class="card gc-card gc-empty"><div><b>Google Kalender</b><small>Die Verbindung ist abgelaufen (Google erlaubt sie je 1 Stunde). Einmal tippen, dann geht es weiter.</small></div><button class="btn primary" data-action="gcconnect">Erneuern</button></div>`;
   gcLoad(y, mo); const map = gcByDay(y, mo), loaded = !!GC.cache[gcMonthKey(y, mo)], tk = todayKey(), off = (new Date(y, mo, 1).getDay() + 6) % 7, dim = new Date(y, mo + 1, 0).getDate();
-  let cells = ""; const start = addDays(new Date(y, mo, 1), -off), weeks = Math.ceil((off + dim) / 7);
-  for (let i = 0; i < weeks * 7; i++) { const d = addDays(start, i), k = keyOf(d), inM = d.getMonth() === mo, ev = map[k] || [];
-    cells += `<button class="gc-c ${inM ? "" : "out"} ${k === tk ? "today" : ""} ${k === S.calSel ? "sel" : ""}" data-action="calday" data-day="${k}"><span class="gc-n">${d.getDate()}</span>${ev.slice(0, 4).map(e => `<i style="--g:${gcColor(e)}">${esc(e.summary || "(Ohne Titel)")}</i>`).join("")}${ev.length > 4 ? `<em>+${ev.length - 4}</em>` : ""}</button>`; }
+  const start = addDays(new Date(y, mo, 1), -off), weeks = Math.ceil((off + dim) / 7), items = GC.cache[gcMonthKey(y, mo)]?.items || [], multi = items.filter(e => gcDays(e).length > 1);
+  let rows = "";
+  for (let w = 0; w < weeks; w++) { const wd = [...Array(7)].map((_, i) => keyOf(addDays(start, w * 7 + i))), lanes = [];
+    const spans = multi.map(e => { const ds = gcDays(e), a = wd.findIndex(k => ds.includes(k)); if (a < 0) return null; let b = a; while (b + 1 < 7 && ds.includes(wd[b + 1])) b++; return { e, a, b, cl: ds[0] < wd[a], cr: ds[ds.length - 1] > wd[b] }; }).filter(Boolean).sort((p, q) => (q.b - q.a) - (p.b - p.a) || p.a - q.a);
+    const bars = []; spans.forEach(sp => { let L = 0; while ((lanes[L] || []).some(x => !(x.b < sp.a || x.a > sp.b))) L++; (lanes[L] = lanes[L] || []).push(sp); if (L < 3) bars.push(`<button class="gc-bar ${sp.cl ? "cl" : ""} ${sp.cr ? "cr" : ""}" style="--g:${gcColor(sp.e)};grid-column:${sp.a + 1} / ${sp.b + 2};grid-row:${L + 2}" data-action="gcedit" data-id="${esc(sp.e.id)}">${esc(sp.e.summary || "(Ohne Titel)")}</button>`); });
+    const nL = Math.min(3, lanes.length), hidden = k => spans.filter((sp, i) => false).length;
+    rows += `<div class="gc-wk" style="--nl:${nL}">${wd.map((k, i) => { const d = fromKey(k); return `<button class="gc-dn ${d.getMonth() === mo ? "" : "out"} ${k === tk ? "today" : ""} ${k === S.calSel ? "sel" : ""}" style="grid-column:${i + 1};grid-row:1" data-action="calday" data-day="${k}"><span>${d.getDate()}</span></button>`; }).join("")}${bars.join("")}
+      ${wd.map((k, i) => { const d = fromKey(k), ev = (map[k] || []).filter(e => gcDays(e).length === 1), extra = lanes.slice(3).flat().filter(sp => sp.a <= i && sp.b >= i).length, show = ev.slice(0, Math.max(1, 4 - nL)), more = ev.length - show.length + extra;
+        return `<button class="gc-c ${d.getMonth() === mo ? "" : "out"} ${k === S.calSel ? "sel" : ""}" style="grid-column:${i + 1};grid-row:${nL + 2}" data-action="calday" data-day="${k}">${show.map(e => `<i style="--g:${gcColor(e)}">${esc(e.summary || "(Ohne Titel)")}</i>`).join("")}${more > 0 ? `<em>+${more}</em>` : ""}</button>`; }).join("")}</div>`; }
   const day = (map[S.calSel] || []), sd = fromKey(S.calSel);
-  return `<div class="card gc-card"><div class="gc-top"><b>Kalender</b><small>${esc(GC.email)}</small><button class="gc-add" data-action="gcnew" aria-label="Termin hinzufügen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
-    <div class="gc-wd">${["M", "D", "M", "D", "F", "S", "S"].map(w => `<span>${w}</span>`).join("")}</div><div class="gc-grid">${cells}</div>${loaded ? "" : `<div class="gc-load">Termine werden geladen …</div>`}
+  return `<div class="card gc-card"><div class="gc-top"><button class="icon-btn" data-action="calprev">${ICON.left}</button><b>${MONTHS[mo]} ${y}</b><button class="icon-btn" data-action="calnext">${ICON.right}</button><small></small><button class="gc-add" data-action="gcnew" aria-label="Termin hinzufügen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div class="gc-wd">${["M", "D", "M", "D", "F", "S", "S"].map(w => `<span>${w}</span>`).join("")}</div><div class="gc-grid2">${rows}</div>${loaded ? "" : `<div class="gc-load">Termine werden geladen …</div>`}
     <div class="gc-day"><div class="gc-dh"><span>${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][sd.getDay()]}</span><b>${sd.getDate()}</b></div><div class="gc-list">${day.length ? day.map(e => `<button class="gc-ev" style="--g:${gcColor(e)}" data-action="gcedit" data-id="${esc(e.id)}"><b>${esc(e.summary || "(Ohne Titel)")}</b><small>${gcTime(e)}${e.location ? " · " + esc(e.location) : ""}</small></button>`).join("") : `<div class="gc-none">Keine Termine</div>`}</div></div></div>`;
 }
 // Formular: neu / bearbeiten
@@ -3420,11 +3448,11 @@ function gcForm(e) {
     ${isNew || !e.recurringEventId ? `<label class="gc-row"><span>Wiederholen</span><select class="input" id="gcR">${[["", "Nicht wiederholen"], ["DAILY", "Täglich"], ["WORK", "Jeden Werktag (Mo–Fr)"], ["WEEKLY", "Wöchentlich"], ["MONTHLY", "Monatlich"], ["YEARLY", "Jährlich"]].map(([k, n]) => `<option value="${k}" ${wk === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
     <div class="gc-two gc-end"><label><small>Endet</small><select class="input" id="gcRE"><option value="">Nie</option><option value="until" ${until ? "selected" : ""}>Am Datum</option><option value="count" ${cnt ? "selected" : ""}>Nach Anzahl</option></select></label>
       <label><small>Datum / Anzahl</small><input class="input" id="gcRV" value="${until ? `${until.slice(0, 4)}-${until.slice(4, 6)}-${until.slice(6, 8)}` : cnt || ""}" placeholder="z. B. 2027-03-31 oder 10"></label></div>` : `<div class="note" style="margin:6px 0">Wiederkehrender Termin – Änderungen gelten nur für diesen einen Termin.</div>`}
-    <div class="gc-lbl">Farbe</div><div class="gc-cols">${[["", "Kalenderfarbe", GC.calCol], ...Object.entries(GC_COL).map(([k, [n, c]]) => [k, n, c])].map(([k, n, c]) => `<button class="gc-col ${String(col) === k ? "on" : ""}" data-gccol="${k}" style="--g:${c}" title="${n}"><i></i><small>${n}</small></button>`).join("")}</div>
+    <div class="gc-lbl">Farbe</div><div class="gc-cols">${[["", "Kalenderfarbe", e?._cc || GC.calCol], ...Object.entries(GC_COL).map(([k, [n, c]]) => [k, n, c])].map(([k, n, c]) => `<button class="gc-col ${String(col) === k ? "on" : ""}" data-gccol="${k}" style="--g:${c}" title="${n}"><i></i><small>${n}</small></button>`).join("")}</div>
     <label class="gc-row"><span>Benachrichtigung</span><select class="input" id="gcM">${GC_REM.map(([k, n]) => `<option value="${k}" ${rem === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
     <input class="input" id="gcL" placeholder="Ort (optional)" value="${esc(e?.location || "")}">
     <textarea class="input" id="gcD" rows="2" placeholder="Beschreibung (optional)">${esc(e?.description || "")}</textarea>
-    <button class="btn primary block" data-action="gcsave" data-id="${isNew ? "" : esc(e.id)}">${isNew ? "Termin anlegen" : "Speichern"}</button>
+    ${e && e._w === false ? `<div class="note">Dieser Termin gehört zu einem Kalender, den du nur ansehen darfst.</div>` : ""}<button class="btn primary block" data-action="gcsave" data-id="${isNew ? "" : esc(e.id)}">${isNew ? "Termin anlegen" : "Speichern"}</button>
     ${isNew ? "" : `<button class="btn block gc-del" data-action="gcdel" data-id="${esc(e.id)}">Termin löschen</button>`}</div>`;
   const sync = () => { const a = $("#gcA").checked; $("#sheetInner").querySelectorAll(".gc-tm").forEach(x => x.style.display = a ? "none" : ""); }; $("#gcA").onchange = sync; sync();
   showSheet(true);
@@ -3440,18 +3468,21 @@ async function gcSaveForm(id) {
     body.start = { dateTime: st.toISOString(), timeZone: tz }; body.end = { dateTime: en.toISOString(), timeZone: tz }; }
   const R = $("#gcR")?.value; if ($("#gcR")) { if (R) { let r = "RRULE:" + (R === "WORK" ? "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR" : "FREQ=" + R); const ee = v("#gcRE"), rv = v("#gcRV").trim();
       if (ee === "until" && /^\d{4}-\d{2}-\d{2}$/.test(rv)) r += ";UNTIL=" + rv.replace(/-/g, "") + (allDay ? "" : "T235959Z"); if (ee === "count" && +rv > 0) r += ";COUNT=" + Math.round(+rv); body.recurrence = [r]; } else body.recurrence = []; }
-  try { if (id) await gcApi("calendars/primary/events/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify(body) }); else await gcApi("calendars/primary/events", { method: "POST", body: JSON.stringify(body) });
+  const cid = encodeURIComponent((id && gcFind(id)?._cid) || "primary");
+  try { if (id) await gcApi(`calendars/${cid}/events/` + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify(body) }); else await gcApi("calendars/primary/events", { method: "POST", body: JSON.stringify(body) });
     closeSheet(); toast(id ? "Termin gespeichert" : "Termin angelegt"); GC.cache = {}; S.calSel = sD; if (S.tab === "cal") renderCal();
   } catch (er) { toast(String(er.message) === "token" ? "Verbindung abgelaufen – bitte erneuern" : "Speichern hat nicht geklappt"); } }
 async function gcDelete(id) { if (!(await askYesNo("Diesen Termin im Google Kalender löschen?", "Ja, löschen"))) return;
-  try { await gcApi("calendars/primary/events/" + encodeURIComponent(id), { method: "DELETE" }); closeSheet(); toast("Termin gelöscht"); GC.cache = {}; if (S.tab === "cal") renderCal(); } catch { toast("Löschen hat nicht geklappt"); } }
+  try { await gcApi(`calendars/${encodeURIComponent(gcFind(id)?._cid || "primary")}/events/` + encodeURIComponent(id), { method: "DELETE" }); closeSheet(); toast("Termin gelöscht"); GC.cache = {}; if (S.tab === "cal") renderCal(); } catch { toast("Löschen hat nicht geklappt"); } }
 function gcPrefsHTML() {
   return `<h2>Google Kalender</h2><div class="gc-prefs">${GC.linked ? `<div class="v2row"><div><b>Verbunden</b><small>${esc(GC.email || "Google-Konto")}</small></div><button class="btn" data-action="gcoff">Trennen</button></div>
     <div class="v2row"><div><b>Standardfarbe</b><small>Für neue Termine, die du in der App anlegst</small></div><select class="input gc-sel" data-gcpref="defCol"><option value="">Kalenderfarbe</option>${Object.entries(GC_COL).map(([k, [n]]) => `<option value="${k}" ${String(GC.defCol) === k ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+    <div class="v2row"><div><b>Auch von der App erinnern</b><small>Für alle, die keine Google-Benachrichtigungen nutzen. Aus, wenn dich Google schon erinnert – sonst kommt alles doppelt.</small></div><button class="v2tog ${GC.appNotif ? "on" : ""}" data-action="gcnotif"></button></div>
     <div class="v2row"><div><b>Standard-Benachrichtigung</b><small>Benachrichtigt wirst du vom Google Kalender, nicht von der App</small></div><select class="input gc-sel" data-gcpref="defRem">${GC_REM.filter(r => r[0] !== "none").map(([k, n]) => `<option value="${k}" ${(GC.defRem || "def") === k ? "selected" : ""}>${n}</option>`).join("")}</select></div>`
     : `<div class="v2row"><div><b>Kalenderkonto verknüpfen</b><small>Termine aus deinem Google Kalender im Überblick sehen und neue anlegen</small></div><button class="btn primary" data-action="gcconnect">Verknüpfen</button></div>`}</div>`; }
 document.addEventListener("change", e => { const s = e.target.closest?.("[data-gcpref]"); if (!s) return; GC[s.dataset.gcpref] = s.value; gcSave(); toast("Gespeichert"); });
 
+const calView = () => S.calView || "quota";
 async function renderCal() {
   const m = S.calMonth, y = m.getFullYear(), mo = m.getMonth();
   const daysIn = new Date(y, mo + 1, 0).getDate();
@@ -3471,7 +3502,7 @@ async function renderCal() {
   const sel = fromKey(S.calSel), selTasks = tasksFor(sel), selDone = S.days[S.calSel]?.done || {};
   const selFuture = S.calSel > tk;
   $("#view-cal").innerHTML = `
-    <header class="top"><div><div class="eyebrow">Gesamtüberblick</div><h1>${isV2() ? "Überblick" : "Deine Quoten"}</h1></div></header>${isV2() ? gcCardHTML(y, mo) : ""}
+    <header class="top"><div><div class="eyebrow">Gesamtüberblick</div><h1>${isV2() ? "Überblick" : "Deine Quoten"}</h1></div></header>${isV2() ? `<div class="switch tabs3 cv-sw">${tabBtn(calView() === "gc", "calview", "gc", "cal", "Kalender")}${tabBtn(calView() === "quota", "calview", "quota", "list", "Tagesquote")}</div>` : ""}${isV2() && calView() === "gc" ? gcCardHTML(y, mo) : `
     <div class="kpis">
       <div class="kpi"><b>${full}/${past}</b><span>Tage erfüllt</span></div>
       <div class="kpi"><b>${past ? Math.round(full / past * 100) : 0}%</b><span>Quote ${MONTHS[mo].slice(0, 3)}.</span></div>
@@ -3487,7 +3518,7 @@ async function renderCal() {
       <div class="legend"><span><i style="background:var(--accent);border-color:var(--accent)"></i>alles erledigt</span>
         <span><i style="border-color:var(--accent)"></i>teilweise</span><span><i></i>nichts</span></div>
     </div>
-    <div class="cal-sum"><b>${fmtDate(sel)}</b><span>${selFuture ? "liegt in der Zukunft" : `${selTasks.filter(t => selDone[t.key]).length} von ${selTasks.length} erledigt`}</span></div>${isV2() ? yearHTML(y, mo) : ""}`;
+    <div class="cal-sum"><b>${fmtDate(sel)}</b><span>${selFuture ? "liegt in der Zukunft" : `${selTasks.filter(t => selDone[t.key]).length} von ${selTasks.length} erledigt`}</span></div>${isV2() ? yearHTML(y, mo) : ""}`}`;
   if (isV2()) { const sc = $("#view-cal .yr3-s"); if (sc) { if (S.yrScroll != null && S.yrY === y) sc.scrollLeft = S.yrScroll; else { const c = sc.children[mo]; if (c) sc.scrollLeft = Math.max(0, c.offsetLeft - 20); } sc.onscroll = () => { S.yrScroll = sc.scrollLeft; S.yrY = y; }; }
     if (S.yrLoaded !== y) { S.yrLoaded = y; loadRange(`${y}-01-01`, `${y}-12-31`).then(() => { if (S.tab === "cal") keepScroll(renderCal); }).catch(() => {}); } }
 }
@@ -6655,7 +6686,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1796578438";
+const APP_VER = "1796579415";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -8036,7 +8067,7 @@ function rankCard3() {
   return `<div class="card rank-card rk3c ${r.god ? "god rk3god" : ""}" style="--rc:${ac};--tc:${ac}">${r.god ? `<div class="rk3-stars"></div><div class="rk3-shoot"></div>` : ""}
     <div class="rk3-top"><div class="rk3-ringw">${(() => { const C = 2 * Math.PI * 46, off = C * (1 - pct / 100), ang = (pct / 100 * 360 - 90) * Math.PI / 180;
         if (r.god) return `<svg class="rk3-pr" viewBox="0 0 100 100"><defs><linearGradient id="rk3cos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#7A5CFF" stroke-opacity=".35" stroke-width="7" class="rk3-cosb"/><g class="rk3-spin"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#rk3cos)" stroke-width="3.8"/>${[0, 90, 180, 270].map(a => `<circle cx="${(50 + Math.cos(a * Math.PI / 180) * 46).toFixed(1)}" cy="${(50 + Math.sin(a * Math.PI / 180) * 46).toFixed(1)}" r="2.2" fill="#fff"/>`).join("")}</g><g class="rk3-spin r">${[...Array(14)].map((_, i) => { const a = i * 25.7 * Math.PI / 180, q = 50 + (i % 2 ? 4 : 1); return `<circle cx="${(50 + Math.cos(a) * q).toFixed(1)}" cy="${(50 + Math.sin(a) * q).toFixed(1)}" r="${i % 3 ? .6 : 1.1}" fill="${["#fff", "#FFB8EE", "#9FE9FF"][i % 3]}"/>`; }).join("")}</g></svg>`;
-        return `<svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc ${APP.rkRingDone ? "" : "anim"}" cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct > 1 ? `<circle cx="${(50 + Math.cos(ang) * 46).toFixed(1)}" cy="${(50 + Math.sin(ang) * 46).toFixed(1)}" r="3.4" fill="#fff" stroke="${ac}" stroke-width="1.6"/>` : ""}</svg>`; })()}${rkSym(tier, 126)}</div>
+        return `<svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc" cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct > 1 ? `<circle cx="${(50 + Math.cos(ang) * 46).toFixed(1)}" cy="${(50 + Math.sin(ang) * 46).toFixed(1)}" r="3.4" fill="#fff" stroke="${ac}" stroke-width="1.6"/>` : ""}</svg>`; })()}${rkSym(tier, 126)}</div>
       <div class="rk3-info"><div class="k">Dein Rang</div><div class="rank-n ${r.god ? "god-text" : ""}">${r.n}</div><div class="d"><b>${fmtN(st.rp, 0)} RP</b>${nx ? ` · ${Math.floor(pct)} %` : ""}</div>
         <div class="d2">${nx ? `Noch <b>${fmtN(nx.min - st.rp, 0)} RP</b> bis <b class="${nx.god ? "god-text" : ""}">${nx.n}</b>` : `<span class="god-text" style="font-weight:800">Höchster Rang. Halte ihn!</span>`}</div>
         ${APP.top?.pct ? `<div class="rk3-top-p"><b>Top ${APP.top.pct} %</b><span>${APP.top.fr ? "deiner Freunde" : "aller Spieler"}</span></div>` : ""}${(setTimeout(rkTopPct, 0), "")}
@@ -12780,6 +12811,8 @@ document.addEventListener("click", async e => {
   else if (a === "calnext") keepScroll(() => changeMonth(1));
   else if (a === "calday") { S.calSel = el.dataset.day; keepScroll(renderCal); }
   else if (a === "gcconnect") gcConnect();
+  else if (a === "gcnotif") { GC.appNotif = !GC.appNotif; gcSave(); if (GC.appNotif && "Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {}); el.classList.toggle("on", GC.appNotif); gcPlan(); }
+  else if (a === "calview") { S.calView = el.dataset.v; renderCal(); }
   else if (a === "gcoff") { gcDisconnect(); v2Reprefs(); }
   else if (a === "gcnew") { if (gcOk()) gcForm(null); else gcConnect(); }
   else if (a === "gcedit") { const ev = gcFind(el.dataset.id); if (ev) gcForm(ev); }
