@@ -24,7 +24,7 @@
     t = t || {};
     var mode = t.mode || "dark", accent = t.accent || "#FFC400", r = document.documentElement;
     // ===== Version 2 („Minimal“): eigene Paletten, Schrift, Wallpaper – alle Daten bleiben gleich =====
-    var V3 = t.ui !== "v1", V2 = V3, PAL2 = { graphit: ["dark", "#f5f5f2", "#111111"], papier: ["light", "#111111", "#f5f5f2"], rose: ["dark", "#ead7dd", "#0f0e10"], sand: ["light", "#29241f", "#eee8df"], salbei: ["dark", "#bcd6c3", "#0f1311"], nacht: ["dark", "#aab8ff", "#0b0d14"] };
+    var V3 = t.ui !== "v1", V2 = V3, PAL2 = { graphit: ["dark", "#f5f5f2", "#111111"], papier: ["light", "#111111", "#f5f5f2"], rose: ["dark", "#ead7dd", "#0f0e10"], creme: ["light", "#E8532A", "#efe9df"], tiefsee: ["dark", "#5ad1ff", "#0a1220"], sand: ["light", "#29241f", "#eee8df"], salbei: ["dark", "#bcd6c3", "#0f1311"], nacht: ["dark", "#aab8ff", "#0b0d14"] };
     // Eigene Farbwelt: aus Hintergrund, Kästchen und Schrift die übrigen Töne ableiten
     window.__palC = function (r, pc) {
       function hx(c) { c = (c || "#000000").replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16) || 0; }); }
@@ -37,11 +37,12 @@
     ["--bg", "--surface", "--surface-2", "--border", "--text", "--muted"].forEach(function (k) { r.style.removeProperty(k); });
     var palEigen = V3 && t.pal === "eigen" && t.palC;
     var pal2 = PAL2[t.pal] ? t.pal : "graphit", wall2 = ["fels", "nebel", "korn", "custom", "grad"].indexOf(t.wall) >= 0 ? t.wall : "korn";
-    r.dataset.ui = V2 ? "v2" : "v1"; r.classList.toggle("ui3", V3); r.dataset.pal = pal2; r.dataset.font = t.font || "modern"; r.dataset.wall = V2 ? wall2 : "";
+    var D3 = t.ui === "v3d"; r.classList.toggle("d3", D3);
+    r.dataset.ui = V2 ? "v2" : "v1"; r.classList.toggle("ui3", V3); r.dataset.pal = pal2; r.dataset.font = t.font || "modern"; r.dataset.wall = D3 ? "d3" : V2 ? wall2 : "";
     r.dataset.wfx = V2 && wall2 === "grad" && t.wallFx && t.wallGlow ? t.wallFx : "";
     if (V2 && wall2 === "grad" && t.wallGlow) r.style.setProperty("--wall-glow", t.wallGlow); else r.style.removeProperty("--wall-glow");
     r.style.setProperty("--glass-a", (t.glassA ?? 80) + "%"); r.style.setProperty("--fz", V2 ? .95 : 1); r.style.setProperty("--fzs", V2 ? .95 : 1);
-    r.classList.toggle("v2-glass", V2 && t.glass2 !== false && wall2 !== "none");
+    r.classList.toggle("v2-glass", V2 && !D3 && t.glass2 !== false && wall2 !== "none");
     if (V2) {
       mode = PAL2[pal2][0]; accent = t.v2acc || PAL2[pal2][1];
       if (palEigen) { mode = window.__palC(r, t.palC); accent = t.v2acc || t.palC.tx; }
@@ -1465,6 +1466,8 @@
   :root[data-ui=v2][data-pal=rose] { --bg: #0f0e10; --surface: #1a181b; --surface-2: #252226; --border: #322d33; --text: #f4eef0; --muted: #978e93; }
   :root[data-ui=v2][data-pal=sand] { --bg: #eee8df; --surface: #f8f4ee; --surface-2: #e5ddd1; --border: #d9cfc1; --text: #29241f; --muted: #82776a; }
   :root[data-ui=v2][data-pal=salbei] { --bg: #0f1311; --surface: #171e1a; --surface-2: #202923; --border: #2b3530; --text: #e9f0ea; --muted: #88968d; }
+  :root[data-ui=v2][data-pal=creme] { --bg: #efe9df; --surface: #fbf8f3; --surface-2: #e9e2d6; --border: #ddd3c4; --text: #1d1a17; --muted: #857a6c; }
+  :root[data-ui=v2][data-pal=tiefsee] { --bg: #0a1220; --surface: #121d30; --surface-2: #1a2840; --border: #243450; --text: #ecf4ff; --muted: #8698b5; }
   :root[data-ui=v2][data-pal=nacht] { --bg: #0b0d14; --surface: #141826; --surface-2: #1d2233; --border: #272d42; --text: #eef1f8; --muted: #8b92a9; }
   /* Schriften */
   :root[data-ui=v2] { --fb: Poppins, Inter, system-ui, sans-serif; --fh: var(--fb); --radius: 18px; }
@@ -1849,7 +1852,7 @@
 
   /* v45: Heute – eine ruhige Karte statt Tabelle, durchgehende Linie */
   .t3card { border-radius: 24px; padding: 18px 18px 16px; background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent); position: relative; overflow: hidden; }
-  .t3card::before { content: ""; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); pointer-events: none; }
+  .t3card::before { content: none !important; display: none !important; }
   .t3top { display: flex; justify-content: space-between; align-items: flex-end; position: relative; }
   .t3top small { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .t3big { font-family: var(--fh); font-size: 54px; font-weight: 800; letter-spacing: -.04em; line-height: .95; color: var(--accent); } .t3big span { font-size: 22px; color: var(--muted); font-weight: 700; letter-spacing: 0; }
@@ -2895,6 +2898,247 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .gc-dh small { font-size: 10px; color: var(--muted); }
 .gc-dbg { display: grid; gap: 6px; font-size: 12.5px; } .gc-dbg > b { margin-top: 8px; font-size: 13px; } .gc-dbg div { display: flex; align-items: center; gap: 8px; } .gc-dbg span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gc-dbg em { font-style: normal; color: var(--muted); font-size: 11px; white-space: nowrap; }
 </style>
+
+<style id="x4css">
+/* ===== Neuer Bestwert: Karte klappt in 3D auf, Rang-Zeichen mit Glanz ===== */
+#pr4 { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,0); transition: background .3s; -webkit-tap-highlight-color: transparent; perspective: 900px; }
+#pr4.on { background: rgba(0,0,0,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.pr4-card { position: relative; width: min(320px, 88vw); padding: 26px 20px 18px; border-radius: 28px; text-align: center; color: var(--text);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, #fff 12%), var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.3), 0 0 60px -20px var(--c);
+  transform: rotateX(62deg) translateY(60px) scale(.82); opacity: 0; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.2,1.35,.35,1), opacity .3s; overflow: hidden; }
+#pr4.on .pr4-card { transform: none; opacity: 1; } #pr4.out .pr4-card { transform: translateY(24px) scale(.94); opacity: 0; transition: transform .35s, opacity .3s; }
+.pr4-glow { position: absolute; left: 50%; top: 66px; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--c) 55%, transparent), transparent 30%, transparent 50%, color-mix(in srgb, var(--c) 40%, transparent), transparent 80%); filter: blur(14px); opacity: .7; animation: pr4spin 6s linear infinite; pointer-events: none; }
+@keyframes pr4spin { to { transform: rotate(360deg); } }
+.pr4-sym { position: relative; display: grid; place-items: center; height: 100px; margin-bottom: 8px; }
+.pr4-sym > .rks, .pr4-ic { transform: scale(.3) rotateY(-180deg); opacity: 0; transition: transform .8s cubic-bezier(.2,1.5,.35,1) .25s, opacity .3s .25s; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
+#pr4.on .pr4-sym > .rks, #pr4.on .pr4-ic { transform: none; opacity: 1; }
+.pr4-ic { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%), var(--surface-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -3px 0 rgba(0,0,0,.3); }
+.pr4-ic svg { width: 44px; height: 44px; }
+.pr4-sp { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); opacity: 0; }
+#pr4.on .pr4-sp { animation: pr4sp 1.1s cubic-bezier(.15,.8,.3,1) .45s both; }
+.pr4-sp:nth-child(2) { --a: 20deg; } .pr4-sp:nth-child(3) { --a: 80deg; } .pr4-sp:nth-child(4) { --a: 145deg; } .pr4-sp:nth-child(5) { --a: 210deg; } .pr4-sp:nth-child(6) { --a: 265deg; } .pr4-sp:nth-child(7) { --a: 320deg; }
+@keyframes pr4sp { 0% { opacity: 0; transform: rotate(var(--a)) translateX(10px) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(78px) scale(1); } }
+.pr4-k { position: relative; display: inline-block; font: 700 10.5px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--c); padding: 6px 10px; border-radius: 99px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+.pr4-n { position: relative; display: block; margin-top: 10px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.pr4-v { position: relative; margin-top: 4px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--c); text-shadow: 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
+#pr4.on .pr4-v { animation: pr4pop .6s cubic-bezier(.2,1.6,.4,1) .55s both; }
+@keyframes pr4pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.pr4-p { position: relative; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.pr4-rk { position: relative; margin-top: 14px; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--text) 5%, transparent); text-align: left; }
+.pr4-rk > div:first-child { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; } .pr4-rk b { color: var(--c); font-size: 13.5px; } .pr4-rk span { font-size: 11.5px; color: var(--muted); text-align: right; }
+.pr4-bar { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--text) 9%, transparent); margin-top: 8px; overflow: hidden; } .pr4-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, #000), var(--c)); transition: width 1.1s cubic-bezier(.3,.8,.3,1) .7s; }
+#pr4.on .pr4-bar i { width: var(--p); }
+.pr4-up { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--c) 10%, transparent); overflow: hidden; }
+.pr4-up::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); }
+#pr4.on .pr4-up::after { animation: pr4sh 1.2s ease-in-out 1s; }
+@keyframes pr4sh { to { transform: translateX(120%); } }
+.pr4-up > span { display: grid; justify-items: center; gap: 3px; } .pr4-up small { font-size: 11px; font-weight: 700; } .pr4-from { opacity: .55; } .pr4-up > svg { width: 20px; height: 20px; color: var(--c); }
+.pr4-to { animation: none; } #pr4.on .pr4-to { animation: pr4pop .6s cubic-bezier(.2,1.6,.4,1) 1s both; } .pr4-to small { color: var(--c); }
+.pr4-up i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); font-style: normal; font-weight: 800; color: var(--muted); }
+.pr4-upt { position: relative; margin-top: 6px; font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.pr4-ok { position: relative; width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 16px; font: inherit; font-weight: 800; font-size: 15px; color: #111; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 0 color-mix(in srgb, var(--c) 55%, #000), 0 10px 20px -6px color-mix(in srgb, var(--c) 60%, transparent); transition: transform .1s, box-shadow .1s; }
+.pr4-ok:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 0 color-mix(in srgb, var(--c) 55%, #000); }
+/* ===== Bestwert / Einranken: Stufen-Weg ===== */
+.pr5-card { position: relative; width: min(340px, 90vw); padding: 22px 20px 18px; border-radius: 28px; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 70px -20px rgba(0,0,0,.75); transform: translateY(26px) scale(.96); opacity: 0; transition: transform .5s cubic-bezier(.2,1.15,.3,1), opacity .25s; }
+#pr4.on .pr5-card { transform: none; opacity: 1; } #pr4.out .pr5-card { transform: translateY(18px) scale(.97); opacity: 0; transition: transform .3s, opacity .25s; }
+.pr5-k { display: block; font: 700 10.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.pr5-n { display: block; margin-top: 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.pr5-v { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 2px; } .pr5-v b { font-size: 30px; font-weight: 800; letter-spacing: -.02em; } .pr5-v span { font-size: 12.5px; color: var(--muted); }
+#pr4.on .pr5-v b { animation: pr5in .55s cubic-bezier(.2,1.5,.4,1) .2s both; }
+@keyframes pr5in { from { transform: scale(.7); opacity: 0; } }
+.pr5-rk { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.pr5-sym { position: relative !important; inset: auto !important; flex: none; width: 80px; height: 80px; display: grid; place-items: center; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+.pr5-sym.pop { animation: pr5pop .6s cubic-bezier(.2,1.55,.35,1); }
+.pr5-sym > .rks { position: relative !important; inset: auto !important; margin: 0 !important; }
+@keyframes pr5pop { 0% { transform: scale(.35) rotateY(160deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+.pr5-q { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 26px; color: var(--muted); background: color-mix(in srgb, var(--text) 7%, transparent); box-shadow: inset 0 2px 6px rgba(0,0,0,.35); }
+.pr5-tx { display: grid; gap: 1px; min-width: 0; } .pr5-tx small { font-size: 11px; color: var(--muted); font-weight: 600; }
+.pr5-tn { font-size: 22px; font-weight: 800; color: var(--c); transition: color .3s; } .pr5-rest { font-size: 12.5px; color: var(--muted); min-height: 1.2em; }
+.pr5-up { position: absolute; right: 0; top: 6px; font: 800 11px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: #111; background: var(--c); padding: 5px 9px; border-radius: 99px; opacity: 0; transform: scale(.6); pointer-events: none; }
+.pr5-card.lvl .pr5-up { animation: pr5up .95s cubic-bezier(.2,1.4,.4,1); }
+@keyframes pr5up { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: 1; transform: scale(1.08); } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+.pr5-barw { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.pr5-bar { position: relative; flex: 1; height: 14px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); box-shadow: inset 0 2px 4px rgba(0,0,0,.35); overflow: hidden; }
+.pr5-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #000), var(--c)); box-shadow: 0 0 12px -2px var(--c), inset 0 1px 0 rgba(255,255,255,.35); }
+.pr5-bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%) 0 0 / 60% 100% no-repeat; animation: pr5shine 1.6s linear infinite; }
+@keyframes pr5shine { from { background-position: -80% 0; } to { background-position: 220% 0; } }
+.pr5-card.lvl .pr5-bar { animation: pr5flash .5s ease-out; } @keyframes pr5flash { 0% { box-shadow: inset 0 2px 4px rgba(0,0,0,.35), 0 0 0 0 var(--c); } 40% { box-shadow: inset 0 2px 4px rgba(0,0,0,.35), 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent); } 100% { box-shadow: inset 0 2px 4px rgba(0,0,0,.35); } }
+.pr5-nx { flex: none; width: 28px; display: grid; place-items: center; opacity: .8; }
+.pr5-steps { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; height: 46px; align-items: end; margin-top: 16px; }
+.pr5-steps i { height: var(--h); border-radius: 6px 6px 3px 3px; background: color-mix(in srgb, var(--text) 9%, transparent); transition: background .35s, box-shadow .35s, transform .35s; }
+.pr5-steps i.on { background: linear-gradient(180deg, var(--sc), color-mix(in srgb, var(--sc) 50%, #000)); }
+.pr5-steps i.cur { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--sc), 0 0 14px -2px var(--sc); }
+.pr5-ok { width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 16px; font: inherit; font-weight: 800; font-size: 15px; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); transition: transform .1s, background .2s; }
+.pr5-ok:active { transform: translateY(2px); }
+.pr5-card.done .pr5-ok { background: var(--c); color: #111; }
+:root:is([data-theme=light], [data-theme=white]) .pr5-tn { color: color-mix(in srgb, var(--c) 62%, #000); }
+/* ===== Erfolg: Karte über der Leiste, springt auf, Leuchtrand läuft einmal herum ===== */
+.ach-pop { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 98px); z-index: 9998; width: min(360px, 92vw); display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 14px; border-radius: 24px; color: var(--text); overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 86%, #fff 14%), var(--surface)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 50px -14px rgba(0,0,0,.75), 0 0 40px -12px var(--g);
+  transform: translate(-50%, 30px) perspective(700px) rotateX(-55deg) scale(.7); transform-origin: 50% 100%; opacity: 0; transition: transform .6s cubic-bezier(.2,1.4,.35,1), opacity .25s; }
+.ach-pop.in { transform: translate(-50%, 0); opacity: 1; } .ach-pop.out { transform: translate(-50%, 16px) scale(.95); opacity: 0; transition: transform .4s, opacity .35s; }
+.ach-rim { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--ra, 0deg), transparent 0 60%, var(--g) 75%, #fff 80%, var(--g) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: achrim 2.2s linear .3s; pointer-events: none; }
+@property --ra { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes achrim { to { --ra: 360deg; } }
+.ach-b { flex: none; display: grid; filter: drop-shadow(0 8px 12px rgba(0,0,0,.5)); } .ach-pop.in .ach-b { animation: achflip .9s cubic-bezier(.3,1.3,.4,1) .15s both; }
+@keyframes achflip { 0% { transform: rotateY(-180deg) scale(.5); } 100% { transform: none; } }
+.ach-tx { display: grid; min-width: 0; gap: 2px; } .ach-tx small { font: 700 10px ui-monospace, Menlo, monospace; letter-spacing: .15em; text-transform: uppercase; color: var(--g); }
+.ach-tx b { font-size: 16.5px; font-weight: 800; line-height: 1.2; } .ach-tx em { font-style: normal; font-weight: 800; font-size: 13.5px; color: var(--g); } .ach-tx em span { font-weight: 600; color: var(--muted); margin-left: 8px; font-size: 11.5px; }
+.ach-shine { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%); transform: translateX(-120%); pointer-events: none; } .ach-pop.in .ach-shine { animation: pr4sh 1.3s ease-in-out .5s; }
+/* ===== Übungs-Ränge (Bestwerte) ===== */
+.exr-top { padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); }
+.exr-best { display: flex; align-items: center; gap: 14px; } .exr-best > div { display: grid; gap: 1px; min-width: 0; } .exr-best small { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.exr-best b { font-size: 22px; font-weight: 800; } .exr-best span { font-size: 13px; color: var(--muted); }
+.exr-none { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--muted); font-weight: 800; flex: none; }
+.exr-best .exr-none { width: 58px; height: 58px; }
+.exr-kp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } .exr-kp div { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 4%, transparent); display: grid; } .exr-kp b { font-size: 20px; font-weight: 800; } .exr-kp span { font-size: 11.5px; color: var(--muted); }
+.exr-dist { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; height: 56px; margin-top: 14px; align-items: end; }
+.exr-dist i { position: relative; height: 100%; display: flex; align-items: flex-end; } .exr-dist em { display: block; width: 100%; border-radius: 5px 5px 3px 3px; background: color-mix(in srgb, var(--c) 30%, transparent); }
+.exr-dist i.on em { background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 50%, #000)); box-shadow: 0 0 10px -2px var(--c); } .exr-dist b { position: absolute; left: 0; right: 0; top: -2px; text-align: center; font-size: 10px; font-weight: 800; color: var(--text); }
+.exr-how { margin-top: 12px; font-size: 13px; } .exr-how summary { cursor: pointer; font-weight: 700; color: var(--accent); list-style: none; } .exr-how summary::-webkit-details-marker { display: none; } .exr-how p { color: var(--muted); line-height: 1.5; margin: 8px 0; } .exr-how p b { color: var(--text); }
+.exr-ex { display: grid; gap: 4px; } .exr-ex div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--text) 4%, transparent); } .exr-ex b { font-weight: 700; }
+.rec2.exr-row { grid-template-columns: 44px minmax(0, 1fr) auto !important; height: auto !important; min-height: 78px; padding: 10px 14px !important; align-items: center; } .exr-sym { flex: none; display: grid; place-items: center; width: 44px; }
+.exr-l { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-top: 2px; } .exr-l b { color: var(--c); font-size: 12.5px; font-weight: 800; } .exr-l span { font-size: 11px; color: var(--muted); }
+.exr-bar { height: 4px; border-radius: 9px; background: color-mix(in srgb, var(--text) 8%, transparent); margin-top: 6px; overflow: hidden; } .exr-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c); }
+.exr-mini { display: inline-grid; vertical-align: -5px; margin-right: 6px; }
+:root:is([data-theme=light], [data-theme=white]) :is(.pr4-v, .pr4-k, .pr4-rk b, .pr4-upt, .pr4-to small, .exr-l b, .exr-best b, .ach-tx small, .ach-tx em) { color: color-mix(in srgb, var(--c, var(--g)) 62%, #000) !important; text-shadow: none !important; }
+:root:is([data-theme=light], [data-theme=white]) .ach-tx :is(small, em) { color: color-mix(in srgb, var(--g) 62%, #000) !important; }
+</style>
+
+<style id="d3css">
+/* ===================== VERSION 2 · 3D ===================== */
+/* Alles wie Version 1, nur mit Tiefe: Flächen wie Tasten, beim Drücken geben sie nach, Inhalte fliegen beim Wechseln herein. */
+:root.d3 {
+  --d3-top: rgba(255,255,255,.10); --d3-edge: rgba(0,0,0,.6); --d3-lip: rgba(0,0,0,.22);
+  --d3-drop: 0 16px 30px -12px rgba(0,0,0,.8), 0 4px 8px -2px rgba(0,0,0,.4);
+  --d3-face: linear-gradient(var(--surface), var(--surface));
+  --d3-face2: linear-gradient(color-mix(in srgb, var(--surface) 70%, var(--surface-2)), color-mix(in srgb, var(--surface) 70%, var(--surface-2)));
+  --d3-well: inset 0 2px 6px rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,255,255,.07);
+  --d3-acc: linear-gradient(180deg, color-mix(in srgb, var(--accent) 74%, #fff 26%) 0%, var(--accent) 52%, color-mix(in srgb, var(--accent) 86%, #000 14%) 100%);
+  --d3-accedge: color-mix(in srgb, var(--accent) 48%, #000);
+  --d3-ink: var(--accent-ink, #111);
+}
+:root.d3[data-theme=light], :root.d3[data-theme=white] {
+  --d3-top: rgba(255,255,255,.98); --d3-edge: rgba(90,70,50,.20); --d3-lip: rgba(90,70,50,.08);
+  --d3-drop: 0 16px 28px -14px rgba(70,50,30,.38), 0 3px 6px -1px rgba(70,50,30,.12);
+  --d3-face: linear-gradient(var(--surface), var(--surface));
+  --d3-face2: linear-gradient(color-mix(in srgb, var(--surface) 55%, var(--surface-2)), color-mix(in srgb, var(--surface) 55%, var(--surface-2)));
+  --d3-well: inset 0 2px 5px rgba(80,60,40,.2), inset 0 -1px 0 rgba(255,255,255,.95);
+}
+/* Hintergrund: feines Punktraster wie Millimeterpapier */
+:root.d3 body { background:
+  radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.6px) 0 0 / 19px 19px,
+  radial-gradient(130% 80% at 50% -10%, color-mix(in srgb, var(--surface) 60%, var(--bg)) 0%, var(--bg) 60%) fixed !important; }
+
+/* ---------- erhabene Flächen ---------- */
+:root.d3.ui3 .rank-card { border-radius: 24px !important; box-shadow: inset 0 1px 0 var(--d3-top), inset 0 -2px 0 var(--d3-lip), 0 2px 0 var(--d3-edge), var(--d3-drop) !important; }
+:root.d3.ui3 :is(.card:not(.rank-card), .t3card, .t4, .t3week, .task, .todo, .kpi, .w3blk, .rec2, .exr-top, .perf-card:not(.rank-card), .gw, .t3note, .t3food) {
+  background: var(--d3-face) !important; border: 1px solid color-mix(in srgb, var(--text) 7%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--d3-top), inset 0 -2px 0 var(--d3-lip), 0 2px 0 var(--d3-edge), var(--d3-drop) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root.d3.ui3 :is(.card, .t3card, .t4, .rank-card, .exr-top, .perf-card) { border-radius: 24px !important; }
+/* Karten in Karten: nur leicht erhaben */
+:root.d3.ui3 .t4stats > * { background: var(--d3-face2) !important; border: 1px solid color-mix(in srgb, var(--text) 7%, transparent) !important; box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), 0 6px 12px -6px rgba(0,0,0,.5) !important; }
+:root.d3.ui3 :is(.card, .t3card, .t4, .rank-card) :is(.kpi, .card) { box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), 0 6px 12px -6px rgba(0,0,0,.5) !important; background: var(--d3-face2) !important; }
+
+/* ---------- drückbar: gibt nach wie eine Taste ---------- */
+:root.d3.ui3 :is(.task, .todo, .w3blk, .rec2, .chip, .btn, .icon-btn, .h3ic, .t3apps > *, nav.bottom button, .switch button, .tabs3 button, .cal .c, .t3week .c, .gbar button, .mini, .pr4-ok, .yr3-m) {
+  transition: transform .11s cubic-bezier(.3,.7,.4,1), box-shadow .11s, filter .11s !important; }
+:root.d3.ui3 :is(.task, .todo, .w3blk, .rec2):active { transform: translateY(2px) scale(.988); box-shadow: inset 0 1px 0 var(--d3-top), 0 0 0 var(--d3-edge), 0 4px 10px -6px rgba(0,0,0,.6) !important; }
+
+/* ---------- Tasten (klein) ---------- */
+:root.d3.ui3 :is(.chip, .btn:not(.primary), .icon-btn, .h3ic, .t3apps > button, .gbar button, .t3week .c, .cal .c:not(.empty), .yr3-m) {
+  background: var(--d3-face2) !important; border: 1px solid color-mix(in srgb, var(--text) 7%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 7px 12px -6px rgba(0,0,0,.55) !important; }
+:root.d3.ui3 :is(.chip, .btn, .icon-btn, .h3ic, .t3apps > button, .gbar button, .t3week .c, .cal .c, .switch button, .tabs3 button, .mini):active {
+  transform: translateY(2px); box-shadow: inset 0 1px 0 var(--d3-top), 0 1px 0 var(--d3-edge), 0 2px 4px -2px rgba(0,0,0,.5) !important; }
+:root.d3.ui3 .cal .c { border-radius: 11px !important; }
+:root.d3.ui3 .cal .c.future { opacity: .55; }
+
+/* ---------- Akzent-Tasten (ausgewählt / erledigt / Hauptknopf) ---------- */
+:root.d3.ui3 :is(.btn.primary, .chip.accent, .switch button.on, .tabs3 button.on, .cal .c.full, .t3week .c.full, .gbar button.on, .t3add .btn, .add-row .btn.primary) {
+  background: var(--d3-acc) !important; color: var(--d3-ink) !important; border-color: transparent !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.12), 0 3px 0 var(--d3-accedge), 0 10px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+:root.d3.ui3 :is(.cal .c.today, .t3week .c.today) { outline: 2px solid var(--accent); outline-offset: 1px; transform: translateY(-2px); }
+:root.d3.ui3 :is(.cal .c.part, .t3week .c.part) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 7px 12px -6px rgba(0,0,0,.55) !important; }
+
+/* ---------- Häkchen: Mulde → gefüllte Taste ---------- */
+:root.d3.ui3 .box-check { border: 0 !important; border-radius: 9px !important; background: color-mix(in srgb, var(--bg) 70%, transparent) !important; box-shadow: var(--d3-well) !important; }
+:root.d3.ui3 :is(.done, .check-row.on) .box-check { background: var(--d3-acc) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 var(--d3-accedge), 0 6px 12px -5px color-mix(in srgb, var(--accent) 70%, transparent) !important; color: var(--d3-ink); animation: d3pop .35s cubic-bezier(.2,1.6,.4,1); }
+@keyframes d3pop { 0% { transform: scale(.7); } 100% { transform: none; } }
+/* Eingabefelder als Mulde */
+:root.d3.ui3 .kg-in { background: transparent !important; box-shadow: none !important; }
+:root.d3.ui3 :is(input.num-in, input.text-in, #sheetInner input:not([type=color]):not([type=range]):not([type=checkbox]), #sheetInner textarea, textarea) {
+  background: color-mix(in srgb, var(--bg) 65%, transparent) !important; border: 1px solid color-mix(in srgb, var(--text) 6%, transparent) !important; box-shadow: var(--d3-well) !important; }
+
+/* ---------- untere Leiste: schwebendes Dock ---------- */
+:root.d3.ui3 nav.bottom { background: var(--d3-face) !important; border: 1px solid color-mix(in srgb, var(--text) 8%, transparent) !important; border-radius: 26px !important; padding: 6px !important;
+  box-shadow: inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 22px 40px -12px rgba(0,0,0,.8) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root.d3.ui3 nav.bottom button { border-radius: 18px; }
+:root.d3.ui3 nav.bottom button.on { background: var(--d3-acc) !important; color: var(--d3-ink) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 var(--d3-accedge), 0 8px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent); transform: translateY(-2px); }
+:root.d3.ui3 nav.bottom button.on * { color: inherit !important; stroke: currentColor; }
+:root.d3.ui3 nav.bottom button:active { transform: translateY(1px); }
+
+/* ---------- Schalter oben (Reiter) als Tastenreihe ---------- */
+:root.d3.ui3 :is(.switch, .tabs3) { background: color-mix(in srgb, var(--bg) 60%, transparent) !important; box-shadow: var(--d3-well) !important; border: 0 !important; padding: 5px !important; border-radius: 18px !important; }
+:root.d3.ui3 :is(.switch, .tabs3) button { border-radius: 13px !important; }
+
+/* ---------- Schrift ---------- */
+:root.d3.ui3 .eyebrow { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace !important; color: var(--accent) !important; letter-spacing: .16em !important; }
+:root.d3.ui3 .eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 8px currentColor; }
+:root.d3.ui3 :is(.top h1, .t3head h1, .h3today, .app > section > .top h1) { text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.35); }
+:root.d3[data-theme=light] :is(.top h1, .t3head h1, .h3today) { text-shadow: 0 1px 0 #fff, 0 6px 14px rgba(80,60,40,.18); }
+:root.d3.ui3 :is(.kpi b, .t4txt b, .exr-kp b) { text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+
+/* ---------- Tagesring: wie ein eingelassenes Ziffernblatt ---------- */
+:root.d3.ui3 .t4ring { border-radius: 50%; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--surface) 80%, #fff 20%), var(--surface) 70%); box-shadow: inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 10px 18px -6px rgba(0,0,0,.6); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 25%, transparent)); }
+
+/* ---------- Rang in 3D: Zeichen schwebt und dreht sich leicht ---------- */
+:root.d3.ui3 .rk3-ringw { perspective: 700px; }
+:root.d3.ui3 .rk3-ringw .rks { animation: d3rk 7s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 16px 14px rgba(0,0,0,.6)) drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 18%, transparent)); }
+@keyframes d3rk { 0%, 100% { transform: rotateY(-16deg) rotateX(7deg) translateY(0); } 50% { transform: rotateY(16deg) rotateX(-5deg) translateY(-6px); } }
+:root.d3.ui3 .rk3-prc { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)); }
+:root.d3.ui3 :is(.rank-ladder .rks, .exr-sym .rks, .exr-best .rks) { filter: drop-shadow(0 5px 5px rgba(0,0,0,.5)); }
+:root.d3.ui3 .exr-best .rks { animation: d3rk 8s ease-in-out infinite; }
+
+/* ---------- Blatt (Sheet) ---------- */
+:root.d3.ui3 .sheet { background: var(--d3-face) !important; box-shadow: inset 0 1px 0 var(--d3-top), 0 -24px 60px -10px rgba(0,0,0,.7) !important; }
+:root.d3.ui3 .sheet:not(.hidden) #sheetInner { animation: d3sheet .5s cubic-bezier(.2,1.05,.35,1); transform-origin: 50% 0; }
+@keyframes d3sheet { from { transform: perspective(900px) rotateX(-14deg) translateY(26px); opacity: 0; } }
+
+/* ---------- Training im Vollbild: Werkzeugleiste als Tasten ---------- */
+:root.d3 #w3 .gbar button { border-radius: 12px !important; }
+:root.d3 #w3 .gw { border-radius: 20px !important; }
+
+/* ---------- Herein-fliegen beim Reiterwechsel ---------- */
+:root.d3 .d3fly { animation: d3fly .62s cubic-bezier(.2,1.15,.35,1) both; animation-delay: var(--d, 0s); }
+@keyframes d3fly { 0% { opacity: 0; transform: perspective(900px) rotateX(22deg) translateY(34px) scale(.94); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+:root.d3 .d3clock { animation: d3clock .9s cubic-bezier(.2,1.35,.35,1) both; }
+@keyframes d3clock { 0% { opacity: 0; transform: perspective(700px) translateY(-40px) rotateX(55deg) rotateZ(-25deg) scale(.5); } 100% { opacity: 1; transform: none; } }
+.uiver .pv.d3pv { background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.14) 1px, transparent 1.5px) 0 0 / 8px 8px, linear-gradient(150deg, #1d1c21, #0d0c10) !important; }
+.uiver .pv.d3pv i { height: 10px !important; border-radius: 4px !important; background: linear-gradient(#45444b, #26262b) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 0 #000, 0 5px 7px rgba(0,0,0,.6); }
+.uiver .pv.d3pv i:nth-child(3) { background: linear-gradient(color-mix(in srgb, var(--accent) 75%, #fff), var(--accent)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 color-mix(in srgb, var(--accent) 45%, #000), 0 5px 8px rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: reduce) { :root.d3 .d3fly, :root.d3 .d3clock, :root.d3.ui3 .rk3-ringw .rks { animation: none !important; } }
+
+/* ===== Tagesrückblick ===== */
+.dck { margin-top: 12px; border-radius: 18px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent); overflow: hidden; }
+.dck-h { display: flex; width: 100%; align-items: center; gap: 10px; padding: 13px 14px; font: inherit; color: var(--text); background: none; border: 0; text-align: left; }
+.dck-h b { flex: 1; font-size: 14.5px; } .dck-h span { font-size: 12.5px; color: var(--muted); white-space: nowrap; } .dck-h svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .25s; }
+.dck.open .dck-h svg { transform: rotate(180deg); }
+.dck-b { display: none; padding: 0 10px 10px; gap: 5px; grid-template-columns: 1fr 1fr; } .dck.open .dck-b { display: grid; animation: dckin .25s ease-out; }
+@keyframes dckin { from { opacity: 0; transform: translateY(-4px); } }
+.dck-r { display: flex; gap: 8px; align-items: center; min-width: 0; padding: 7px 8px; border-radius: 11px; background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 12.5px; }
+.dck-r span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dck-r i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
+.dck-r i svg { width: 12px; height: 12px; } .dck-r.y i { background: var(--accent); color: var(--accent-ink, #111); } .dck-r.n i { background: rgba(255, 90, 90, .16); color: #ff6b6b; } .dck-r.n span { color: var(--muted); }
+.dck-e { grid-column: 1 / -1; padding: 6px 4px; font-size: 12.5px; color: var(--muted); }
+.t3week .dck { margin: 10px -2px -2px; background: color-mix(in srgb, var(--text) 3%, transparent); border: 0; }
+.t3week .cal .c { cursor: pointer; font: inherit; color: inherit; } .t3week .cal .c.pick { outline: 2px solid var(--text); outline-offset: 1px; }
+:root.d3.ui3 #view-cal .dck { background: var(--d3-face) !important; border: 1px solid color-mix(in srgb, var(--text) 7%, transparent) !important; box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop) !important; border-radius: 22px; }
+</style>
 </head>
 <body>
 
@@ -2992,15 +3236,15 @@ const planFor = wd => (typeof pmPlanFor === "function" && pmPlanFor(wd)) || plan
 
 // Übungen pro Muskelgruppe (eigene Übungen kann man in der App ergänzen)
 const LIB = {
-  "Brust": ["Bankdrücken", "Schrägbankdrücken", "Kurzhantel-Bankdrücken", "Kurzhantel-Schrägbank", "Brustpresse (Maschine)", "Butterfly (Maschine)", "Kabelzug-Crossover", "Dips (Brust)", "Liegestütze"],
-  "Schultern": ["Schulterdrücken (Langhantel)", "Kurzhantel-Schulterdrücken", "Schulterpresse (Maschine)", "Arnold Press", "Seitheben", "Seitheben am Kabel", "Frontheben", "Aufrechtes Rudern", "Shrugs"],
-  "Trizeps": ["Trizepsdrücken am Kabel", "French Press", "Überkopf-Trizepsstrecken", "Enges Bankdrücken", "Dips (Trizeps)", "Kickbacks"],
-  "Rücken": ["Klimmzüge", "Latzug", "Langhantelrudern", "Kurzhantelrudern", "Kabelrudern sitzend", "T-Bar-Rudern", "Kreuzheben", "Pullover am Kabel", "Hyperextension", "Good Mornings"],
-  "Bizeps": ["Langhantel-Curls", "Kurzhantel-Curls", "Hammer Curls", "Scott Curls", "Kabel-Curls", "Konzentrationscurls"],
-  "Hintere Schulter": ["Face Pulls", "Reverse Butterfly", "Vorgebeugtes Seitheben"],
-  "Beine": ["Kniebeugen", "Frontkniebeugen", "Goblet Squat", "Beinpresse", "Hackenschmidt", "Ausfallschritte", "Bulgarian Split Squats", "Step-ups", "Beinstrecker", "Beinbeuger", "Beinbeuger sitzend", "Rumänisches Kreuzheben", "Hip Thrust", "Glute Bridge", "Nordic Curls", "Adduktoren-Maschine", "Abduktoren-Maschine", "Wadenheben"],
-  "Bauch": ["Crunches", "Sit-ups", "Plank", "Hängendes Beinheben", "Russian Twist", "Kabel-Crunches", "Ab Wheel", "Mountain Climbers"],
-  "Unterarme": ["Handgelenk-Curls", "Reverse Curls", "Farmer's Walk", "Dead Hang"],
+  "Brust": ["Bankdrücken", "Schrägbankdrücken", "Kurzhantel-Bankdrücken", "Kurzhantel-Schrägbank", "Brustpresse (Maschine)", "Butterfly (Maschine)", "Kabelzug-Crossover", "Dips (Brust)", "Liegestütze", "Brustpresse einarmig (ISO-Lateral)", "Schrägbank-Brustpresse (Maschine)", "Smith-Maschine Bankdrücken", "Negativbankdrücken", "Kabel-Flys (unten nach oben)", "Butterfly einarmig am Kabel"],
+  "Schultern": ["Schulterdrücken (Langhantel)", "Kurzhantel-Schulterdrücken", "Schulterpresse (Maschine)", "Arnold Press", "Seitheben", "Seitheben am Kabel", "Frontheben", "Aufrechtes Rudern", "Shrugs", "Schulterpresse einarmig (ISO-Lateral)", "Seitheben (Maschine)", "Seitheben einarmig am Kabel", "Smith-Maschine Schulterdrücken"],
+  "Trizeps": ["Trizepsdrücken am Kabel", "French Press", "Überkopf-Trizepsstrecken", "Enges Bankdrücken", "Dips (Trizeps)", "Kickbacks", "Trizeps-Maschine", "Dips-Maschine", "Trizepsdrücken einarmig am Kabel", "Überkopf-Trizepsstrecken am Kabel", "Skullcrushers (SZ-Stange)"],
+  "Rücken": ["Klimmzüge", "Latzug", "Langhantelrudern", "Kurzhantelrudern", "Kabelrudern sitzend", "T-Bar-Rudern", "Kreuzheben", "Pullover am Kabel", "Hyperextension", "Good Mornings", "Klimmzüge mit Zusatzgewicht", "Assistierte Klimmzüge (Maschine)", "Latzug eng (V-Griff)", "Latzug einarmig (ISO-Lateral)", "Rudern (Maschine)", "Rudern einarmig (ISO-Lateral)", "Brustgestütztes Rudern", "Low Row (Maschine)", "High Row (Maschine)", "Kabelrudern einarmig", "Pullover (Maschine)", "Rückenstrecker (Maschine)"],
+  "Bizeps": ["Langhantel-Curls", "Kurzhantel-Curls", "Hammer Curls", "Scott Curls", "Kabel-Curls", "Konzentrationscurls", "SZ-Curls", "Bizeps-Maschine", "Bizeps-Maschine einarmig", "Kabel-Curls einarmig", "Schrägbank-Curls"],
+  "Hintere Schulter": ["Face Pulls", "Reverse Butterfly", "Vorgebeugtes Seitheben", "Reverse Flys einarmig am Kabel"],
+  "Beine": ["Kniebeugen", "Frontkniebeugen", "Goblet Squat", "Beinpresse", "Hackenschmidt", "Ausfallschritte", "Bulgarian Split Squats", "Step-ups", "Beinstrecker", "Beinbeuger", "Beinbeuger sitzend", "Rumänisches Kreuzheben", "Hip Thrust", "Glute Bridge", "Nordic Curls", "Adduktoren-Maschine", "Abduktoren-Maschine", "Wadenheben", "Beinstrecker einbeinig (ISO-Lateral)", "Beinbeuger einbeinig", "Beinbeuger liegend", "Beinpresse 45°", "Horizontale Beinpresse", "Beinpresse einbeinig", "Pendulum Squat", "V-Squat (Maschine)", "Smith-Maschine Kniebeugen", "Belt Squat", "Hip Thrust (Maschine)", "Glute Kickback (Maschine)", "Po-Kickbacks am Kabel", "Wadenheben sitzend", "Wadenheben an der Beinpresse"],
+  "Bauch": ["Crunches", "Sit-ups", "Plank", "Hängendes Beinheben", "Russian Twist", "Kabel-Crunches", "Ab Wheel", "Mountain Climbers", "Bauchmaschine (Crunch)", "Rotationsmaschine (Oberkörper)", "Beinheben am Dip-Barren"],
+  "Unterarme": ["Handgelenk-Curls", "Reverse Curls", "Farmer's Walk", "Dead Hang", "Unterarm-Maschine"],
   "Calisthenics Push": ["Liegestütze", "Diamond Push-ups", "Pike Push-ups", "Dips", "Handstand-Liegestütze", "Archer Push-ups"],
   "Calisthenics Pull": ["Klimmzüge", "Chin-ups", "Australian Pull-ups", "Muscle-up", "Scapula Pull-ups"],
   "Calisthenics Beine": ["Kniebeugen (Körpergewicht)", "Pistol Squats", "Jump Squats", "Ausfallschritte", "Wadenheben"],
@@ -3008,7 +3252,7 @@ const LIB = {
   "Calisthenics Grundlagen": ["Liegestütz lernen", "Klimmzug lernen", "Dips lernen", "Krähe (Crow Pose)"],
   "Calisthenics Skills": ["Handstand", "Handstand-Liegestütze", "Planche", "Front Lever", "Back Lever", "Human Flag", "Muscle-up", "Elbow Lever", "L-Sit", "V-Sit", "Pistol Squats", "Dragon Flag", "Einarmiger Liegestütz", "Einarmiger Klimmzug"],
   "Ganzkörper": ["Burpees", "Kettlebell Swing", "Box Jumps"],
-  "Ausdauer": ["Laufen", "Laufband", "Radfahren", "Ergometer", "Rudergerät", "Crosstrainer", "Seilspringen", "Gehen / Steigung"],
+  "Ausdauer": ["Laufen", "Laufband", "Radfahren", "Ergometer", "Rudergerät", "Crosstrainer", "Seilspringen", "Gehen / Steigung", "Stepper (Treppensteiger)", "Assault Bike"],
   "Sonstiges": [],
 };
 
@@ -3542,10 +3786,17 @@ async function renderCal() {
       <div class="legend"><span><i style="background:var(--accent);border-color:var(--accent)"></i>alles erledigt</span>
         <span><i style="border-color:var(--accent)"></i>teilweise</span><span><i></i>nichts</span></div>
     </div>
-    <div class="cal-sum"><b>${fmtDate(sel)}</b><span>${selFuture ? "liegt in der Zukunft" : `${selTasks.filter(t => selDone[t.key]).length} von ${selTasks.length} erledigt`}</span></div>${isV2() ? yearHTML(y, mo) : ""}`}`;
+    ${isV2() ? dayCheckHTML(S.calSel, S.dckOpen !== false) : `<div class="cal-sum"><b>${fmtDate(sel)}</b><span>${selFuture ? "liegt in der Zukunft" : `${selTasks.filter(t => selDone[t.key]).length} von ${selTasks.length} erledigt`}</span></div>`}${isV2() ? yearHTML(y, mo) : ""}`}`;
   { const ag = $("#gcAg"), t = ag?.querySelector(`[data-gcd="${S.calSel}"]`); if (ag && t) ag.scrollTop = t.offsetTop - ag.offsetTop - 4; }
   if (isV2()) { const sc = $("#view-cal .yr3-s"); if (sc) { if (S.yrScroll != null && S.yrY === y) sc.scrollLeft = S.yrScroll; else { const c = sc.children[mo]; if (c) sc.scrollLeft = Math.max(0, c.offsetLeft - 20); } sc.onscroll = () => { S.yrScroll = sc.scrollLeft; S.yrY = y; }; }
     if (S.yrLoaded !== y) { S.yrLoaded = y; loadRange(`${y}-01-01`, `${y}-12-31`).then(() => { if (S.tab === "cal") keepScroll(renderCal); }).catch(() => {}); } }
+}
+// Kurzer Tagesrückblick: was an dem Tag geschafft wurde und was nicht (Überblick + Wochenleiste), auf- und zuklappbar
+function dayCheckHTML(dk, open) {
+  const tk = todayKey(), d = fromKey(dk), tasks = tasksFor(d), done = S.days[dk]?.done || {}, n = tasks.filter(t => done[t.key]).length, fut = dk > tk;
+  const X = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
+  const list = fut ? `<div class="dck-e">Liegt in der Zukunft</div>` : tasks.length ? tasks.map(t => `<div class="dck-r ${done[t.key] ? "y" : "n"}"><i>${done[t.key] ? CHECK : X}</i><span>${esc(t.t)}</span></div>`).join("") : `<div class="dck-e">Keine Aufgaben an diesem Tag</div>`;
+  return `<div class="dck ${open ? "open" : ""}"><button class="dck-h" data-action="dckt"><b>${dk === tk ? "Heute" : fmtDate(d)}</b><span>${fut ? "Zukunft" : `${n} von ${tasks.length} erledigt`}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dck-b">${list}</div></div>`;
 }
 // Jahresüberblick: 12 kleine Monate nebeneinander, seitlich scrollbar – Tippen öffnet den Monat oben
 function yearHTML(y, curMo) {
@@ -4353,11 +4604,16 @@ function bestBefore(name, mode, date) {
 function checkPR(i) {
   const e = S.workout?.exercises?.[i]; if (!e || !S.allWo) return;
   const cur = prValue(e), prev = bestBefore(e.name, exMode(e), S.trainDate);
-  const tag = e.name + "|" + exMode(e);
+  const tag = e.name + "|" + exMode(e), m = exMode(e), d = exrDef(e.name, e.group, m, exWeighted(e));
   if (prev > 0 && cur > prev && !(S.workout.prs || []).includes(tag)) {
     (S.workout.prs ||= []).push(tag);
-    const m = exMode(e), pv = m === "reps" || m === "band" ? `${fmtN(prev, 0)} Wdh.` : m === "cardio" ? `${fmtN(prev, 2)} km` : "";
-    prShow(e.name, m, prText(e), pv);
+    const pv = m === "reps" || m === "band" ? `${fmtN(prev, 0)} Wdh.` : "";
+    prShow(e.name, m, prText(e), pv, "REKORD", d ? { d, v0: exrVal(d, prev), v1: exrVal(d, cur) } : null);
+    saveWorkout();
+  } else if (prev === 0 && cur > 0 && d && S.trainDate >= keyOf(addDays(new Date(), -1)) && !(S.workout.placed || []).includes(tag) && !(S.allWo || []).some(w => w.date < S.trainDate && (w.exercises || []).some(x => x.name === e.name))) {
+    // erste Einheit dieser Übung: einranken
+    (S.workout.placed ||= []).push(tag);
+    prShow(e.name, m, prText(e), "", "PLATZ", { d, v0: 0, v1: exrVal(d, cur), place: true });
     saveWorkout();
   }
 }
@@ -4365,16 +4621,82 @@ function checkPR(i) {
 function runBest(date) { let km = 0, pace = Infinity, kmD = "", paceD = "";
   for (const w of S.allWo || []) { if (date && w.date >= date) continue; const k = numv(w.run?.km), m = parseDur(w.run?.minutes);
     if (k > km) { km = k; kmD = w.date; } if (k >= 1 && m > 0 && m / k < pace) { pace = m / k; paceD = w.date; }
-    if (document.documentElement.dataset.ui === "v2") for (const e of w.exercises || []) { if (exMode(e) !== "cardio" || !/lauf|jogg|run/i.test(e.name)) continue;
+    if (document.documentElement.dataset.ui === "v2") for (const e of w.exercises || []) { if (exMode(e) !== "cardio" || !/lauf|jogg|run/i.test(e.name) || /laufband/i.test(e.name)) continue;
       for (const st of e.sets || []) { const k2 = numv(st.km), m2 = parseDur(st.min); if (k2 > km) { km = k2; kmD = w.date; } if (k2 >= 1 && m2 > 0 && m2 / k2 < pace) { pace = m2 / k2; paceD = w.date; } } } }
   return { km, pace, kmD, paceD }; }
 const fmtPace = p => { let mm = Math.floor(p), ss = Math.round((p - mm) * 60); if (ss === 60) { mm++; ss = 0; } return `${mm}:${pad(ss)} ${document.documentElement.dataset.ui === "v2" ? "/km" : "min/km"}`; };
 function checkRunPR() {
   const w = S.workout; if (!w || !S.allWo) return; const k = numv(w.run?.km), m = parseDur(w.run?.minutes); if (!(k > 0)) return;
   const b = runBest(S.trainDate), prs = (w.prs ||= []);
-  if (m > 0 && k >= 1 && b.pace < Infinity && m / k < b.pace - 1e-9 && !prs.includes("run|pace")) { prs.push("run|pace"); saveWorkout(); prShow("Laufen – schnellstes Tempo", "pace", `${fmtPace(m / k)} auf ${fmtN(k, 2)} km`, fmtPace(b.pace), "TEMPO"); return; }
-  if (b.km > 0 && k > b.km && !prs.includes("run|km")) { prs.push("run|km"); saveWorkout(); prShow("Laufen – weiteste Strecke", "run", `${fmtN(k, 2)} km`, `${fmtN(b.km, 2)} km`, "STRECKE"); }
+  if (m > 0 && k >= 1 && b.pace < Infinity && m / k < b.pace - 1e-9 && !prs.includes("run|pace")) { prs.push("run|pace"); saveWorkout(); prShow("Laufen – schnellstes Tempo", "pace", `${fmtPace(m / k)} auf ${fmtN(k, 2)} km`, fmtPace(b.pace), "TEMPO", { d: { k: "pace" }, v0: b.pace, v1: m / k }); return; }
+  if (b.km > 0 && k > b.km && !prs.includes("run|km")) { prs.push("run|km"); saveWorkout(); prShow("Laufen – weiteste Strecke", "run", `${fmtN(k, 2)} km`, `${fmtN(b.km, 2)} km`, "STRECKE", { d: { k: "km" }, v0: b.km, v1: k }); }
 }
+/* ---------- Übungs-Ränge: jede Übung hat eigene Stufen von Bronze bis GOD-LEVEL ----------
+   Maßstab: geschätztes Maximalgewicht (1 Wdh.), bei Körpergewicht im Verhältnis zum Körpergewicht, sonst Wdh., Zeit oder Tempo.
+   GOD-LEVEL ist bewusst ambitioniert, aber erreichbar (z. B. Bankdrücken 150 kg Max). */
+const EXR_F = [.25, .35, .45, .53, .60, .67, .74, .81, .88, .94, 1];
+const EXR_KG = [
+  [/kurzhantel-bank|kurzhantel bank/, 55], [/kurzhantel-schräg/, 50], [/negativbank/, 155], [/schrägbank-brustpresse/, 135], [/schrägbank(drücken)?$|^schrägbankdrücken/, 128], [/enges bank/, 130], [/bankdr|bench/, 150],
+  [/brustpresse|chest press/, 160], [/reverse fly.*kabel/, 25], [/butterfly einarmig|flys|crossover/, 45], [/reverse butterfly|reverse fly/, 90], [/butterfly/, 100],
+  [/kurzhantel-schulter/, 50], [/arnold/, 44], [/schulterpresse/, 115], [/schulterdr|military|overhead press/, 95],
+  [/seitheben \(maschine\)/, 70], [/seitheben.*kabel/, 25], [/seitheben/, 30], [/frontheben/, 30], [/aufrechtes rudern/, 70], [/shrug/, 170],
+  [/trizepsdrücken.*kabel|pushdown/, 95], [/überkopf-trizeps.*kabel/, 60], [/trizeps-maschine/, 110], [/dips-maschine/, 150], [/french|skull/, 70], [/kickbacks$/, 28],
+  [/latzug|lat pull/, 140], [/langhantelrudern/, 150], [/kurzhantelrudern/, 75], [/kabelrudern/, 140], [/t-bar/, 160], [/rudern \(maschine\)|low row|high row|brustgestützt/, 150], [/kreuzheben|deadlift/, 220], [/rumänisch|romanian/, 180],
+  [/pullover/, 85], [/good morning/, 120], [/rückenstrecker|hyperext/, 120],
+  [/handgelenk/, 80], [/reverse curls/, 55], [/hammer/, 42], [/konzentration/, 30], [/schrägbank-curls/, 28], [/kurzhantel-curls/, 36], [/langhantel-curls/, 75], [/sz-curls/, 70], [/scott|preacher/, 60], [/bizeps-maschine/, 80], [/kabel-curls/, 70], [/curl/, 65],
+  [/face pull/, 60], [/vorgebeugtes seitheben/, 22],
+  [/frontkniebeug/, 150], [/goblet/, 60], [/belt squat/, 180], [/v-squat/, 220], [/pendulum/, 200], [/hackenschmidt|\bhack/, 230], [/kniebeug|squat/, 190],
+  [/beinpresse 45/, 380], [/horizontale beinpresse/, 250], [/beinpresse|leg press/, 350], [/bulgarian/, 90], [/ausfall|lunge/, 100], [/step-up/, 80],
+  [/beinstreck|leg ext/, 140], [/beinbeuger liegend/, 100], [/beinbeuger|leg curl/, 120], [/hip thrust/, 250], [/glute bridge/, 200], [/glute kickback/, 100], [/po-kickback/, 50],
+  [/adduktor/, 150], [/abduktor/, 150], [/wadenheben sitzend/, 140], [/wadenheben an der beinpresse/, 300], [/waden|calf/, 220],
+  [/bauchmaschine/, 120], [/kabel-crunch/, 100], [/rotationsmaschine/, 100], [/russian twist/, 30],
+  [/handgelenk/, 70], [/reverse curls/, 50], [/farmer/, 60], [/unterarm-maschine/, 80], [/kettlebell/, 48]];
+const EXR_GRP = { "Brust": 120, "Schultern": 70, "Trizeps": 70, "Rücken": 120, "Bizeps": 50, "Hintere Schulter": 50, "Beine": 180, "Bauch": 80, "Unterarme": 60 };
+const EXR_REPS = [[/einarmiger liegest/, 25], [/archer/, 30], [/handstand-liegest/, 20], [/diamond/, 60], [/pike/, 40], [/liegest|push.?up/, 100], [/australian/, 50], [/muscle.?up/, 15], [/einarmiger klimm/, 5],
+  [/klimmz|pull.?up|chin/, 30], [/dips/, 40], [/pistol/, 25], [/jump squat/, 60], [/kniebeug|squat/, 150], [/burpee/, 60], [/crunch/, 100], [/sit.?up/, 80], [/beinheben/, 30], [/nordic/, 15], [/ab wheel/, 40], [/mountain/, 120]];
+const EXR_SEC = [[/plank/, 360], [/l-sit/, 60], [/v-sit/, 30], [/hollow/, 180], [/dead hang/, 180], [/^handstand$/, 120], [/front lever/, 30], [/planche/, 20], [/back lever/, 45], [/human flag/, 20], [/elbow lever/, 60], [/wall sit|halten|hold/, 240]];
+const EXR_PACE = [8, 7.25, 6.5, 6, 5.5, 5.08, 4.75, 4.42, 4.08, 3.75, 3.42];   // min/km
+const EXR_KM = [2, 3, 5, 7, 10, 12, 15, 18, 21.1, 30, 42.2];
+const exrPick = (list, n) => { for (const [re, v] of list) if (re.test(n)) return v; return 0; };
+// Messgröße einer Übung: kind kg | bw | reps | sec | pace | km
+function exrDef(name, group, mode, weighted) {
+  const n = String(name || "").toLowerCase();
+  if (mode === "cardio") return /laufband|lauf|jogg|run/.test(n) ? { k: "pace" } : null;
+  if (mode === "time") return { k: "sec", god: exrPick(EXR_SEC, n) || 120 };
+  if (mode === "weight" && weighted) {
+    if (isBWEx({ name })) return { k: "bw", god: /muscle.?up/.test(n) ? 1.5 : /dips/.test(n) ? 2.2 : 2.0 };
+    const uni = /iso.?lateral|einarmig|einbeinig|einseitig/.test(n), base = n.replace(/\s*\(iso.?lateral\)|\s*einarmig|\s*einbeinig|\s*einseitig/g, "").trim();
+    let g = exrPick(EXR_KG, n.includes("butterfly einarmig") ? n : base) || EXR_GRP[group] || 100;
+    if (uni && !/seitheben|butterfly einarmig|reverse fly/.test(n)) g *= .55;
+    return { k: "kg", god: Math.round(g) };
+  }
+  return { k: "reps", god: exrPick(EXR_REPS, n) || 50 };
+}
+// Stufe 0–10 (Bronze … GOD), -1 = noch unplatziert
+function exrTier(d, v) { if (!d || !(v > 0)) return -1;
+  if (d.k === "pace") { let t = -1; EXR_PACE.forEach((p, i) => { if (v <= p) t = i; }); return t; }
+  if (d.k === "km") { let t = -1; EXR_KM.forEach((p, i) => { if (v >= p) t = i; }); return t; }
+  let t = -1; EXR_F.forEach((f, i) => { if (v >= d.god * f - 1e-9) t = i; }); return t; }
+const exrNeed = (d, t) => d.k === "pace" ? EXR_PACE[t] : d.k === "km" ? EXR_KM[t] : d.god * EXR_F[t];
+// Wert, der für den Übungsrang zählt (aus dem Rekordwert der Übung)
+function exrVal(d, v) { if (!d) return 0; if (d.k === "pace") return v > 0 ? 1000 / v : 0; if (d.k === "bw") return v / (bwNow() || 75); return v; }
+function exrFmt(d, x) { return d.k === "pace" ? fmtPace(x) : d.k === "km" ? `${fmtN(x, 1)} km` : d.k === "sec" ? fmtSec(x) : d.k === "reps" ? `${Math.ceil(x)} Wdh.` : d.k === "bw" ? `${fmtN(x * (bwNow() || 75), 0)} kg Max` : `${fmtN(x, 0)} kg Max`; }
+function exrInfo(d, val) {
+  const t = exrTier(d, val), nx = t < 10 ? t + 1 : null, need = nx != null ? exrNeed(d, nx) : null;
+  const lo = t >= 0 ? exrNeed(d, t) : (d.k === "pace" ? need * 1.25 : 0);
+  let pct = 100; if (need != null) { pct = d.k === "pace" ? (lo - val) / (lo - need) * 100 : (val - lo) / (need - lo) * 100; pct = Math.max(2, Math.min(100, pct)); }
+  let rest = ""; if (need != null) { const diff = d.k === "pace" ? (val - need) * 60 : need - val;
+    rest = d.k === "pace" ? `noch ${Math.max(1, Math.round(diff))} s/km schneller` : d.k === "kg" ? `noch ${fmtN(Math.max(.5, Math.ceil(diff * 2) / 2), 1)} kg Max` : d.k === "bw" ? `noch ${fmtN(Math.max(1, diff * (bwNow() || 75)), 0)} kg Max` : d.k === "sec" ? `noch ${Math.max(1, Math.ceil(diff))} s` : d.k === "km" ? `noch ${fmtN(Math.max(.1, diff), 1)} km` : `noch ${Math.max(1, Math.ceil(diff))} Wdh.`; }
+  return { t, nx, need, pct, rest, god: exrFmt(d, exrNeed(d, 10)) };
+}
+const exrName = t => t < 0 ? "Unplatziert" : RANKS[t].n;
+const exrCol = t => t < 0 ? "#8a8a94" : t >= 10 ? "#A9E8FF" : RK_FX[t];
+// Rang einer Übung aus allen Trainings (inkl. heute)
+function exrBest(name, mode) { let best = 0, ex = null;
+  for (const w of [...(S.allWo || []).filter(w => w.date !== S.trainDate), ...(S.workout ? [S.workout] : [])]) for (const e of w.exercises || []) if (e.name === name && exMode(e) === mode) { const v = prValue(e); if (v > best) { best = v; ex = e; } }
+  if (!ex) return null; const d = exrDef(name, ex.group, mode, exWeighted(ex)); if (!d) return null; const val = exrVal(d, best); return { d, val, ...exrInfo(d, val) }; }
+function exrMini(name, mode, sz = 22) { const r = exrBest(name, mode); if (!r || r.t < 0) return ""; return `<span class="exr-mini" title="Übungsrang: ${exrName(r.t)}">${rkSym(r.t, sz)}</span>`; }
+
 /* ---------- Rang mit Auf- und Abstieg ---------- */
 // Jeden Tag gibt es Rang-Punkte (RP) für deine Quote, dein Training und Bestleistungen.
 // Jeder Rang kostet pro Tag RP – je höher, desto teurer. Wer nicht dranbleibt, rutscht Stufe für Stufe ab.
@@ -4716,7 +5038,7 @@ document.addEventListener("toggle", e => { if (e.target.classList?.contains("fr-
    Gleiche Daten, Aufgaben, Ränge und Einstellungen wie Version 1 – nur die Optik ist neu.
    Umschalten unter ⚙ Einstellungen → „App-Version“. */
 const isV2 = () => document.documentElement.dataset.ui === "v2";
-const V2_PALS = [["graphit", "Graphit", ["#111111", "#2a2a2a", "#f5f5f2"]], ["papier", "Papier", ["#f5f5f2", "#d9d9d3", "#111111"]], ["rose", "Stein & Rosé", ["#0f0e10", "#3a3a3d", "#ead7dd"]],
+const V2_PALS = [["graphit", "Graphit", ["#111111", "#2a2a2a", "#f5f5f2"]], ["creme", "Creme & Orange", ["#efe9df", "#ffffff", "#E8532A"]], ["tiefsee", "Tiefsee", ["#0a1220", "#16243a", "#5ad1ff"]], ["papier", "Papier", ["#f5f5f2", "#d9d9d3", "#111111"]], ["rose", "Stein & Rosé", ["#0f0e10", "#3a3a3d", "#ead7dd"]],
   ["sand", "Sand", ["#eee8df", "#c9bba6", "#29241f"]], ["salbei", "Salbei", ["#0f1311", "#2b3530", "#bcd6c3"]], ["nacht", "Mitternacht", ["#0b0d14", "#272d42", "#aab8ff"]]];
 const V2_FONTS = [["modern", "Modern", "Poppins", "Poppins"], ["klar", "Klar", "Inter", "Inter"], ["geo", "Geometrisch", "Montserrat", "Montserrat"],
   ["tech", "Technisch", "Space Grotesk", "'Space Grotesk'"], ["elegant", "Elegant", "Playfair Display", "'Playfair Display'"], ["mono", "Mono", "Space Mono", "'Space Mono'"]];
@@ -4762,11 +5084,11 @@ function adminPrefsHTML() { const open1 = !!APP.cfg.v1Open;
     <details class="ra-adm" style="margin-bottom:8px" ontoggle="this.open && raPrewarm([[0, true], ...RANKS.slice(1).map((_, i) => [i + 1, false])])"><summary class="btn block">Rang-Aufstieg testen</summary>${rkAscLab()}</details>
     <button class="btn block" data-v2a="v1open">${open1 ? "Klassik wieder sperren" : "Klassik für alle freischalten"}</button>`; }
 function uiSwitchHTML(th) {
-  const v = th.ui === "v1" ? "v1" : "v3", adm = !!APP.admin, open1 = !!APP.cfg.v1Open, can1 = adm || open1;
+  const v = th.ui === "v1" ? "v1" : th.ui === "v3d" ? "v3d" : "v3", adm = !!APP.admin, open1 = !!APP.cfg.v1Open, can1 = adm || open1;
   return `<div class="uiver">
     <button class="${v === "v3" ? "on" : ""}" data-v2a="ui" data-v="v3"><div class="pv v3"><i></i><b>MO</b><em></em></div><b class="t">Version 1</b><small>Standard · für alle</small></button>
     <button class="${v === "v1" ? "on" : ""} ${can1 ? "" : "lock"}" data-v2a="ui" data-v="v1"><div class="pv v1"><b></b><i style="top:50px"></i><i style="top:30px;left:50px"></i>${can1 ? "" : `<span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`}</div><b class="t">Klassik</b><small>${can1 ? (adm && !open1 ? "Tierwelten · nur für dich" : "Tierwelten & Rang-Designs") : "Noch gesperrt"}</small></button>
-    <button class="lock soon" data-v2a="soon"><div class="pv v4"><i></i><i></i><i></i><span class="pvlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></div><b class="t">Version 2</b><small>In Arbeit · bald</small></button></div>
+    <button class="${th.ui === "v3d" ? "on" : ""}" data-v2a="ui" data-v="v3d"><div class="pv v4 d3pv"><i></i><i></i><i></i></div><b class="t">Version 2</b><small>3D · neu · für alle</small></button></div>
 `;
 }
 function v2PrefsHTML(th) {
@@ -4835,9 +5157,9 @@ document.addEventListener("click", e => {
   if (a === "v1open") { appSetCfg({ v1Open: !APP.cfg.v1Open }); return; }
   if (a === "gddev") { if (!APP.admin) return; const on = !gdDev(); try { localStorage.setItem("gd-dev", on ? "1" : "0"); } catch {} toast(on ? "🧪 Übungs-Animationen an (nur bei dir)" : "Übungs-Animationen aus"); v2Reprefs(); return; }
   if (a === "aiurl") { const u = ($("#aiUrlIn")?.value || "").trim(); if (u && !/^https:\/\//.test(u)) { toast("Die Adresse muss mit https:// beginnen"); return; } appSetCfg({ aiUrl: u || null }); return; }
-  if (a === "ui") { const cur = th.ui === "v1" ? "v1" : "v3"; if (cur === el.dataset.v) return;
+  if (a === "ui") { const cur = th.ui === "v1" ? "v1" : th.ui === "v3d" ? "v3d" : "v3"; if (cur === el.dataset.v) return;
     if (el.dataset.v === "v1" && !APP.admin && !APP.cfg.v1Open) { toast("🔒 Klassik ist noch gesperrt – bald verfügbar"); return; }
-    setTheme({ ui: el.dataset.v }); renderAll(); if (S.tab === "perf") loadPerf(); if (S.tab === "todo") renderTodo(); v2Reprefs(); closeSheet(); if (el.dataset.v === "v3") { S.v3intro = false; setTab("start"); } toast(el.dataset.v === "v3" ? "Version 1 aktiv ✓" : "Klassik aktiv ✓"); }
+    setTheme({ ui: el.dataset.v }); renderAll(); if (S.tab === "perf") loadPerf(); if (S.tab === "todo") renderTodo(); v2Reprefs(); closeSheet(); if (el.dataset.v !== "v1") { S.v3intro = false; setTab("start"); } toast(el.dataset.v === "v3" ? "Version 1 aktiv ✓" : el.dataset.v === "v3d" ? "Version 2 (3D) aktiv ✓" : "Klassik aktiv ✓"); }
   else if (a === "pal") { setTheme(el.dataset.v === "eigen" && !th.palC ? { pal: "eigen", palC: { bg: "#111111", sf: "#1a1a1a", tx: "#f5f5f2" } } : { pal: el.dataset.v }); renderStart(); v2Reprefs(); }
   else if (a === "acc") { setTheme({ v2acc: el.dataset.v || null }); renderStart(); v2Reprefs(); }
   else if (a === "font") { setTheme({ font: el.dataset.v }); v2Reprefs(); }
@@ -5200,7 +5522,7 @@ function v3TodayHTML() {
   const week = [...Array(7)].map((_, i) => { const d = addDays(monday, i), dk = keyOf(d), inf = dayInfo(dk), fut = dk > k;
     const cls = [inf.complete ? "full" : inf.count > 0 ? "part" : "", fut ? "future" : "", dk === k ? "today sel" : ""].join(" ");
     const bar = !inf.complete && inf.count > 0 ? `<span class="bar"><i style="width:${(inf.count / inf.total) * 100}%"></i></span>` : "";
-    return `<div class="c ${cls}">${d.getDate()}${bar}</div>`; }).join("");
+    return `<button class="c ${cls} ${S.wkSel === dk ? "pick" : ""}" data-action="wkday" data-day="${dk}">${d.getDate()}${bar}</button>`; }).join("");
   const openT = tasks.filter(t => !done[t.key]), doneT = tasks.filter(t => done[t.key]);
   const notif = ("Notification" in window && Notification.permission !== "granted") ? `<button class="t3note" data-action="notif">${ICON.bell.replace("<svg", '<svg width="16" height="16"')}<span>Erinnerungen für offene Aufgaben einschalten</span><b>Aktivieren</b></button>` : "";
   return `<div class="t3head"><div><div class="eyebrow">${WD_FULL[appNow().getDay()]} · ${appNow().getDate()}. ${MON_SHORT[appNow().getMonth()]}</div><h1>Heute</h1></div>
@@ -5218,7 +5540,7 @@ function v3TodayHTML() {
       ${openTodos ? `<button class="t4todo" data-action="gotodo"><span>📝 ${openTodos} offene${openTodos > 1 ? "" : "s"} To-Do${openTodos > 1 ? "s" : ""}</span><em>›</em></button>` : ""}
     </div>
     ${foodMini(k)}
-    <div class="card t3week"><div class="cal">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<div class="wd">${w}</div>`).join("")}${week}</div></div>
+    <div class="card t3week"><div class="cal">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<div class="wd">${w}</div>`).join("")}${week}</div>${S.wkSel ? dayCheckHTML(S.wkSel, true) : ""}</div>
     ${notif}
     <h2>Offen${openT.length ? ` · ${openT.length}` : ""}</h2>
     <div class="tasks">${openT.length ? openT.map(t => taskHTML(t, false, k, true)).join("") : `<div class="t3empty">Alles erledigt – stark!</div>`}</div>
@@ -5296,7 +5618,7 @@ function w3Overview() {
   const p = w3Plan(), items = w3Items(), locked = S.trainDate < todayKey();
   const exList = v.querySelector("#exList"), runCard = v.querySelector('[data-in="run.km"]')?.closest(".card"), sesCard = v.querySelector('[data-in="session.minutes"]')?.closest(".card");
   const blocks = `<div class="w3list" ${p.type === "gym" ? 'id="exList"' : ""}>${items.map((it, n) => `<div role="button" tabindex="0" class="w3blk ${it.kind === "ex" ? "ex" : ""} ${w3Done(it) ? "done" : ""}" data-w3="${it.check ? "tick" : "open"}" data-n="${n}" ${it.kind === "ex" ? `data-ex="${it.i}"` : ""}>
-      <span class="w3num">${String(n + 1).padStart(2, "0")}</span><span class="w3txt"><b>${esc(it.name)}${it.kind === "ex" && S.workout.exercises[it.i].note ? ` <i class="w3hasnote">${W3I.notes}</i>` : ""}</b><small>${w3Summary(it)}</small></span>${it.kind === "ex" || it.kind === "run" ? `<button class="w3more gd-mini" data-action="exguide" data-n="${esc(it.kind === "ex" ? S.workout.exercises[it.i].name : "Laufen")}" aria-label="Ausführung ansehen">i</button>` : ""}<button class="w3more" ${it.kind === "ex" ? `data-action="exmenu" data-i="${it.i}"` : `data-w3menu="${it.kind}"`} aria-label="Bearbeiten">${ICON.dots}</button><span class="box-check">${CHECK}</span></div>`).join("")}</div>
+      <span class="w3num">${String(n + 1).padStart(2, "0")}</span><span class="w3txt"><b>${it.kind === "ex" ? exrMini(S.workout.exercises[it.i].name, exMode(S.workout.exercises[it.i]), 20) : ""}${esc(it.name)}${it.kind === "ex" && S.workout.exercises[it.i].note ? ` <i class="w3hasnote">${W3I.notes}</i>` : ""}</b><small>${w3Summary(it)}</small></span>${it.kind === "ex" || it.kind === "run" ? `<button class="w3more gd-mini" data-action="exguide" data-n="${esc(it.kind === "ex" ? S.workout.exercises[it.i].name : "Laufen")}" aria-label="Ausführung ansehen">i</button>` : ""}<button class="w3more" ${it.kind === "ex" ? `data-action="exmenu" data-i="${it.i}"` : `data-w3menu="${it.kind}"`} aria-label="Bearbeiten">${ICON.dots}</button><span class="box-check">${CHECK}</span></div>`).join("")}</div>
     ${items.length > 1 && p.type === "gym" ? `<div class="w3tip">Block 1,5 Sek. gedrückt halten und ziehen, um die Reihenfolge zu ändern.</div>` : ""}`;
   const more = p.type !== "gym" && !locked ? `<button class="btn block w3addx" data-action="addex">${W3I.plus} Weitere Übung hinzufügen</button><div class="w3tip" style="margin-top:6px">z. B. nach dem ${p.type === "run" ? "Laufen" : esc(p.name)} noch Liegestütze oder Bauch</div>` : "";
   if (exList) exList.outerHTML = blocks; else if (runCard) runCard.outerHTML = blocks + more; else if (sesCard) sesCard.outerHTML = blocks + more;
@@ -5997,12 +6319,13 @@ const MUS_RULES = [
   [/handstand/i, "shoulders triceps", "traps abs chest forearms serratus"],
   [/pike/i, "shoulders triceps", "chest traps serratus"],
   [/muscle.?up/i, "lats chest triceps", "biceps shoulders forearms abs"],
-  [/dips?\b.*trizeps|trizeps.*dips|bench dip/i, "triceps", "chest shoulders"],
+  [/glute kickback|po-kickback|kickback.*bein/i, "glutes", "hamstrings"],
+  [/dips?\b.*trizeps|trizeps.*dips|bench dip|dips-maschine/i, "triceps", "chest shoulders"],
   [/dips/i, "chest triceps", "shoulders"],
   [/enges bank|diamond/i, "triceps chest", "shoulders"],
   [/bankdr|bench|liegest|push.?up|brustpresse|chest press/i, "chest", "shoulders triceps serratus"],
   [/butterfly(?!.*reverse)|fliegende|crossover|cable fly/i, "chest", "shoulders"],
-  [/reverse butterfly|face ?pull|vorgebeugtes seitheben|\brear/i, "shoulders traps", "lats"],
+  [/reverse butterfly|reverse fly|face ?pull|vorgebeugtes seitheben|\brear/i, "shoulders traps", "lats"],
   [/schulterdr|overhead|military|arnold|shoulder press/i, "shoulders", "triceps traps serratus"],
   [/seitheben|frontheben|lateral raise/i, "shoulders", "traps"],
   [/shrug/i, "traps", "forearms"],
@@ -6026,7 +6349,7 @@ const MUS_RULES = [
   [/hyperext|rückenstreck/i, "lowerback", "glutes hamstrings"],
   [/pistol|bulgarian|split|ausfall|lunge/i, "quads glutes", "hamstrings adductors abductors calves"],
   [/kniebeug|squat|beinpresse|leg press|\bhack/i, "quads glutes", "adductors hamstrings lowerback calves"],
-  [/russian twist|seitst|side plank|oblique|holzhack|woodchop/i, "obliques", "abs"],
+  [/russian twist|seitst|side plank|oblique|holzhack|woodchop|rotationsmaschine/i, "obliques", "abs"],
   [/crunch|sit.?up|bauch|beinheben|leg raise|ab wheel|hollow|dragon|l-sit|knee raise/i, "abs", "obliques"],
   [/plank|unterarmst/i, "abs", "obliques shoulders glutes"],
   [/seilspring|\brope/i, "calves", "shins quads shoulders"],
@@ -6711,7 +7034,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1796592909";
+const APP_VER = "1797707866";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -7009,18 +7332,52 @@ const PR3_ICO = {
   time: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>', pace: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>',
   reps: '<path d="M12 2.5c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>',
 };
-function pr3Show(name, mode, txt, prevTxt, label) {
-  $("#pr3")?.remove();
-  const w = document.createElement("div"); w.id = "pr3";
-  w.innerHTML = `<div class="pr3-card"><div class="pr3-ring"><i></i><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${PR3_ICO[mode] || PR3_ICO.reps}</svg></div>
-    <small class="pr3-k">${esc(label === "REKORD" ? "Neuer Bestwert" : label === "TEMPO" ? "Neues Bestes Tempo" : label === "STRECKE" ? "Neue Bestweite" : label)}</small>
-    <b class="pr3-n">${esc(name)}</b><div class="pr3-v">${esc(txt)}</div>${prevTxt ? `<div class="pr3-p">vorher ${esc(prevTxt)}</div>` : ""}
-    <button class="btn primary block" data-pr3="ok">Weiter so</button></div>`;
-  document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
-  if (navigator.vibrate) try { navigator.vibrate([30, 40, 60]); } catch {}
-  if (sndOn()) softTone(2.8); setTimeout(() => confettiBurst(1), 250);
-  w.addEventListener("click", e => { if (e.target === w || e.target.closest("[data-pr3]")) { w.classList.remove("on"); setTimeout(() => w.remove(), 260); } });
+function pr3Show(name, mode, txt, prevTxt, label, rk) {
+  $("#pr4")?.remove(); clearTimeout(pr3Show._t);
+  const place = !!rk?.place, d = rk?.d, A = d ? (place ? { t: -1, pct: 0 } : exrInfo(d, rk.v0)) : null, B = d ? exrInfo(d, rk.v1) : null;
+  const segs = []; if (d) { if (A.t === B.t) segs.push({ t: A.t, p0: A.pct, p1: B.pct }); else { segs.push({ t: A.t, p0: A.pct, p1: 100 }); for (let x = A.t + 1; x < B.t; x++) segs.push({ t: x, p0: 0, p1: 100 }); segs.push({ t: B.t, p0: 0, p1: B.t >= 10 ? 100 : B.pct }); } }
+  const k = place ? "Erste Einheit · Einranken" : label === "TEMPO" ? "Neues bestes Tempo" : label === "STRECKE" ? "Neue Bestweite" : "Neuer Bestwert";
+  const sym = tt => tt >= 0 ? rkSym(tt, 76) : `<span class="pr5-q">?</span>`;
+  const w = document.createElement("div"); w.id = "pr4"; w.className = "pr5"; const t0 = segs[0]?.t ?? -1; w.style.setProperty("--c", exrCol(Math.max(0, t0)));
+  w.innerHTML = `<div class="pr5-card"><small class="pr5-k">${esc(k)}</small><b class="pr5-n">${esc(name)}</b>
+    <div class="pr5-v"><b>${esc(txt)}</b>${prevTxt ? `<span>vorher ${esc(prevTxt)}</span>` : ""}</div>
+    ${d ? `<div class="pr5-rk"><div class="pr5-sym">${sym(t0)}</div><div class="pr5-tx"><small>Übungsrang</small><b class="pr5-tn">${exrName(t0)}</b><span class="pr5-rest">&nbsp;</span></div><div class="pr5-up">Stufe hoch</div></div>
+    <div class="pr5-barw"><div class="pr5-bar"><i></i></div><span class="pr5-nx"></span></div>
+    <div class="pr5-steps">${RANKS.map((r, i) => `<i style="--h:${(28 + i * 7.2).toFixed(0)}%;--sc:${exrCol(i)}" title="${r.n}"></i>`).join("")}</div>` : ""}
+    <button class="pr5-ok" data-pr3="ok">Weiter</button></div>`;
+  document.body.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("on")));
+  if (navigator.vibrate) try { navigator.vibrate([25, 40, 50]); } catch {}
+  let alive = true; const close = () => { if (!w.isConnected) return; alive = false; w.classList.remove("on"); w.classList.add("out"); setTimeout(() => w.remove(), 330); };
+  w.addEventListener("click", e => { if (e.target === w || e.target.closest("[data-pr3]")) close(); });
+  if (!d) { if (sndOn()) prChime(false); pr3Show._t = setTimeout(close, 4500); return; }
+  const bar = w.querySelector(".pr5-bar i"), steps = [...w.querySelectorAll(".pr5-steps i")], symEl = w.querySelector(".pr5-sym"), tn = w.querySelector(".pr5-tn"), nx = w.querySelector(".pr5-nx"), rest = w.querySelector(".pr5-rest"), card = w.querySelector(".pr5-card");
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const setTier = (tt, pop) => { w.style.setProperty("--c", exrCol(Math.max(0, tt))); tn.textContent = exrName(tt); tn.classList.toggle("god-text", tt >= 10);
+    steps.forEach((s, i) => { s.classList.toggle("on", i <= tt); s.classList.toggle("cur", i === tt); });
+    nx.innerHTML = tt < 10 ? `${rkSym(tt + 1, 26)}` : ""; if (pop) { symEl.innerHTML = sym(tt); symEl.classList.remove("pop"); void symEl.offsetWidth; symEl.classList.add("pop"); } };
+  (async () => {
+    setTier(t0, false); bar.style.transition = "none"; bar.style.width = segs[0].p0 + "%"; await sleep(520);
+    for (let i = 0; i < segs.length && alive; i++) { const s = segs[i], last = i === segs.length - 1;
+      if (i > 0) { setTier(s.t, true); bar.style.transition = "none"; bar.style.width = "0%"; void bar.offsetWidth; }
+      const dur = last ? 1000 : place ? 420 : 750; bar.style.transition = `width ${dur}ms cubic-bezier(.4,.1,.2,1)`; bar.style.width = Math.max(2, s.p1) + "%";
+      await sleep(dur + 40); if (!alive) return;
+      if (!last) { card.classList.remove("lvl"); void card.offsetWidth; card.classList.add("lvl"); if (sndOn()) prTick(s.t + 1, place); await sleep(place ? 230 : 620); } }
+    if (!alive) return; const fin = exrInfo(d, rk.v1); rest.textContent = fin.nx != null ? `${fin.rest} bis ${RANKS[fin.nx].n}` : "Höchste Stufe erreicht";
+    if (place) w.querySelector(".pr5-k").textContent = `Eingerankt · ${exrName(B.t)}`;
+    card.classList.add("done"); if (sndOn()) prChime(B.t > A.t);
+    pr3Show._t = setTimeout(close, 3800);
+  })();
 }
+// Stufen-Ton: kurzer Klick, der mit jeder Stufe etwas höher klingt
+function prTick(tt, soft) { const a = audio(); if (!a) return; const t = a.currentTime + .01, f = 392 * Math.pow(2, Math.max(0, tt) / 12 * 2), o = a.createOscillator(), g = a.createGain(), o2 = a.createOscillator(), g2 = a.createGain();
+  o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(soft ? .09 : .14, t + .006); g.gain.exponentialRampToValueAtTime(.0002, t + (soft ? .22 : .45)); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .5);
+  o2.type = "sine"; o2.frequency.value = f * 2; g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.04, t + .004); g2.gain.exponentialRampToValueAtTime(.0002, t + .3); o2.connect(g2).connect(a.destination); o2.start(t); o2.stop(t + .35); }
+// kurzer, heller Glanz-Ton für Bestwerte (Web Audio – andere Musik läuft weiter)
+function prChime(big) { const a = audio(); if (!a) return; const t = a.currentTime + .04, out = a.createGain(), lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200; out.gain.value = .55; out.connect(lp).connect(a.destination);
+  const dl = a.createDelay(1), fb = a.createGain(), wet = a.createGain(); dl.delayTime.value = .19; fb.gain.value = .28; wet.gain.value = .3; dl.connect(fb).connect(dl); dl.connect(wet).connect(out);
+  const n = (f, at, v, d) => { [[1, 1], [2, .18], [3, .06]].forEach(([m, k]) => { const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.value = f * m; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v * k, at + .008); g.gain.exponentialRampToValueAtTime(.0002, at + d); o.connect(g); g.connect(out); g.connect(dl); o.start(at); o.stop(at + d + .05); }); };
+  const sc = big ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 987.77]; sc.forEach((f, i) => n(f, t + i * (big ? .09 : .1), big ? .13 : .14, big ? 1.6 : 1.2));
+  if (big) { const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(130.8, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.0002, t + 1.2); o.connect(g).connect(out); o.start(t); o.stop(t + 1.3); } }
 // Ruhiger, warmer Hintergrundklang: nur reine Sinustöne in tiefer/mittlerer Lage, sanft an- und abschwellend,
 // mit weichem Echo statt Rausch-Hall (kein Zischen, nichts Hohes). big = Rang-Aufstieg (länger, voller).
 function softTone(len = 3, big = false) {
@@ -7145,7 +7502,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-tip3
 // Welche Seite ist gerade offen? Einmal pro Seite, kurz nachdem sie fertig aufgebaut ist
 function tipPage() { if ($("#w3")?.classList.contains("on")) return "w3"; if ($("#f3")?.classList.contains("on")) return "food"; if ($("#s3")?.classList.contains("on")) return "steps"; return S.tab; }
 setInterval(() => {
-  if (!isV2() || !S.uid || !S.daysFull || $("#tip3")?.classList.contains("on") || !$("#sheet")?.classList.contains("hidden") || $("#rankup") || $("#pr3") || $("#onb:not(.hidden)")) return;
+  if (!isV2() || !S.uid || !S.daysFull || $("#tip3")?.classList.contains("on") || !$("#sheet")?.classList.contains("hidden") || $("#rankup") || $("#pr3") || $("#pr4") || $("#onb:not(.hidden)")) return;
   const p = tipPage(); if (!TIPS[p] || tipSeen()[p]) return;
   if (S._tipWait !== p) { S._tipWait = p; S._tipT = Date.now(); return; } if (Date.now() - S._tipT < 900) return;
   tipShow(p);
@@ -8200,13 +8557,11 @@ function rkAscBuf(to, place) { const k = RA_VER + ":" + to + (place ? "p" : "");
 let raPreBusy = false; setTimeout(() => { window.raPrewarm = raPrewarm; }, 0);
 async function raPrewarm(list) { if (raPreBusy) return; raPreBusy = true; for (const [t, p] of list) { const k = RA_VER + ":" + t + (p ? "p" : ""); if (await raGet(k)) continue; await new Promise(r => (window.requestIdleCallback || setTimeout)(r, { timeout: 1500 })); try { await rkAscBuf(t, p); } catch {} delete RA_SND[k]; } raPreBusy = false; }
 // Audio-Element: spielt auch auf dem Handy sauber (und bei Stummschalter); wird beim ersten Tippen freigeschaltet
-let RA_EL = null; const RA_SIL = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
-function raUnlock() { try { if (!RA_EL) { RA_EL = new Audio(); RA_EL.playsInline = true; RA_EL.preload = "auto"; } if (!RA_EL.src || RA_EL.src === RA_SIL || RA_EL.paused) { RA_EL.src = RA_SIL; RA_EL.play().catch(() => {}); } } catch {} audio(); }
+// Nur Web Audio (kein Audio-Element): so bleibt Musik aus anderen Apps (Spotify) an und läuft weiter
+function raUnlock() { try { const a = audio(); if (!a) return; const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); } catch {} }
 document.addEventListener("pointerdown", function u() { raUnlock(); document.removeEventListener("pointerdown", u, true); }, true);
-function rkAscPlay(r, off = 0) { if (!r) return null; if (!r.b && !r.url) return null;
-  try { const el = RA_EL || (RA_EL = new Audio()); el.pause(); el.src = r.url; el.volume = 1; const go = () => { try { el.currentTime = Math.max(0, off + .03); } catch {} const p = el.play(); if (p) p.catch(() => fb()); };
-    if (el.readyState >= 1) go(); else { el.addEventListener("loadedmetadata", go, { once: true }); el.load(); } return { stop: () => el.pause() }; } catch { return fb(); }
-  function fb() { const a = audio(); if (!a || !r.b) return null; const s = a.createBufferSource(); s.buffer = r.b; s.connect(a.destination); s.start(a.currentTime + .02, Math.max(0, off)); return s; } }
+function rkAscPlay(r, off = 0) { if (!r || !r.b) return null; const a = audio(); if (!a) return null;
+  try { const s = a.createBufferSource(), g = a.createGain(); g.gain.value = 1; s.buffer = r.b; s.connect(g).connect(a.destination); s.start(a.currentTime + .02, Math.max(0, off)); return { stop: () => { try { s.stop(); } catch {} } }; } catch { return null; } }
 
 function rkAsc(from, to, opt = {}) {
   $("#rkasc")?.remove(); to = Math.max(0, Math.min(10, to)); const place = from < 0, r = RANKS[to], col = RA_COL(to), oc = place ? "#9a9aa6" : RA_COL(from), god = to >= 10, SZ = Math.round(Math.max(170, Math.min(230, innerWidth * .52, innerHeight * .27)));
@@ -8424,16 +8779,17 @@ function zAchBadge(c, ti, sz = 46) { const on = ti >= 0, t = Math.min(10, Math.m
   const g = !on ? "#6b6b76" : t >= 10 ? "#A9E8FF" : FR3_LET[t];
   return `<span class="achb ${on ? "" : "off"} ${t >= 10 && on ? "god" : ""}" style="--s:${sz}px;--lt:${lt};--md:${md};--dk:${dk};--g:${g}"><span class="achb-r"><span class="achb-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ZAG[zAchKey(c)] || ZAG.medal}</svg></span></span></span>`; }
 // kurze Meldung oben, wenn ein Erfolg eine neue Stufe erreicht
-function zAchToast(c, ti) { document.querySelector(".ach-drop")?.remove(); const el = document.createElement("div"); el.className = "ach-drop"; el.style.setProperty("--g", ti >= 10 ? "#A9E8FF" : RK_FX[ti]);
-  el.innerHTML = `${zAchBadge(c, ti, 54)}<span><small>Neue Stufe erreicht</small><b>${esc(c.n)}</b><em class="${ti >= 10 ? "god-text" : ""}">${RANKS[ti]?.n || ""}</em></span>`;
-  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("in")); el.addEventListener("click", () => { el.classList.remove("in"); setTimeout(() => el.remove(), 400); });
-  setTimeout(() => { el.classList.remove("in"); setTimeout(() => el.remove(), 450); }, 3600); }
+function zAchToast(c, ti) { if ($("#pr4")) return; document.querySelector(".ach-pop")?.remove(); const el = document.createElement("div"); el.className = "ach-pop" + (ti >= 10 ? " god" : ""); el.style.setProperty("--g", ti >= 10 ? "#A9E8FF" : RK_FX[ti]);
+  el.innerHTML = `<i class="ach-rim"></i><span class="ach-b">${zAchBadge(c, ti, 64)}</span><span class="ach-tx"><small>Erfolg · neue Stufe</small><b>${esc(c.n)}</b><em class="${ti >= 10 ? "god-text" : ""}">${RANKS[ti]?.n || ""}<span>Stufe ${ti + 1} von 11</span></em></span><i class="ach-shine"></i>`;
+  document.body.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); if (sndOn()) prChime(false);
+  const out = () => { el.classList.remove("in"); el.classList.add("out"); setTimeout(() => el.remove(), 450); };
+  el.addEventListener("click", out); setTimeout(out, 3900); }
 let zAchQ = [], zAchBusy = false;
 function zAchCheck() { if (!isV2() || !S.allWo || !S.daysFull) return; let seen = {}; try { seen = JSON.parse(localStorage.getItem("tracker-achlvl") || "null") || null; } catch { seen = null; }
   const cats = achievements(S.allWo).cats.filter(c => !c.fromFriend), now = {}; cats.forEach(c => now[c.icon] = c.lvl);
-  if (seen) cats.forEach(c => { const was = seen[c.icon] ?? 0; if (c.lvl > was) { const ti = c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1; zAchQ.push([c, ti]); } });
+  if (seen && !$("#pr4")) cats.forEach(c => { const was = seen[c.icon] ?? 0; if (c.lvl > was) { const ti = c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1; zAchQ.push([c, ti]); } });
   try { localStorage.setItem("tracker-achlvl", JSON.stringify(now)); } catch {}
-  const next = () => { if (!zAchQ.length) { zAchBusy = false; return; } zAchBusy = true; const [c, ti] = zAchQ.shift(); zAchToast(c, ti); setTimeout(next, 4100); }; if (!zAchBusy && zAchQ.length) setTimeout(next, $("#rkasc") ? 9000 : 600); }
+  const next = () => { if (!zAchQ.length) { zAchBusy = false; return; } zAchBusy = true; const [c, ti] = zAchQ.shift(); zAchToast(c, ti); setTimeout(next, 4100); }; if (!zAchBusy && zAchQ.length) setTimeout(next, $("#rkasc") ? 9000 : $("#pr4") ? 5400 : 600); }
 
 function rankLab() {
   const st = rankState(), r = RANKS[st.tier], nx = st.next, t = st.today, f1 = v => fmtN(v, 1), f0 = v => fmtN(v, 0);
@@ -8688,66 +9044,22 @@ function renderAwards(all, part) {
     const key = e.name + "|" + exMode(e);
     if (!recs[key] || v > recs[key].v) recs[key] = { name: e.name, mode: exMode(e), v, txt: prText(e), date: w.date, group: e.group, kg: exWeighted(e) };
   }
-  const rl = Object.values(recs).sort((x, y) => y.date.localeCompare(x.date));
-  const unit = r => r.mode === "weight" && r.kg ? `≈ ${fmtN(r.v, 1)} kg max` : r.mode === "weight" ? "meiste Wdh." : r.mode === "time" ? "längste Zeit" : r.mode === "cardio" ? "weiteste Strecke" : "meiste Wdh.";
-  if (part === "records") return recordsHTML(all);
-  let html = `<div class="kpis perf-card">
-      <div class="kpi"><b>${a.trainings}</b><span>Trainings</span></div>
-      <div class="kpi"><b>${a.longest}</b><span>längste Serie</span></div>
-      <div class="kpi"><b>${a.prCount}</b><span>Bestleistungen</span></div></div>
-    <h2>Meilensteine · ${a.unlocked}/${a.total}</h2><div class="note" style="margin:-4px 0 10px">Diese Pokale bleiben für immer – im Gegensatz zum Rang.</div>
-    <div class="tasks">${a.cats.map((c, ci) => {
-      const pct = c.pct * 100;
-      const ti = c.lvl ? (c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1) : -1;   // Index der erreichten Stufe in TIER
-      const col = c.lvl ? (isV2() ? RK_FX[ti] : TIER_COL[ti]) : "var(--muted)";
-      const god = ti === TIER.length - 1;
-      const sh = god ? "shine god-shine" : ti >= 8 ? "shine" : "";   // ab Legende schimmert der Hintergrund
-      return `<div class="card ach ${c.lvl ? "unl" : "lock"} ${god ? "god" : ""} ${sh}" style="--tc:${c.lvl ? col : "transparent"}">
-        <div class="ach-top">
-          ${isV2() ? `<div class="ach-ico ach3">${zAchBadge(c, ti)}</div>` : `<div class="ach-ico ${c.lvl ? "" : "off"} ${god ? "god ico-god" : ti >= 8 ? "ico-shine" : ""}" style="--tc:${c.lvl ? col : "var(--muted)"}">${achIco(c)}</div>`}
-          <div style="min-width:0;flex:1">
-            <div class="ach-n">${esc(c.n)}</div>
-            <div class="ach-l" style="color:${c.lvl ? col : "var(--muted)"}">${c.lvl ? (c.fmt ? `Stufe ${c.lvl}/${c.goals.length}` : `${rIco(RANKS[c.lvl - 1])} <span class="${TIER[c.lvl - 1] === "GOD-LEVEL" ? "god-text" : ""}">${TIER[c.lvl - 1]}</span> · Stufe ${c.lvl}/${c.goals.length}`) : "Noch keine Stufe"}</div>
-          </div>
-          <div class="ach-v">${c.fmt ? `<span style="font-size:15px" class="${c.v === 10 ? "god-text" : ""}">${c.fmt(c.v)}</span>` : `${fmtN(c.v, c.dec ? 1 : 0)}<small>${c.u}</small>`}</div>
-        </div>
-        <div class="ach-bar"><i class="${god ? "god-bar" : ""}" style="width:${pct}%;background:${isV2() && c.lvl ? (god ? "linear-gradient(90deg,#FFFFFF,#9FE9FF,#7A8CFF,#C9B5FF,#FFFFFF,#9FE9FF,#7A8CFF,#C9B5FF,#FFFFFF) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : `linear-gradient(90deg, ${fr3Mix(RK_FX[ti], "#000000", .3)}, ${RK_FX[ti]})`) : god ? "linear-gradient(90deg,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : "var(--accent)"}"></i></div>
-        <div class="ach-f"><span>${c.next ? `${c.fmt ? `Nächstes Ziel: <b class="${c.next === 10 ? "god-text" : ""}">${c.fmt(c.next)}</b> erreichen` : `Nächste Stufe: ${rIco(RANKS[c.lvl])} <b class="${TIER[c.lvl] === "GOD-LEVEL" ? "god-text" : ""}">${TIER[c.lvl]}</b> bei <span style="white-space:nowrap">${fmtN(c.next, 0) + c.u}</span>`}` : `<span class="god-text" style="font-weight:800">Alle Stufen geschafft – Respekt!</span>`}</span>
-          <span class="ach-dots">${c.goals.map((g, i) => { const t = c.fmt ? g : i; return `<i class="${i < c.lvl && t === TIER.length - 1 ? "god-dot" : ""}" style="background:${i < c.lvl ? TIER_COL[t] : "var(--surface-2)"}" title="${TIER[i]}: ${fmtN(g, 0)}${c.u}"></i>`; }).join("")}</span></div>
-        ${friendLine(c)}
-        <details class="ach-info"><summary><span class="i-btn">i</span> So steigst du auf</summary>
-          <div class="note" style="margin:6px 0 8px">${c.info || AINFO[c.icon] || ""}</div>
-          ${c.goals.map((g, i) => c.fmt
-            ? `<div class="rl ${i === c.lvl - 1 ? "on" : ""} ${RANKS[g].god ? "godrow" : ""}"><span>${rIco(RANKS[g])}</span><b>${RANKS[g].n}</b><small>einmal erreichen</small><small>${i < c.lvl ? "✓" : ""}</small></div>`
-            : `<div class="rl rl5 ${i === c.lvl - 1 ? "on" : ""} ${TIER[i] === "GOD-LEVEL" ? "godrow" : ""}"><span class="rl-emo">${rIco(RANKS[i])}</span><b>${TIER[i]}</b>
-            <small>ab ${fmtN(g, 0) + c.u}</small><small>${i < c.lvl ? "✓" : ""}</small></div>`).slice().reverse().join("")}
-        </details>
-      </div>`; }).join("")}</div>
-`;
-  return html;
-}
-function recordsHTML(all) {
-  const recs = {};
-  for (const w of all) for (const e of w.exercises || []) {
-    const v = prValue(e); if (!(v > 0)) continue;
-    const key = e.name + "|" + exMode(e);
-    if (!recs[key] || v > recs[key].v) recs[key] = { name: e.name, mode: exMode(e), v, txt: prText(e), date: w.date, group: e.group, kg: exWeighted(e) };
-  }
-  const rb = runBest(null);
-  if (rb.km > 0) recs["run|km"] = { name: "Laufen – weiteste Strecke", v: rb.km, txt: `${fmtN(rb.km, 2)} km`, date: rb.kmD, u: "Strecke" };
-  if (rb.pace < Infinity) recs["run|pace"] = { name: "Laufen – schnellstes Tempo", v: rb.pace, txt: fmtPace(rb.pace), date: rb.paceD, u: "Tempo ab 1 km" };
-  const rl = Object.values(recs).sort((x, y) => y.date.localeCompare(x.date));
-  const unit = r => r.u ? r.u : r.mode === "weight" && r.kg ? `≈ ${fmtN(r.v, 0)} kg max` : r.mode === "time" ? "Zeit" : r.mode === "cardio" ? "Strecke" : "Wdh.";
-  const prCount = all.reduce((a, w) => a + (w.prs || []).length, 0);
-  let html = `<div class="kpis perf-card" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div class="kpi"><b>${rl.length}</b><span>Übungen mit Bestwert</span></div>
-      <div class="kpi"><b>${prCount}</b><span>neue Bestleistungen</span></div></div>
+  const rl = Object.values(recs).map(r => { const d = r.u === "Strecke" ? { k: "km" } : r.u ? { k: "pace" } : exrDef(r.name, r.group, r.mode, r.kg);
+    const val = !d ? 0 : r.u ? r.v : exrVal(d, r.v); return { ...r, d, val, ...(d ? exrInfo(d, val) : { t: -2 }) }; })
+    .sort((x, y) => (y.t - x.t) || y.date.localeCompare(x.date));
+  const unit = r => r.u ? r.u : r.mode === "weight" && r.kg ? `≈ ${fmtN(r.v, 0)} kg max` : r.mode === "time" ? "Zeit" : r.mode === "cardio" ? "Tempo" : "Wdh.";
+  const prCount = all.reduce((a, w) => a + (w.prs || []).length, 0), top = rl.find(r => r.t >= 0), cnt = Array(11).fill(0); rl.forEach(r => { if (r.t >= 0) cnt[r.t]++; });
+  let html = `<div class="exr-top perf-card"><div class="exr-best">${top ? rkSym(top.t, 58) : `<span class="exr-none">?</span>`}<div><small>Bester Übungsrang</small><b style="color:${top ? exrCol(top.t) : "var(--muted)"}" class="${top?.t >= 10 ? "god-text" : ""}">${top ? exrName(top.t) : "Noch keiner"}</b><span>${top ? esc(top.name) : "Trag Übungen mit Gewicht ein"}</span></div></div>
+      <div class="exr-kp"><div><b>${rl.length}</b><span>Übungen mit Bestwert</span></div><div><b>${prCount}</b><span>neue Bestleistungen</span></div></div>
+      <div class="exr-dist">${RANKS.map((r, i) => `<i class="${cnt[i] ? "on" : ""}" style="--c:${exrCol(i)}" title="${r.n}: ${cnt[i]}"><em style="height:${cnt[i] ? 18 + Math.min(1, cnt[i] / Math.max(...cnt)) * 82 : 6}%"></em><b>${cnt[i] || ""}</b></i>`).join("")}</div>
+      <details class="exr-how"><summary>So funktionieren Übungs-Ränge</summary><p>Jede Übung hat eigene Stufen von <b>Bronze</b> bis <b>GOD-LEVEL</b>. Gezählt wird dein bester Satz als geschätztes Maximalgewicht (1 Wiederholung) – bei Klimmzügen und Dips im Verhältnis zu deinem Körpergewicht, sonst Wiederholungen, Zeit oder Tempo. Einbeinige und einarmige Maschinen (ISO-Lateral) haben eigene, niedrigere Grenzen.</p>
+        <div class="exr-ex">${[["Bankdrücken", "150 kg Max"], ["Kniebeugen", "190 kg Max"], ["Kreuzheben", "220 kg Max"], ["Beinstrecker", "140 kg Max"], ["Klimmzüge", "30 Wdh. / 2× Körpergewicht"], ["Laufen & Laufband", "3:25 /km"], ["Plank", "6 min"]].map(([n, v]) => `<div><span>${n}</span><b>${v}</b></div>`).join("")}</div><p class="muted">GOD-LEVEL ist bewusst ambitioniert – Platin bis Meister sind starke, realistische Ziele.</p></details></div>
     <div style="margin-top:12px"></div>`;
-  html += rl.length ? `<div class="recs">${rl.map(r => `<div class="rec2">
-      <span class="medal">🏆</span>
-      <div class="rn">${esc(r.name)}</div>
+  html += rl.length ? `<div class="recs">${rl.map(r => `<div class="rec2 exr-row" style="--c:${exrCol(r.t)}">
+      <span class="exr-sym">${r.t >= 0 ? rkSym(r.t, 40) : `<span class="exr-none">${r.t === -2 ? "★" : "?"}</span>`}</span>
+      <div class="rn">${esc(r.name)}${r.t > -2 ? `<div class="exr-l"><b class="${r.t >= 10 ? "god-text" : ""}">${exrName(r.t)}</b>${r.nx != null ? `<span>${esc(r.rest)} bis ${RANKS[r.nx].n}</span>` : `<span>Höchste Stufe erreicht</span>`}</div><div class="exr-bar"><i style="width:${r.pct}%"></i></div>` : ""}</div>
       <div class="rv"><b>${esc(r.txt)}</b><span>${esc(unit(r))} · ${dShort(r.date)}</span></div>${recFriends(r)}</div>`).join("")}</div>`
-    : `<div class="card empty">Sobald du Übungen einträgst, erscheinen hier deine Bestwerte.</div>`;
+    : `<div class="card empty">Sobald du Übungen einträgst, erscheinen hier deine Bestwerte – jede Übung mit eigenem Rang.</div>`;
   return html;
 }
 
@@ -10463,7 +10775,7 @@ function quotaDone() { toast("Quote erfüllt! 🔥"); if (cosmNow().confetti && 
 
 /* ----- Party-Geräusche (werden live erzeugt, keine Dateien nötig) ----- */
 let AC = null;
-const audio = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch { AC = null; } return AC; };
+const audio = () => { try { if (!AC) { try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch {} const C = window.AudioContext || window.webkitAudioContext; try { AC = new C({ latencyHint: "playback" }); } catch { AC = new C(); } } if (AC.state === "suspended") AC.resume(); } catch { AC = null; } return AC; };
 document.addEventListener("pointerdown", () => audio(), { once: true });
 function partySoundOld() {
   const a = audio(); if (!a) return; const t = a.currentTime + .05, out = a.createGain(); out.gain.value = .55; out.connect(a.destination);
@@ -10567,8 +10879,8 @@ function rankUpShow(tier) {
   celebrateShow({ trophy: trophySVG(tier), color: col, title: `${r.n}-Liga erreicht!`, titleCls: r.god ? "god-text" : "", tier,
     sub: (r.god ? "Ganz oben angekommen. Jetzt heißt es: halten!" : `Stark! Du bist aufgestiegen. Ab jetzt kostet dein Rang ${String(r.cost).replace(".", ",")} RP pro Tag – bleib dran.`) + `<br><small style="opacity:.7">Erreicht am ${tDate()}</small>` });
 }
-function prShow(name, mode, txt, prevTxt, label = "REKORD") {
-  if (isV2()) return pr3Show(name, mode, txt, prevTxt, label);
+function prShow(name, mode, txt, prevTxt, label = "REKORD", rk = null) {
+  if (isV2()) return pr3Show(name, mode, txt, prevTxt, label, rk);
   const tier = Math.max(2, typeof rankState === "function" && S.allWo && S.daysFull ? rankState().tier : 2);
   celebrateShow({ trophy: trophySVG(tier, { sym: PR_SYM[mode] || "star", label, gem: getComputedStyle(document.documentElement).getPropertyValue("--accent-base").trim() || "#ffc400" }), color: "var(--accent)",
     title: "Neuer Rekord!", sub: `<b style="color:var(--text);font-size:16px">${esc(name)}</b><br>${esc(txt)}${prevTxt ? `<br><span style="opacity:.75">vorher: ${esc(prevTxt)}</span>` : ""}`, action: "ruclose", btn: "Weiter so!" });
@@ -12634,7 +12946,14 @@ function setTab(t) {
   if (t === "todo") renderTodo();
   if (t === "perf") loadPerf();
   window.scrollTo(0, 0);
+  if (document.documentElement.classList.contains("d3") && S._d3last !== t) { S._d3last = t; d3Fly(t); }
 }
+// Version 2 (3D): Karten fliegen beim Reiterwechsel gestaffelt herein, der Tagesring dreht sich hinein
+function d3Fly(t) { const run = () => { const v = $("#view-" + t); if (!v) return; const H = innerHeight;
+    const els = [...v.querySelectorAll(".t3head, .t4, .t3card, .t3week, .card, .kpi, .task, .w3blk, .rec2, .exr-top, .rank-card, .todo, .tabs3, .switch")].filter(e => { if (e.parentElement.closest(".card, .t3card, .t4, .rank-card, .exr-top")) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.top < H && r.bottom > 0; }).slice(0, 16);
+    els.forEach((e, i) => { e.classList.remove("d3fly"); void e.offsetWidth; e.style.setProperty("--d", (i * .045).toFixed(3) + "s"); e.classList.add("d3fly"); setTimeout(() => e.classList.remove("d3fly"), 700 + i * 45); });
+    const ring = v.querySelector(".t4ring"); if (ring) { ring.classList.remove("d3clock"); void ring.offsetWidth; ring.classList.add("d3clock"); setTimeout(() => ring.classList.remove("d3clock"), 1000); } };
+  requestAnimationFrame(run); if (t === "perf") setTimeout(run, 160); }
 function renderAll() { renderStart(); renderCal(); renderTrain(); }
 // Wischen zwischen den Reitern (Start ↔ Überblick ↔ Training ↔ Leistung ↔ To-Do); die untere Leiste samt Tierwiese bleibt stehen
 const TAB_ORDER = ["start", "cal", "train", "perf", "todo"];
@@ -12836,7 +13155,9 @@ document.addEventListener("click", async e => {
   }
   else if (a === "calprev") keepScroll(() => changeMonth(-1));
   else if (a === "calnext") keepScroll(() => changeMonth(1));
-  else if (a === "calday") { S.calSel = el.dataset.day; keepScroll(renderCal); const ag = $("#gcAg"), t = ag?.querySelector(`[data-gcd="${S.calSel}"]`); if (ag && t) ag.scrollTop = t.offsetTop - ag.offsetTop - 4; }
+  else if (a === "dckt") { const b = el.closest(".dck"), o = !b.classList.contains("open"); b.classList.toggle("open", o); if (el.closest("#view-cal")) S.dckOpen = o; else if (!o) { S.wkSel = null; keepScroll(renderStart); } }
+  else if (a === "wkday") { S.wkSel = S.wkSel === el.dataset.day ? null : el.dataset.day; keepScroll(renderStart); }
+  else if (a === "calday") { S.dckOpen = true; S.calSel = el.dataset.day; keepScroll(renderCal); const ag = $("#gcAg"), t = ag?.querySelector(`[data-gcd="${S.calSel}"]`); if (ag && t) ag.scrollTop = t.offsetTop - ag.offsetTop - 4; }
   else if (a === "gcconnect") gcConnect();
   else if (a === "gccheck") gcCheck();
   else if (a === "gcnotif") { GC.appNotif = !GC.appNotif; gcSave(); if (GC.appNotif && "Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {}); el.classList.toggle("on", GC.appNotif); gcPlan(); }
