@@ -2949,7 +2949,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 #pr4.on .pr5-v b { animation: pr5in .55s cubic-bezier(.2,1.5,.4,1) .2s both; }
 @keyframes pr5in { from { transform: scale(.7); opacity: 0; } }
 .pr5-rk { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 18px; }
-.pr5-sym { position: relative !important; inset: auto !important; flex: none; width: 80px; height: 80px; display: grid; place-items: center; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+.pr5-sym { position: relative !important; inset: auto !important; flex: none; width: 80px; height: 80px; display: grid; place-items: center; }
 .pr5-sym.pop { animation: pr5pop .6s cubic-bezier(.2,1.55,.35,1); }
 .pr5-sym > .rks { position: relative !important; inset: auto !important; margin: 0 !important; }
 @keyframes pr5pop { 0% { transform: scale(.35) rotateY(160deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
@@ -2976,7 +2976,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 :root:is([data-theme=light], [data-theme=white]) .pr5-tn { color: color-mix(in srgb, var(--c) 62%, #000); }
 /* ===== Erfolg: Karte über der Leiste, springt auf, Leuchtrand läuft einmal herum ===== */
 .ach-pop { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 98px); z-index: 9998; width: min(360px, 92vw); display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 14px; border-radius: 24px; color: var(--text); overflow: hidden;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 86%, #fff 14%), var(--surface)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 50px -14px rgba(0,0,0,.75), 0 0 40px -12px var(--g);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 86%, #fff 14%), var(--surface)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 3px 0 0 var(--g), 0 20px 40px -14px rgba(0,0,0,.7);
   transform: translate(-50%, 30px) perspective(700px) rotateX(-55deg) scale(.7); transform-origin: 50% 100%; opacity: 0; transition: transform .6s cubic-bezier(.2,1.4,.35,1), opacity .25s; }
 .ach-pop.in { transform: translate(-50%, 0); opacity: 1; } .ach-pop.out { transform: translate(-50%, 16px) scale(.95); opacity: 0; transition: transform .4s, opacity .35s; }
 .ach-rim { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--ra, 0deg), transparent 0 60%, var(--g) 75%, #fff 80%, var(--g) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: achrim 2.2s linear .3s; pointer-events: none; }
@@ -2996,7 +2996,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .exr-kp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } .exr-kp div { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 4%, transparent); display: grid; } .exr-kp b { font-size: 20px; font-weight: 800; } .exr-kp span { font-size: 11.5px; color: var(--muted); }
 .exr-dist { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; height: 56px; margin-top: 14px; align-items: end; }
 .exr-dist i { position: relative; height: 100%; display: flex; align-items: flex-end; } .exr-dist em { display: block; width: 100%; border-radius: 5px 5px 3px 3px; background: color-mix(in srgb, var(--c) 30%, transparent); }
-.exr-dist i.on em { background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 50%, #000)); box-shadow: 0 0 10px -2px var(--c); } .exr-dist b { position: absolute; left: 0; right: 0; top: -2px; text-align: center; font-size: 10px; font-weight: 800; color: var(--text); }
+.exr-dist i.on em { background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 50%, #000)); } .exr-dist b { position: absolute; left: 0; right: 0; top: -2px; text-align: center; font-size: 10px; font-weight: 800; color: var(--text); }
 .exr-how { margin-top: 12px; font-size: 13px; } .exr-how summary { cursor: pointer; font-weight: 700; color: var(--accent); list-style: none; } .exr-how summary::-webkit-details-marker { display: none; } .exr-how p { color: var(--muted); line-height: 1.5; margin: 8px 0; } .exr-how p b { color: var(--text); }
 .exr-ex { display: grid; gap: 4px; } .exr-ex div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--text) 4%, transparent); } .exr-ex b { font-weight: 700; }
 .rec2.exr-row { grid-template-columns: 44px minmax(0, 1fr) auto !important; height: auto !important; min-height: 78px; padding: 10px 14px !important; align-items: center; } .exr-sym { flex: none; display: grid; place-items: center; width: 44px; }
@@ -3012,11 +3012,11 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 /* Alles wie Version 1, nur mit Tiefe: Flächen wie Tasten, beim Drücken geben sie nach, Inhalte fliegen beim Wechseln herein. */
 :root.d3 {
   --d3-top: rgba(255,255,255,.10); --d3-edge: rgba(0,0,0,.6); --d3-lip: rgba(0,0,0,.22);
-  --d3-drop: 0 16px 30px -12px rgba(0,0,0,.8), 0 4px 8px -2px rgba(0,0,0,.4);
+  --d3-drop: 0 10px 20px -12px rgba(0,0,0,.7), 0 2px 4px -1px rgba(0,0,0,.35);
   --d3-face: linear-gradient(var(--surface), var(--surface));
   --d3-face2: linear-gradient(color-mix(in srgb, var(--surface) 70%, var(--surface-2)), color-mix(in srgb, var(--surface) 70%, var(--surface-2)));
   --d3-well: inset 0 2px 6px rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,255,255,.07);
-  --d3-acc: linear-gradient(180deg, color-mix(in srgb, var(--accent) 74%, #fff 26%) 0%, var(--accent) 52%, color-mix(in srgb, var(--accent) 86%, #000 14%) 100%);
+  --d3-acc: linear-gradient(180deg, color-mix(in srgb, var(--accent) 90%, #fff 10%) 0%, var(--accent) 60%, color-mix(in srgb, var(--accent) 93%, #000 7%) 100%);
   --d3-accedge: color-mix(in srgb, var(--accent) 48%, #000);
   --d3-ink: var(--accent-ink, #111);
 }
@@ -3051,7 +3051,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 /* ---------- Tasten (klein) ---------- */
 :root.d3.ui3 :is(.chip, .btn:not(.primary), .icon-btn, .h3ic, .t3apps > button, .gbar button, .t3week .c, .cal .c:not(.empty), .yr3-m) {
   background: var(--d3-face2) !important; border: 1px solid color-mix(in srgb, var(--text) 7%, transparent) !important;
-  box-shadow: inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 7px 12px -6px rgba(0,0,0,.55) !important; }
+  box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), 0 5px 9px -6px rgba(0,0,0,.5) !important; }
 :root.d3.ui3 :is(.chip, .btn, .icon-btn, .h3ic, .t3apps > button, .gbar button, .t3week .c, .cal .c, .switch button, .tabs3 button, .mini):active {
   transform: translateY(2px); box-shadow: inset 0 1px 0 var(--d3-top), 0 1px 0 var(--d3-edge), 0 2px 4px -2px rgba(0,0,0,.5) !important; }
 :root.d3.ui3 .cal .c { border-radius: 11px !important; }
@@ -3060,14 +3060,14 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 /* ---------- Akzent-Tasten (ausgewählt / erledigt / Hauptknopf) ---------- */
 :root.d3.ui3 :is(.btn.primary, .chip.accent, .switch button.on, .tabs3 button.on, .cal .c.full, .t3week .c.full, .gbar button.on, .t3add .btn, .add-row .btn.primary) {
   background: var(--d3-acc) !important; color: var(--d3-ink) !important; border-color: transparent !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.12), 0 3px 0 var(--d3-accedge), 0 10px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.1), 0 2px 0 var(--d3-accedge), 0 5px 9px -6px rgba(0,0,0,.45) !important;
   text-shadow: 0 1px 0 rgba(255,255,255,.25); }
 :root.d3.ui3 :is(.cal .c.today, .t3week .c.today) { outline: 2px solid var(--accent); outline-offset: 1px; transform: translateY(-2px); }
 :root.d3.ui3 :is(.cal .c.part, .t3week .c.part) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 7px 12px -6px rgba(0,0,0,.55) !important; }
 
 /* ---------- Häkchen: Mulde → gefüllte Taste ---------- */
 :root.d3.ui3 .box-check { border: 0 !important; border-radius: 9px !important; background: color-mix(in srgb, var(--bg) 70%, transparent) !important; box-shadow: var(--d3-well) !important; }
-:root.d3.ui3 :is(.done, .check-row.on) .box-check { background: var(--d3-acc) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 var(--d3-accedge), 0 6px 12px -5px color-mix(in srgb, var(--accent) 70%, transparent) !important; color: var(--d3-ink); animation: d3pop .35s cubic-bezier(.2,1.6,.4,1); }
+:root.d3.ui3 :is(.done, .check-row.on) .box-check { background: var(--d3-acc) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 var(--d3-accedge) !important; color: var(--d3-ink); animation: d3pop .35s cubic-bezier(.2,1.6,.4,1); }
 @keyframes d3pop { 0% { transform: scale(.7); } 100% { transform: none; } }
 /* Eingabefelder als Mulde */
 :root.d3.ui3 .kg-in { background: transparent !important; box-shadow: none !important; }
@@ -3078,7 +3078,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 :root.d3.ui3 nav.bottom { background: var(--d3-face) !important; border: 1px solid color-mix(in srgb, var(--text) 8%, transparent) !important; border-radius: 26px !important; padding: 6px !important;
   box-shadow: inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 22px 40px -12px rgba(0,0,0,.8) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :root.d3.ui3 nav.bottom button { border-radius: 18px; }
-:root.d3.ui3 nav.bottom button.on { background: var(--d3-acc) !important; color: var(--d3-ink) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 var(--d3-accedge), 0 8px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent); transform: translateY(-2px); }
+:root.d3.ui3 nav.bottom button.on { background: var(--d3-acc) !important; color: var(--d3-ink) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 var(--d3-accedge); transform: translateY(-1px); }
 :root.d3.ui3 nav.bottom button.on * { color: inherit !important; stroke: currentColor; }
 :root.d3.ui3 nav.bottom button:active { transform: translateY(1px); }
 
@@ -3088,19 +3088,19 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 
 /* ---------- Schrift ---------- */
 :root.d3.ui3 .eyebrow { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace !important; color: var(--accent) !important; letter-spacing: .16em !important; }
-:root.d3.ui3 .eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 8px currentColor; }
+:root.d3.ui3 .eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; }
 :root.d3.ui3 :is(.top h1, .t3head h1, .h3today, .app > section > .top h1) { text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.35); }
 :root.d3[data-theme=light] :is(.top h1, .t3head h1, .h3today) { text-shadow: 0 1px 0 #fff, 0 6px 14px rgba(80,60,40,.18); }
 :root.d3.ui3 :is(.kpi b, .t4txt b, .exr-kp b) { text-shadow: 0 2px 0 rgba(0,0,0,.25); }
 
 /* ---------- Tagesring: wie ein eingelassenes Ziffernblatt ---------- */
-:root.d3.ui3 .t4ring { border-radius: 50%; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--surface) 80%, #fff 20%), var(--surface) 70%); box-shadow: inset 0 1px 0 var(--d3-top), 0 3px 0 var(--d3-edge), 0 10px 18px -6px rgba(0,0,0,.6); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 25%, transparent)); }
+:root.d3.ui3 .t4ring { border-radius: 50%; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--surface) 80%, #fff 20%), var(--surface) 70%); box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), 0 8px 14px -8px rgba(0,0,0,.55); }
 
 /* ---------- Rang in 3D: Zeichen schwebt und dreht sich leicht ---------- */
 :root.d3.ui3 .rk3-ringw { perspective: 700px; }
-:root.d3.ui3 .rk3-ringw .rks { animation: d3rk 7s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 16px 14px rgba(0,0,0,.6)) drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 18%, transparent)); }
-@keyframes d3rk { 0%, 100% { transform: rotateY(-16deg) rotateX(7deg) translateY(0); } 50% { transform: rotateY(16deg) rotateX(-5deg) translateY(-6px); } }
-:root.d3.ui3 .rk3-prc { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)); }
+:root.d3.ui3 .rk3-ringw .rks { animation: d3rk 7s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 10px 10px rgba(0,0,0,.5)); }
+@keyframes d3rk { 0%, 100% { transform: rotateY(-10deg) rotateX(4deg) translateY(0); } 50% { transform: rotateY(10deg) rotateX(-3deg) translateY(-3px); } }
+
 :root.d3.ui3 :is(.rank-ladder .rks, .exr-sym .rks, .exr-best .rks) { filter: drop-shadow(0 5px 5px rgba(0,0,0,.5)); }
 :root.d3.ui3 .exr-best .rks { animation: d3rk 8s ease-in-out infinite; }
 
@@ -3134,10 +3134,269 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .dck-r span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dck-r i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
 .dck-r i svg { width: 12px; height: 12px; } .dck-r.y i { background: var(--accent); color: var(--accent-ink, #111); } .dck-r.n i { background: rgba(255, 90, 90, .16); color: #ff6b6b; } .dck-r.n span { color: var(--muted); }
+.dck-n { grid-column: 1 / -1; display: grid; gap: 5px; margin-top: 4px; } .dck-n small { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 4px 2px 0; }
+.dck-n div { display: grid; gap: 2px; padding: 8px 10px; border-radius: 11px; background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 12.5px; } .dck-n b { font-size: 12px; } .dck-n span { color: var(--muted); white-space: pre-line; line-height: 1.4; }
 .dck-e { grid-column: 1 / -1; padding: 6px 4px; font-size: 12.5px; color: var(--muted); }
 .t3week .dck { margin: 10px -2px -2px; background: color-mix(in srgb, var(--text) 3%, transparent); border: 0; }
 .t3week .cal .c { cursor: pointer; font: inherit; color: inherit; } .t3week .cal .c.pick { outline: 2px solid var(--text); outline-offset: 1px; }
 :root.d3.ui3 #view-cal .dck { background: var(--d3-face) !important; border: 1px solid color-mix(in srgb, var(--text) 7%, transparent) !important; box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop) !important; border-radius: 22px; }
+
+/* ===== Übungs-Abzeichen (Sechseck-Schild) ===== */
+.exb { position: relative; display: inline-grid; width: var(--s); height: var(--s); flex: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); vertical-align: middle; }
+.exb svg { width: 100%; height: 100%; display: block; }
+.exb::after { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 4%, 89.8% 27%, 89.8% 73%, 50% 96%, 10.2% 73%, 10.2% 27%); background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.3) 50%, transparent 58%) 0 0 / 300% 100% no-repeat; animation: exbsh 6s ease-in-out infinite; animation-delay: var(--d, 0s); pointer-events: none; }
+@keyframes exbsh { 0%, 72% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+.exb.off::after { display: none; } .exb.off { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .exb::after { animation: none; } }
+/* ===== Bestwert-Karte: Stufen als kleine Fenster ===== */
+.pr6-track, .pr6-track * { box-sizing: border-box; }
+.pr6-track { position: relative; height: 108px; margin: 18px -20px 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 80%, transparent); mask: linear-gradient(90deg, #000 80%, transparent); }
+.pr6-m { position: absolute; left: 0; top: 12px; width: 76px; height: 84px; transform: translateX(var(--x, 400px)); transition: transform .6s cubic-bezier(.3,1,.3,1), filter .45s, opacity .45s; border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, var(--surface)); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--sc) 70%, transparent), 0 4px 10px -6px rgba(0,0,0,.6); display: grid; justify-items: center; align-content: center; gap: 2px; padding: 6px 4px; text-align: center; }
+.pr6-m b { font-size: 10.5px; font-weight: 800; line-height: 1.15; } .pr6-m span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.pr6-m.past { filter: grayscale(1) brightness(.7); transform: translateX(var(--x)) scale(.88); }
+.pr6-m.here { opacity: 0; }
+.pr6-main { position: absolute; left: 40px; top: 2px; width: 176px; height: 104px; z-index: 25; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 17%, transparent), transparent 75%), var(--surface); border: 1px solid color-mix(in srgb, var(--c) 40%, color-mix(in srgb, var(--text) 10%, transparent));
+  box-shadow: inset 3px 0 0 var(--c), 0 12px 24px -12px rgba(0,0,0,.75); transition: border-color .35s; }
+.pr6-mb { flex: none; display: grid; } .pr6-main.pr6pop .pr6-mb { animation: pr5pop .6s cubic-bezier(.2,1.55,.35,1); }
+.pr6-mt { display: grid; gap: 1px; min-width: 0; } .pr6-mt small { font-size: 10.5px; color: var(--muted); font-weight: 600; } .pr6-mt b { font-size: 15px; font-weight: 800; color: var(--c); line-height: 1.15; } .pr6-mt span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.pr6-up { position: absolute; right: 8px; top: -2px; font: 800 9.5px ui-monospace, Menlo, monospace; font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #111; background: var(--c); padding: 4px 7px; border-radius: 99px; opacity: 0; pointer-events: none; }
+.pr5-card.lvl .pr6-up { animation: pr5up .95s cubic-bezier(.2,1.4,.4,1); }
+.pr5-rest { margin-top: 8px; font-size: 12.5px; color: var(--muted); min-height: 1.2em; }
+.pr5-bar i { box-shadow: inset 0 1px 0 rgba(255,255,255,.3) !important; }
+:root:is([data-theme=light], [data-theme=white]) .pr6-mt b { color: color-mix(in srgb, var(--c) 62%, #000); }
+/* ===== Bestwerte: Farbrand + Stufentabelle ===== */
+.rec2.exr-row { background-image: linear-gradient(90deg, color-mix(in srgb, var(--c) 15%, transparent), transparent 55%) !important; box-shadow: inset 3px 0 0 var(--c) !important; cursor: pointer; }
+:root.d3.ui3 .rec2.exr-row { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 15%, transparent), transparent 55%), var(--surface) !important; box-shadow: inset 3px 0 0 var(--c), inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop) !important; }
+.exr-tab { display: none; margin: -4px 0 6px; padding: 8px; border-radius: 16px; background: color-mix(in srgb, var(--text) 4%, transparent); gap: 3px; }
+.exr-tab.open { display: grid; animation: dckin .25s ease-out; }
+.exr-tab > div { display: grid; grid-template-columns: 26px 1fr auto 18px; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 10px; font-size: 12.5px; }
+.exr-tab > div b { font-weight: 700; } .exr-tab > div span { color: var(--muted); font-variant-numeric: tabular-nums; } .exr-tab > div i { color: var(--accent); display: grid; } .exr-tab > div i svg { width: 14px; height: 14px; }
+.exr-tab > div.ok:not(.cur) { opacity: .5; } .exr-tab > div.cur { background: color-mix(in srgb, var(--c) 14%, transparent); }
+
+/* ===== Haupt-Rang: Strahlen in Rangfarbe gehen vom Zeichen aus und füllen die Karte leicht ===== */
+.rk3c.rank-card { isolation: isolate; position: relative; }
+.rk3c.rank-card::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(520px 420px at 82px 92px, color-mix(in srgb, var(--rc) 34%, transparent) 0%, color-mix(in srgb, var(--rc) 16%, transparent) 42%, color-mix(in srgb, var(--rc) 6%, transparent) 75%, transparent 100%); }
+@keyframes rk3rays { to { transform: rotate(360deg); } }
+
+
+/* ===== Übungs-Medaillon: Ring in Rangfarbe, Edelsteine = Stufe, Übungs-Figur in der Mitte, Lichtbögen laufen um ===== */
+.exm { position: relative; display: inline-grid; width: var(--s); height: var(--s); flex: none; vertical-align: middle; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.exm > .exm-fr, .exm > .exm-orb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.exm-in { position: absolute; inset: 13.6%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 32%, #303038, #121215 72%); box-shadow: inset 0 2px 5px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.08); }
+.exm.sm .exm-in { inset: 14%; }
+.exm-in .exm-fig { width: 100%; height: 100%; display: block; }
+.exm-gl { width: 60%; height: 60%; } .exm-q { color: var(--g); font-weight: 800; font-size: calc(var(--s) * .3); line-height: 1; }
+.exm .gdfig .gb { fill: #b4b4bd; } .exm .gdfig .mo { fill: #74747c; } .exm .gdfig .mp { fill: var(--g); filter: none; } .exm .gdfig .ms { fill: color-mix(in srgb, var(--g) 45%, #5a5a62); }
+.exm .gdfig .gbody path, .exm .gdfig .gbody ellipse, .exm .gdfig .gbody circle { stroke: #0b0b0c; stroke-width: 1; }
+.exm .gdfig text, .exm .gdinset, .exm .gdarrow, .exm .gdghost { display: none; }
+.exm-orb { animation: exmspin 9s linear infinite; animation-delay: var(--ph); }
+.exm-orb .o2 { transform-box: view-box; transform-origin: 50% 50%; animation: exmspin 5.5s linear infinite reverse; }
+@keyframes exmspin { to { transform: rotate(360deg); } }
+.exm.hi .exm-fr path { animation: exmgem 2.8s ease-in-out infinite; } .exm.hi .exm-fr path:nth-of-type(2n) { animation-delay: -1.4s; }
+@keyframes exmgem { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.exm.god .exm-fr { animation: exmgod 9s linear infinite; } @keyframes exmgod { 0%, 100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(35deg); } }
+.exm.off { opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .exm-orb, .exm-orb .o2, .exm.hi .exm-fr path, .exm.god .exm-fr { animation: none; } }
+
+/* ===== Bestwert-Karte: Laden, voll, Stufe hoch ===== */
+.pr5-sym { position: relative !important; perspective: 500px; width: 88px !important; height: 88px !important; }
+.pr5-sh { display: grid; transform-style: preserve-3d; }
+.pr5-sym.flip .pr5-sh { animation: pr5flip .62s cubic-bezier(.3,1.2,.4,1); }
+@keyframes pr5flip { 0% { transform: rotateY(0) scale(1); } 45% { transform: rotateY(90deg) scale(.9); } 55% { transform: rotateY(-90deg) scale(.9); } 100% { transform: rotateY(0) scale(1); } }
+.pr5-wave { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; pointer-events: none; }
+.pr5-card.lvl .pr5-wave { animation: pr5wave .7s cubic-bezier(.2,.7,.3,1); }
+@keyframes pr5wave { 0% { opacity: .9; transform: scale(.9); border-width: 4px; } 100% { opacity: 0; transform: scale(2.1); border-width: 1px; } }
+.pr5-card.lvl .pr5-bar i { animation: pr5white .45s ease-out; } @keyframes pr5white { 0% { filter: brightness(2.2) saturate(.3); } 100% { filter: none; } }
+.pr5-card.chg .pr5-bar i::after { animation-duration: .7s; }
+.pr5-card.lvl .pr5-steps i.cur { animation: pr5step .5s cubic-bezier(.2,1.6,.4,1); } @keyframes pr5step { 0% { transform: translateY(4px) scaleY(.7); } 100% { transform: translateY(-3px); } }
+.pr5-steps i.cur { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--sc) !important; }
+.pr5-nx .exm { opacity: .85; }
+
+/* ===== Übungs-Symbol (ohne Rahmen) ===== */
+.exs { position: relative; display: inline-grid; width: var(--s); height: var(--s); flex: none; vertical-align: middle; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.exs svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.exs.off { opacity: .8; }
+.exs.god svg { animation: exsgod 8s ease-in-out infinite; } @keyframes exsgod { 0%, 100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(40deg); } }
+#rkasc .exs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
+/* Bestwert-Karte: flüssig (nur transform/opacity), ohne Weichzeichner */
+#pr4.on { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,.6) !important; }
+.pr5-bar i { width: 100% !important; transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+.pr5-bar i::after { display: none !important; }
+.pr5-card { will-change: transform, opacity; }
+/* keine farbigen Seitenstreifen mehr */
+.rec2.exr-row, :root.d3.ui3 .rec2.exr-row { background-image: none !important; }
+.rec2.exr-row { box-shadow: none !important; } :root.d3.ui3 .rec2.exr-row { background: var(--surface) !important; box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop) !important; }
+.ach-pop { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 40px -14px rgba(0,0,0,.7) !important; }
+
+/* ===== Übungs-Element (Periodensystem-Kachel) ===== */
+.exe { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .24); overflow: hidden; vertical-align: middle;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 34%, #17171c) 0%, color-mix(in srgb, var(--c) 12%, #0f0f13) 100%); border: max(1px, calc(var(--s) * .03)) solid color-mix(in srgb, var(--c) 62%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.25), 0 2px 5px -1px rgba(0,0,0,.45); color: var(--l); }
+.exe-y { font-family: Poppins, Inter, sans-serif; font-weight: 800; font-size: calc(var(--s) * .44); letter-spacing: -.03em; line-height: 1; transform: translateY(4%); }
+.exe-n { position: absolute; left: 12%; top: 8%; font: 700 calc(var(--s) * .17)/1 ui-monospace, "SF Mono", Menlo, monospace; font-style: normal; opacity: .8; }
+.exe-i { position: absolute; right: 11%; top: 8%; font: 800 calc(var(--s) * .15)/1 ui-monospace, Menlo, monospace; font-style: normal; padding: 1px 3px; border-radius: 4px; background: color-mix(in srgb, var(--l) 22%, transparent); }
+.exe.sm .exe-y { font-size: calc(var(--s) * .5); transform: none; }
+.exe::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent); transform: translateX(-140%) skewX(-12deg); animation: exesh 7s ease-in-out infinite; pointer-events: none; will-change: transform; }
+@keyframes exesh { 0%, 78% { transform: translateX(-140%) skewX(-12deg); } 100% { transform: translateX(330%) skewX(-12deg); } }
+.exe.off { background: color-mix(in srgb, var(--text) 6%, transparent); border-style: dashed; } .exe.off::after { display: none; }
+.exe.god { background: radial-gradient(120% 90% at 20% 10%, #3b2a8f 0%, #141033 55%, #07061a 100%); border-color: #A9E8FF; }
+.exe.god::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #cfe9ff, transparent), radial-gradient(1.2px 1.2px at 80% 75%, #fff, transparent), radial-gradient(1px 1px at 35% 80%, #b9d6ff, transparent); opacity: .8; animation: exetw 3s ease-in-out infinite; }
+@keyframes exetw { 50% { opacity: .35; } }
+:root:is([data-theme=light], [data-theme=white]) .exe:not(.god) { background: linear-gradient(150deg, color-mix(in srgb, var(--c) 30%, #fff), color-mix(in srgb, var(--c) 12%, #fff)); color: color-mix(in srgb, var(--c) 55%, #000); }
+#rkasc .exe { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -4px 0 rgba(0,0,0,.25), 0 18px 30px -8px rgba(0,0,0,.6); }
+@media (prefers-reduced-motion: reduce) { .exe::after, .exe.god::before { animation: none; } }
+
+.exr-dist2 { margin-top: 14px; } .exr-dist2 small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.ed-b { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; height: 46px; align-items: end; border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.ed-b i { position: relative; height: 100%; display: flex; align-items: flex-end; } .ed-b em { display: block; width: 100%; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--text) 24%, transparent); }
+.ed-b b { position: absolute; left: 0; right: 0; top: -1px; text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); }
+.ed-l { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; margin-top: 4px; } .ed-l span { text-align: center; font: 600 9.5px ui-monospace, Menlo, monospace; color: var(--muted); }
+
+/* ===== Rekord-Tafel ===== */
+.pr7 { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; padding: 22px; background: rgba(0,0,0,0); transition: background .25s; -webkit-tap-highlight-color: transparent; }
+.pr7.on { background: rgba(0,0,0,.62); }
+.pr7-card { width: min(340px, 90vw); padding: 18px 18px 16px; border-radius: 26px; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 28px 60px -20px rgba(0,0,0,.8); transform: translateY(30px) scale(.95); opacity: 0; transition: transform .45s cubic-bezier(.2,1.2,.3,1), opacity .2s; will-change: transform, opacity; }
+.pr7.on .pr7-card { transform: none; opacity: 1; } .pr7.out .pr7-card { transform: translateY(16px) scale(.97); opacity: 0; transition: transform .25s, opacity .2s; }
+.pr7-hd { display: flex; align-items: center; gap: 12px; } .pr7-hd > div { display: grid; min-width: 0; }
+.pr7-hd small { font: 700 10.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .15em; text-transform: uppercase; color: #E8B64C; } .pr7-hd b { font-size: 18px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr7-cup { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(160deg, #3a2e12, #1c160a); border: 1px solid #6b5420; }
+.pr7-cup svg { width: 26px; height: 26px; fill: none; stroke: #F2C95C; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pr7-cup svg .f { fill: #F2C95C; fill-opacity: .25; stroke: none; }
+.pr7.on .pr7-cup { animation: pr7cup .7s cubic-bezier(.2,1.6,.4,1) .1s both; } @keyframes pr7cup { 0% { transform: scale(.3) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.pr7-board { margin-top: 14px; padding: 14px 12px 12px; border-radius: 16px; background: #0b0b0e; box-shadow: inset 0 2px 8px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05); display: grid; justify-items: center; gap: 8px; }
+.pr7-row { display: flex; gap: 3px; perspective: 300px; flex-wrap: nowrap; }
+.fc { position: relative; display: grid; place-items: center; min-width: calc(var(--fs, 25px) * .95); height: calc(var(--fs, 25px) * 1.6); padding: 0 2px; border-radius: 6px; background: linear-gradient(#26262c 0 49%, #000 49% 51%, #1e1e23 51% 100%); box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255,255,255,.08); }
+.fc.sp { min-width: calc(var(--fs, 25px) * .3); background: none; box-shadow: none; }
+.fc b { display: block; font: 800 var(--fs, 25px)/1 Poppins, Inter, sans-serif; color: #f6f2e8; font-variant-numeric: tabular-nums; transform-origin: 50% 50%; }
+.fc.f b { animation: fcflip .07s linear; } @keyframes fcflip { 0% { transform: rotateX(80deg); opacity: .4; } 100% { transform: none; opacity: 1; } }
+.pr7-card.set .fc:not(.sp) b { color: #F2C95C; transition: color .3s; }
+.pr7-prev { font-size: 12px; color: #8b8b94; }
+.pr7-rk { display: flex; align-items: center; gap: 12px; margin-top: 14px; } .pr7-tx { flex: 1; display: grid; min-width: 0; }
+.pr7-tx small { font-size: 10.5px; color: var(--muted); font-weight: 600; } .pr7-tn { font-size: 18px; font-weight: 800; color: var(--c); } .pr7-rest { font-size: 12px; color: var(--muted); min-height: 1.2em; }
+.pr7-nx { opacity: .6; flex: none; }
+.pr7-el { display: grid; } .pr7-el.pulse { animation: pr7pulse .5s cubic-bezier(.2,1.6,.4,1); } @keyframes pr7pulse { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.pr7-bar { position: relative; height: 10px; margin-top: 12px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); box-shadow: inset 0 1px 3px rgba(0,0,0,.4); overflow: hidden; }
+.pr7-bar i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #000), var(--c)); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+.pr7-card.lvl .pr7-bar i { animation: pr5white .45s ease-out; }
+.pr7-ok { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 15px; font: inherit; font-weight: 800; font-size: 15px; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.pr7-card.done .pr7-ok { background: #F2C95C; color: #1a1408; }
+:root:is([data-theme=light], [data-theme=white]) .pr7-tn { color: color-mix(in srgb, var(--c) 60%, #000); }
+
+/* ===== Übungs-Abzeichen (Plakette wie bei den Erfolgen) ===== */
+.exb2.achb { box-shadow: 0 2px 6px rgba(0,0,0,.4) !important; }
+.exb2 .achb-c svg { filter: none !important; }
+.exb2.achb { width: var(--s) !important; height: var(--s) !important; box-sizing: border-box; }
+.exb2 .achb-r, .exb2 .achb-c { min-height: 0; min-width: 0; height: 100%; box-sizing: border-box; }
+.exb2 .achb-c > svg { position: absolute; left: 19%; top: 19%; width: 62%; height: 62%; }
+.exb2.mus .achb-c svg.exb-mus { left: 0; top: 0; width: 100%; height: 100%; stroke: none; }
+.exb2 .exb-mus .mb path, .exb2 .exb-mus .mb ellipse { fill: #3c3c44; }
+.exb2 .exb-mus .mo { fill: #4a4a53; } .exb2 .exb-mus .ms { fill: color-mix(in srgb, var(--g) 38%, #3a3a40); } .exb2 .exb-mus .mp { fill: var(--g); }
+.exb2 .exb-mus path, .exb2 .exb-mus ellipse { stroke: #08080a; stroke-width: 1.2; } .exb2 .exb-mus .mf { display: none; } .exb2 .exb-mus title { display: none; }
+#rkasc .exb2 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.exb-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; } .exb-pick button { display: grid; justify-items: center; gap: 8px; padding: 12px 8px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.exb-pick button.on { border-color: var(--accent); } .exb-pv { display: flex; gap: 6px; } .exb-pick b { font-size: 13px; }
+
+/* ===== Bestwert-Karte (aus einem Guss) ===== */
+.pr8 { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; padding: 22px; background: rgba(0,0,0,0); transition: background .25s; -webkit-tap-highlight-color: transparent; }
+.pr8.on { background: rgba(0,0,0,.62); }
+.pr8-card { position: relative; width: min(330px, 88vw); padding: 26px 20px 16px; border-radius: 26px; text-align: center; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 28px 60px -20px rgba(0,0,0,.8); transform: translateY(26px) scale(.96); opacity: 0; transition: transform .45s cubic-bezier(.2,1.15,.3,1), opacity .2s; will-change: transform, opacity; overflow: hidden; }
+.pr8-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 150px; background: radial-gradient(70% 100% at 50% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 100%); pointer-events: none; }
+.pr8.on .pr8-card { transform: none; opacity: 1; } .pr8.out .pr8-card { transform: translateY(14px) scale(.97); opacity: 0; transition: transform .25s, opacity .2s; }
+.pr8-b { position: relative; display: grid; justify-items: center; }
+.pr8.on .pr8-b > * { animation: pr8in .6s cubic-bezier(.2,1.5,.4,1) .08s both; } @keyframes pr8in { 0% { transform: scale(.5) translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.pr8-b.pulse > * { animation: pr7pulse .5s cubic-bezier(.2,1.6,.4,1); }
+.pr8-ic { width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center; background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--accent); }
+.pr8-ic svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pr8-ic svg .f { fill: currentColor; fill-opacity: .2; stroke: none; }
+.pr8-k { position: relative; display: block; margin-top: 14px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pr8-n { position: relative; display: block; margin-top: 2px; font-size: 17px; font-weight: 700; }
+.pr8-v { position: relative; display: flex; justify-content: center; align-items: baseline; gap: 6px; margin-top: 6px; }
+.pr8-num { font-size: 40px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; } .pr8-num.p8 { animation: pr8pop .45s cubic-bezier(.2,1.6,.4,1); } @keyframes pr8pop { 40% { transform: scale(1.12); } }
+.pr8-u { font-size: 18px; font-weight: 700; color: var(--muted); }
+.pr8-p { position: relative; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.pr8-rk { position: relative; margin-top: 18px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); text-align: left; }
+.pr8-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .pr8-tn { font-size: 15px; font-weight: 800; color: var(--c); } .pr8-rest { font-size: 12px; color: var(--muted); text-align: right; }
+.pr8-bar { position: relative; height: 8px; margin-top: 9px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
+.pr8-bar i { position: absolute; inset: 0; border-radius: inherit; background: var(--c); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+.pr8-card.lvl .pr8-bar i { animation: pr5white .45s ease-out; }
+.pr8-ok { position: relative; width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 15px; font: inherit; font-weight: 700; font-size: 15px; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+:root:is([data-theme=light], [data-theme=white]) .pr8-tn { color: color-mix(in srgb, var(--c) 60%, #000); }
+
+/* ===== Bestwerte: Rang-Karten nur mit Schrift, jede Stufe mit eigenem, dezentem Kasten-Design ===== */
+.exq-top { padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); }
+.exq-hd { display: flex; align-items: center; gap: 14px; } .exq-sym { flex: none; width: 70px; display: grid; place-items: center; }
+.exq-un { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 22px; color: var(--muted); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.exq-hx { display: grid; min-width: 0; gap: 1px; } .exq-hx small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.exq-hx b { font-size: 26px; font-weight: 800; line-height: 1.15; } .exq-hx span { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exq-kp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 4%, transparent); }
+.exq-kp div { display: grid; gap: 1px; padding: 10px 12px; min-width: 0; } .exq-kp div + div { border-left: 1px solid color-mix(in srgb, var(--text) 7%, transparent); }
+.exq-kp b { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .exq-kp span { font-size: 11px; color: var(--muted); }
+.exq-ch { margin-top: 16px; } .exq-cht { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; } .exq-cht small { font-size: 12px; font-weight: 700; } .exq-cht span { font-size: 11.5px; color: var(--muted); }
+.exq-cols { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; }
+.exq-cols > div { display: grid; grid-template-rows: 14px 64px 16px; justify-items: center; gap: 4px; }
+.exq-cols b { font-size: 10.5px; font-weight: 700; color: var(--muted); } .exq-cols .top b { color: var(--c); }
+.exq-cols i { position: relative; width: 100%; height: 100%; border-radius: 6px; background: color-mix(in srgb, var(--text) 5%, transparent); overflow: hidden; display: flex; align-items: flex-end; }
+.exq-cols em { display: block; width: 100%; height: calc(var(--h) * 100%); border-radius: 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--text) 42%, transparent), color-mix(in srgb, var(--text) 22%, transparent)); transform-origin: 50% 100%; animation: exqgrow .7s cubic-bezier(.2,.9,.3,1) both; animation-delay: var(--dl); }
+.exq-cols .top em { background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 55%, #000)); }
+@keyframes exqgrow { from { transform: scaleY(0); } }
+.exq-cols span { font: 600 9.5px ui-monospace, Menlo, monospace; color: var(--muted); } .exq-cols .top span { color: var(--c); font-weight: 800; }
+.exq-list { display: grid; gap: 8px; }
+.exq { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; height: 76px; padding: 0 16px 3px; border-radius: 18px; overflow: hidden; cursor: pointer; isolation: isolate;
+  background: #16161a; border: 1px solid color-mix(in srgb, var(--c) 30%, rgba(255,255,255,.07)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); color: #f5f5f2; --muted: #a3a3ad; }
+/* Licht wie beim Haupt-Rang: Rangfarbe flutet weich von links in den Block – je höher, desto kräftiger */
+.exq::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: var(--k);
+  background: radial-gradient(130% 260% at 0% 50%, color-mix(in srgb, var(--c) 34%, transparent) 0%, color-mix(in srgb, var(--c) 16%, transparent) 42%, color-mix(in srgb, var(--c) 6%, transparent) 75%, transparent 100%); }
+.exq::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+.exq-m { display: grid; gap: 2px; min-width: 0; } .exq-n { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exq-r { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.exq-r em.god-text { color: transparent !important; }
+.exq-r em { flex: none; font-style: normal; font-size: 13px; font-weight: 800; letter-spacing: -.005em; color: #f5f5f2; }
+.exq-r span { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exq-v { display: grid; justify-items: end; gap: 2px; text-align: right; } .exq-v b { font-size: 15px; font-weight: 800; white-space: nowrap; } .exq-v span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.exq-bar { position: absolute; left: 16px; right: 16px; bottom: 9px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+.exq-bar i { display: block; height: 100%; background: var(--c); border-radius: inherit; box-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent); }
+.exq.t- { --c: #8a8a93; } .exq.t- .exq-bar { display: none; }
+/* Ab Legende: ein langsamer Lichtstreif zieht über den Block */
+.exq:is(.t8, .t9)::before { background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--c) 20%, transparent) 48%, rgba(255,255,255,.06) 50%, transparent 62%) -100% 0 / 220% 100% no-repeat; animation: exqsh 7s ease-in-out infinite; }
+.exq.t9::before { animation-duration: 5s; }
+@keyframes exqsh { 0%, 55% { background-position: 160% 0; } 100% { background-position: -100% 0; } }
+.exq.t10 { background: radial-gradient(140% 160% at 0% 0%, #2a1f6e 0%, #120e2e 55%, #0d0d14 100%); border-color: color-mix(in srgb, #A9E8FF 40%, transparent); }
+.exq.t10::after { opacity: .6; background: radial-gradient(120% 220% at 0% 50%, rgba(169,232,255,.22), transparent 70%); }
+.exq.t10::before { background: radial-gradient(1px 1px at 18% 30%, #fff, transparent), radial-gradient(1px 1px at 42% 72%, #cfe9ff, transparent), radial-gradient(1.3px 1.3px at 63% 22%, #fff, transparent), radial-gradient(1px 1px at 80% 64%, #b9d6ff, transparent), radial-gradient(1px 1px at 30% 55%, #fff, transparent), radial-gradient(1px 1px at 90% 30%, #fff, transparent); animation: exetw 3.5s ease-in-out infinite; }
+.exq.t10 .exq-bar i { background: linear-gradient(90deg, #A9E8FF, #C9A7FF); }
+.exq-hx b { color: var(--text) !important; } .exq-hx b.god-text { color: transparent !important; }
+:root.d3.ui3 .exq { box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop); }
+.exr-tab .rkg { width: 22px; height: 22px; color: var(--c); } .exr-tab > div:not(.ok) .rkg { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .exq-cols em, .exq.t9::before, .exq.t10::before { animation: none; } }
+
+/* Bestwert-Animation mit Rang-Block */
+.pr9 .pr8-card { overflow: visible; }
+.pr9-slot { position: relative; margin: 18px 0 6px; height: 76px; text-align: left; }
+.pr9-slot .exq { cursor: default; }
+.exq.big .exq-r em { font-size: 20px; } .exq.big .exq-m { gap: 0; } .exq.big .exq-v b { font-size: 14px; color: var(--muted); font-weight: 700; } .exq.big .exq-bar { height: 4px; }
+.exq.big .exq-bar i { transition: none; }
+.pr9-sh { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
+.pr9-sh > .exq { visibility: visible !important; }
+.exq.charge .exq-bar i { box-shadow: 0 0 12px var(--c), 0 0 2px #fff; }
+.exq.over { animation: exqover .5s cubic-bezier(.3,.6,.4,1) both; }
+.exq.over::before { background: linear-gradient(transparent, transparent), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 76' preserveAspectRatio='none'%3E%3Cpath d='M150 0 L140 22 L158 34 L132 52 L146 76 M140 22 L104 30 L80 18 M158 34 L196 44 L230 30 L262 52 M132 52 L92 60 L60 48' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round' opacity='.9'/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: exqcrack .5s steps(1) both; }
+@keyframes exqover { 0% { transform: none; } 20% { transform: translateX(-2px) scale(1.01); } 40% { transform: translateX(3px) scale(1.02); } 60% { transform: translateX(-3px) scale(1.025); } 80% { transform: translateX(2px) scale(1.03); filter: brightness(1.4); } 100% { transform: scale(1.04); filter: brightness(1.9); } }
+@keyframes exqcrack { 0% { opacity: 0; } 35% { opacity: .5; } 70% { opacity: 1; } }
+.pr9-slot.burst::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: 3; width: 30px; height: 30px; margin: -15px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff, var(--c) 40%, transparent 70%); animation: pr9flash .6s ease-out both; }
+@keyframes pr9flash { from { transform: scale(.3); opacity: 1; } to { transform: scale(14); opacity: 0; } }
+.exq.born { animation: exqborn .7s cubic-bezier(.2,.9,.3,1.2) both; }
+.exq.born::after { animation: exqbornl 1.4s ease-out both; }
+@keyframes exqborn { 0% { transform: scale(1.06); filter: brightness(2); box-shadow: 0 0 0 2px var(--c), 0 0 40px var(--c); } 100% { transform: none; filter: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent), 0 0 18px color-mix(in srgb, var(--c) 25%, transparent); } }
+@keyframes exqbornl { 0% { opacity: 1; filter: brightness(2.2); } 100% { opacity: var(--k); filter: none; } }
+.exq.settle { animation: exqset .5s ease both; } @keyframes exqset { from { filter: brightness(1.5); } }
+.pr9 .pr8-card.lvl .pr8-k { color: var(--c); }
+@media (prefers-reduced-motion: reduce) { .exq.over, .exq.born { animation: none; } }
+.exq-test { margin-top: 12px; padding: 10px 12px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--text) 18%, transparent); }
+.exq-test small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 7px; } .exq-test div { display: flex; flex-wrap: wrap; gap: 6px; }
+.exq-test button { padding: 7px 11px; border-radius: 10px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); border: 0; }
 </style>
 </head>
 <body>
@@ -3796,7 +4055,12 @@ function dayCheckHTML(dk, open) {
   const tk = todayKey(), d = fromKey(dk), tasks = tasksFor(d), done = S.days[dk]?.done || {}, n = tasks.filter(t => done[t.key]).length, fut = dk > tk;
   const X = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
   const list = fut ? `<div class="dck-e">Liegt in der Zukunft</div>` : tasks.length ? tasks.map(t => `<div class="dck-r ${done[t.key] ? "y" : "n"}"><i>${done[t.key] ? CHECK : X}</i><span>${esc(t.t)}</span></div>`).join("") : `<div class="dck-e">Keine Aufgaben an diesem Tag</div>`;
-  return `<div class="dck ${open ? "open" : ""}"><button class="dck-h" data-action="dckt"><b>${dk === tk ? "Heute" : fmtDate(d)}</b><span>${fut ? "Zukunft" : `${n} von ${tasks.length} erledigt`}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dck-b">${list}</div></div>`;
+  const wo = dk === S.trainDate && S.workout ? S.workout : (S.allWo || []).find(w => w.date === dk), notes = [];
+  if (wo?.extra?.note?.trim()) notes.push(["Training", wo.extra.note.trim()]);
+  (wo?.exercises || []).forEach(e => { if (e.note?.trim()) notes.push([e.name, e.note.trim()]); });
+  (S.notes || []).forEach(n => { try { if (n.updated && keyOf(new Date(n.updated)) === dk && (n.title || n.text)) notes.push([n.title || "Notiz", (n.text || "").trim()]); } catch {} });
+  const nt = !fut && notes.length ? `<div class="dck-n"><small>Notizen</small>${notes.slice(0, 6).map(([h, x]) => `<div><b>${esc(h)}</b><span>${esc(x.length > 140 ? x.slice(0, 140) + " …" : x)}</span></div>`).join("")}</div>` : "";
+  return `<div class="dck ${open ? "open" : ""}"><button class="dck-h" data-action="dckt"><b>${dk === tk ? "Heute" : fmtDate(d)}</b><span>${fut ? "Zukunft" : `${n} von ${tasks.length} erledigt`}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dck-b">${list}${nt}</div></div>`;
 }
 // Jahresüberblick: 12 kleine Monate nebeneinander, seitlich scrollbar – Tippen öffnet den Monat oben
 function yearHTML(y, curMo) {
@@ -4689,13 +4953,66 @@ function exrInfo(d, val) {
     rest = d.k === "pace" ? `noch ${Math.max(1, Math.round(diff))} s/km schneller` : d.k === "kg" ? `noch ${fmtN(Math.max(.5, Math.ceil(diff * 2) / 2), 1)} kg Max` : d.k === "bw" ? `noch ${fmtN(Math.max(1, diff * (bwNow() || 75)), 0)} kg Max` : d.k === "sec" ? `noch ${Math.max(1, Math.ceil(diff))} s` : d.k === "km" ? `noch ${fmtN(Math.max(.1, diff), 1)} km` : `noch ${Math.max(1, Math.ceil(diff))} Wdh.`; }
   return { t, nx, need, pct, rest, god: exrFmt(d, exrNeed(d, 10)) };
 }
+// Übungs-Symbol: passendes Zeichen zur Übung (ohne Rahmen), in der Farbe der Stufe – wie die Rang-Zeichen im Profil
+let EXB_N = 0;
+const EXI = { barbell: `<path class="f" d="M4 7h2.6v10H4zM17.4 7H20v10h-2.6z"/><path d="M1.5 12h21M4 7h2.6v10H4zM17.4 7H20v10h-2.6zM1.8 9.6v4.8M22.2 9.6v4.8"/>`,
+  press: `<path class="f" d="M6.5 15.5h11l1.5 5h-14z"/><path d="M2.5 6h19M5 4v4M19 4v4M8.5 6v5.5M15.5 6v5.5M6.5 15.5h11l1.5 5h-14zM8.5 11.5h7l2 4h-11z"/>`,
+  run: `<circle class="f" cx="15" cy="4.5" r="2.2"/><circle cx="15" cy="4.5" r="2.2"/><path d="M6 21l3.5-6.5 3 2.5v4.5M5 12.5l3.5-4.5 4.5 1 3 4 3.5 1.5M10.5 14.5l2.3-5.5"/>` };
+function exIcon(name) { const n = String(name || "").toLowerCase(); let g = ""; for (const [k, l] of Object.entries(LIB)) if (l.includes(name)) { g = k; break; } if (!g) for (const [k, l] of Object.entries(S.custom || {})) if ((l || []).includes(name)) { g = k; break; }
+  const R = [[/laufband|lauf|jogg|sprint/, "run"], [/rad|bike|ergometer|spinning/, "bike"], [/ruder(?!n)|rowing/, "waves"], [/stepper|crosstrainer|steigung|gehen/, "mountain"], [/seil/, "zap"], [/schwimm/, "waves"], [/kick|box/, "glove"],
+    [/klimmz|chin|latzug|pull.?up|muscle.?up|scapula|australian/, "pullup"], [/liegest|push.?up|dips/, "pushup"], [/plank|crunch|sit.?up|bauch|beinheben|ab wheel|twist|hollow|l-sit|v-sit|dragon|rotations|mountain climb/, "core"],
+    [/curl|bizeps|trizeps|french|skull|kickbacks$|pushdown|überkopf/, "arm"], [/kreuzheb|langhantel|kniebeug|squat|bankdr|bench|good morning|rumänisch|hip thrust|shrug/, "barbell"],
+    [/presse|maschine|hackenschmidt|pendulum|butterfly|reverse fly|latzug|rudern \(maschine\)|row/, "press"], [/bein|wade|ausfall|lunge|split|step-up|adduktor|abduktor|glute|po-|nordic/, "leg"],
+    [/handgelenk|unterarm|farmer|dead hang|reverse curls/, "kettle"], [/handstand|planche|lever|flag|skill/, "star"], [/kettlebell|swing/, "kettle"], [/burpee|box jump/, "flame"]];
+  for (const [re, ic] of R) if (re.test(n)) return ic;
+  return { "Brust": "barbell", "Schultern": "dumbbell", "Trizeps": "arm", "Rücken": "pullup", "Bizeps": "arm", "Hintere Schulter": "dumbbell", "Beine": "leg", "Bauch": "core", "Unterarme": "kettle", "Core": "core", "Ausdauer": "heart" }[g] || (/^Calisthenics/.test(g) ? "flame" : "dumbbell"); }
+// Übungs-Zeichen als „Element“ wie im Periodensystem: Kürzel der Übung (z. B. Bd = Bankdrücken), oben die Stufe 1–11,
+// einarmig/einbeinig als „Isotop“ (kleine 1). Jede Übung ist so auf einen Blick unterscheidbar – egal wie viele es gibt.
+const EXS_MAP = { "Bankdrücken": "Bd", "Klimmzüge": "Kz", "Kniebeugen": "Kb", "Kreuzheben": "Kh", "Latzug": "Lz", "Laufen": "Lf", "Laufband": "Lb", "Liegestütze": "Ls", "Dips": "Dp", "Plank": "Pl",
+  "Schrägbankdrücken": "Sb", "Kurzhantel-Bankdrücken": "Kd", "Butterfly": "Bu", "Brustpresse": "Bp", "Schulterdrücken": "Sd", "Kurzhantel-Schulterdrücken": "Ks", "Seitheben": "Sh", "Frontheben": "Fh", "Face Pulls": "Fp",
+  "Langhantelrudern": "Lr", "Kurzhantelrudern": "Kr", "Kabelrudern": "Kr", "Hammer Curls": "Hc", "Langhantel-Curls": "Lc", "Kurzhantel-Curls": "Kc", "Kabel-Curls": "Cc", "Trizepsdrücken am Kabel": "Td", "French Press": "Fr",
+  "Beinpresse": "Pr", "Beinstrecker": "Bs", "Beinbeuger": "Bb", "Wadenheben": "Wh", "Adduktoren-Maschine": "Ad", "Abduktoren-Maschine": "Ab", "Hip Thrust": "Ht", "Ausfallschritte": "Af", "Bulgarian Split Squats": "Bg",
+  "Crunches": "Cr", "Hängendes Beinheben": "Hb", "Handgelenk-Curls": "Hg", "Radfahren": "Rf", "Rudergerät": "Rg", "Seilspringen": "Ss", "Crosstrainer": "Ct", "Muscle-up": "Mu", "Handstand": "Hs", "Hyperextension": "Hy" };
+let EXS_ALL = null;
+function exSym(name) { const raw = String(name || ""), base = raw.replace(/\s*\((iso.?lateral|maschine)\)/ig, "").replace(/\s*(einarmig|einbeinig|einseitig)\b/ig, "").trim();
+  const iso = /iso.?lateral|einarmig|einbeinig|einseitig/i.test(raw);
+  if (!EXS_ALL) { EXS_ALL = {}; const used = new Set(Object.values(EXS_MAP)); const names = [...new Set([...Object.values(LIB).flat(), ...Object.values(S.custom || {}).flat()])];
+    for (const n of names) { const b = n.replace(/\s*\((iso.?lateral|maschine)\)/ig, "").replace(/\s*(einarmig|einbeinig|einseitig)\b/ig, "").trim(); if (EXS_MAP[b] || EXS_ALL[b]) continue;
+      const w = b.replace(/[()]/g, "").split(/[\s\-–\/]+/).filter(Boolean), L = s => s.toLowerCase(), cand = [];
+      if (w.length > 1) cand.push(w[0][0].toUpperCase() + L(w[1][0]), w[0][0].toUpperCase() + L(w[w.length - 1][0]));
+      const f = w[0]; for (let i = 1; i < f.length; i++) if (/[a-zäöüß]/i.test(f[i])) cand.push(f[0].toUpperCase() + L(f[i]));
+      let s = cand.find(c => !used.has(c)) || cand[0] || b.slice(0, 2); used.add(s); EXS_ALL[b] = s; } }
+  return { s: EXS_MAP[raw] || EXS_MAP[base] || EXS_ALL[raw] || EXS_ALL[base] || (base[0] || "?").toUpperCase() + (base[1] || "").toLowerCase(), iso }; }
+// Übungs-Abzeichen: dieselbe Plakette wie bei den Erfolgen (Metallrand in Rangfarbe), innen wahlweise
+//  „muskel“ – die Trainings-Figur mit den trainierten Muskeln in Rangfarbe (vorne oder hinten, je nach Übung)
+//  „symbol“ – ein Zeichen für die Art der Übung (Langhantel, Maschine, Klimmzug …)
+const EXM_C = {};
+function exGroupOf(name) { for (const [k, l] of Object.entries(LIB)) if (l.includes(name)) return k; for (const [k, l] of Object.entries(S.custom || {})) if ((l || []).includes(name)) return k; return ""; }
+function exMusSVG(name) { if (EXM_C[name] != null) return EXM_C[name]; let out = "";
+  try { const m = musOf(name, exGroupOf(name)), fk = new Set(MUS_F.map(x => x[0])), bk = new Set(MUS_B.map(x => x[0]));
+    const back = m.p.filter(k => bk.has(k) && !fk.has(k)).length > m.p.filter(k => fk.has(k) && !bk.has(k)).length;
+    const base = MUS_BASE.head + MUS_BASE.hands + MUS_BASE.knees + MUS_BASE.feet;
+    const legs = m.p.filter(k => /quad|ham|glute|calf|calv|adduct|abduct|hip/.test(k)).length > m.p.length / 2, vb = legs ? "8 112 104 112" : "4 6 112 112";
+    out = `<svg class="mus3 exb-mus" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${musFig(back ? MUS_B : MUS_F, base, m, 0, back ? MUS_FIB_B : MUS_FIB_F)}</svg>`; } catch { out = ""; }
+  return EXM_C[name] = out; }
+// Vorschau beider Varianten für die Einstellungen
+function exPrev(v) { const keep = curTheme().exb; try { localStorage.setItem("tracker-theme", JSON.stringify({ ...curTheme(), exb: v })); return [["Bankdrücken", 3], ["Klimmzüge", 5], ["Kniebeugen", 7]].map(([n, tt]) => exBadge(tt, 40, n)).join(""); } finally { localStorage.setItem("tracker-theme", JSON.stringify({ ...curTheme(), exb: keep })); } }
+function exBadge(t, sz = 40, name = "") { const on = t >= 0, k = Math.min(10, Math.max(0, t)), mode = curTheme().exb || "muskel";
+  const [lt, md, dk] = !on ? ["#55555e", "#3a3a42", "#26262c"] : k >= 10 ? ["#E9F7FF", "#8FA8FF", "#3A2A9A"] : k === 9 ? ["#F2E6FF", "#B983FF", "#5B2DBE"] : FR2_PAL[k];
+  const g = !on ? "#8a8a94" : k >= 10 ? "#A9E8FF" : FR3_LET[k];
+  let inner = "";
+  if (name && mode === "muskel") inner = exMusSVG(name);
+  if (!inner) { const ic = name ? (EXI[exIcon(name)] || ZAG[exIcon(name)]) : null; inner = `<svg viewBox="0 0 24 24" aria-hidden="true">${ic || (on ? `<g fill="currentColor" stroke="none">${RKS_GLYPH[k]}</g>` : `<text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" stroke="none" font-family="Poppins, sans-serif">?</text>`)}</svg>`; }
+  return `<span class="achb exb2 ${on ? "" : "off"} ${k >= 10 && on ? "god" : ""} ${inner.includes("exb-mus") ? "mus" : ""}" style="--s:${sz}px;--lt:${lt};--md:${md};--dk:${dk};--g:${g};color:${g}"><span class="achb-r"><span class="achb-c">${inner}</span></span></span>`; }
+// kurze Schwellen-Angabe pro Stufe (für Tabelle und Karten)
+const exrShort = (d, x) => d.k === "pace" ? fmtPace(x).replace(" /km", "").replace(" min/km", "") + " /km" : d.k === "km" ? `${fmtN(x, 1)} km` : d.k === "sec" ? fmtSec(x) : d.k === "reps" ? `${Math.ceil(x)} Wdh.` : d.k === "bw" ? `${Math.max(1, Math.round((x - 1) * 30))} Wdh.` : `${fmtN(x, 0)} kg`;
 const exrName = t => t < 0 ? "Unplatziert" : RANKS[t].n;
 const exrCol = t => t < 0 ? "#8a8a94" : t >= 10 ? "#A9E8FF" : RK_FX[t];
 // Rang einer Übung aus allen Trainings (inkl. heute)
 function exrBest(name, mode) { let best = 0, ex = null;
   for (const w of [...(S.allWo || []).filter(w => w.date !== S.trainDate), ...(S.workout ? [S.workout] : [])]) for (const e of w.exercises || []) if (e.name === name && exMode(e) === mode) { const v = prValue(e); if (v > best) { best = v; ex = e; } }
   if (!ex) return null; const d = exrDef(name, ex.group, mode, exWeighted(ex)); if (!d) return null; const val = exrVal(d, best); return { d, val, ...exrInfo(d, val) }; }
-function exrMini(name, mode, sz = 22) { const r = exrBest(name, mode); if (!r || r.t < 0) return ""; return `<span class="exr-mini" title="Übungsrang: ${exrName(r.t)}">${rkSym(r.t, sz)}</span>`; }
+function exrMini(name, mode, sz = 22) { const r = exrBest(name, mode); if (!r || r.t < 0) return ""; return `<span class="exr-mini" title="Übungsrang: ${exrName(r.t)}">${rkGl(r.t)}</span>`; }
 
 /* ---------- Rang mit Auf- und Abstieg ---------- */
 // Jeden Tag gibt es Rang-Punkte (RP) für deine Quote, dein Training und Bestleistungen.
@@ -5081,7 +5398,7 @@ function renderTrain() {
 function adminPrefsHTML() { const open1 = !!APP.cfg.v1Open;
   return `<h2>Admin</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 10px">Nur du als Admin siehst diesen Bereich.</p>
     <button class="btn block" data-rklab="1" style="margin-bottom:8px">Rang-Entwürfe ansehen</button>
-    <details class="ra-adm" style="margin-bottom:8px" ontoggle="this.open && raPrewarm([[0, true], ...RANKS.slice(1).map((_, i) => [i + 1, false])])"><summary class="btn block">Rang-Aufstieg testen</summary>${rkAscLab()}</details>
+    <details class="ra-adm" style="margin-bottom:8px" ontoggle="this.open && raPrewarm([[0, true], ...RANKS.slice(1).map((_, i) => [i + 1, false])])"><summary class="btn block">Animationen testen (Rang, Übungen, Erfolge)</summary>${rkAscLab()}</details>
     <button class="btn block" data-v2a="v1open">${open1 ? "Klassik wieder sperren" : "Klassik für alle freischalten"}</button>`; }
 function uiSwitchHTML(th) {
   const v = th.ui === "v1" ? "v1" : th.ui === "v3d" ? "v3d" : "v3", adm = !!APP.admin, open1 = !!APP.cfg.v1Open, can1 = adm || open1;
@@ -5163,6 +5480,7 @@ document.addEventListener("click", e => {
   else if (a === "pal") { setTheme(el.dataset.v === "eigen" && !th.palC ? { pal: "eigen", palC: { bg: "#111111", sf: "#1a1a1a", tx: "#f5f5f2" } } : { pal: el.dataset.v }); renderStart(); v2Reprefs(); }
   else if (a === "acc") { setTheme({ v2acc: el.dataset.v || null }); renderStart(); v2Reprefs(); }
   else if (a === "font") { setTheme({ font: el.dataset.v }); v2Reprefs(); }
+  else if (a === "exb") { setTheme({ exb: el.dataset.v }); v2Reprefs(); renderAll(); }
   else if (a === "wall") { if (el.dataset.v === "custom") { openWalls(); return; } setTheme({ wall: el.dataset.v, wallId: null }); v2Reprefs(); }
   else if (a === "glass") { setTheme({ glass2: th.glass2 === false }); if (el.dataset.back === "walls") openWalls(); else v2Reprefs(); }
   else if (a === "snd") { setTheme({ snd: th.snd === false }); v2Reprefs(); }
@@ -7034,7 +7352,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "steps") stepsOpen(); });
 
 // ---------- Neue Version verfügbar? → kleines Fenster statt Neuladen beim Scrollen ----------
-const APP_VER = "1797707866";
+const APP_VER = "1797730870";
 async function updCheck() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine || $("#upd3")) return;
   try { const t = await (await fetch(`./index.html?u=${Date.now()}`, { cache: "no-store" })).text(), m = t.match(/const APP_VER = "(\d+)"/);
@@ -7333,41 +7651,110 @@ const PR3_ICO = {
   reps: '<path d="M12 2.5c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>',
 };
 function pr3Show(name, mode, txt, prevTxt, label, rk) {
-  $("#pr4")?.remove(); clearTimeout(pr3Show._t);
-  const place = !!rk?.place, d = rk?.d, A = d ? (place ? { t: -1, pct: 0 } : exrInfo(d, rk.v0)) : null, B = d ? exrInfo(d, rk.v1) : null;
-  const segs = []; if (d) { if (A.t === B.t) segs.push({ t: A.t, p0: A.pct, p1: B.pct }); else { segs.push({ t: A.t, p0: A.pct, p1: 100 }); for (let x = A.t + 1; x < B.t; x++) segs.push({ t: x, p0: 0, p1: 100 }); segs.push({ t: B.t, p0: 0, p1: B.t >= 10 ? 100 : B.pct }); } }
-  const k = place ? "Erste Einheit · Einranken" : label === "TEMPO" ? "Neues bestes Tempo" : label === "STRECKE" ? "Neue Bestweite" : "Neuer Bestwert";
-  const sym = tt => tt >= 0 ? rkSym(tt, 76) : `<span class="pr5-q">?</span>`;
-  const w = document.createElement("div"); w.id = "pr4"; w.className = "pr5"; const t0 = segs[0]?.t ?? -1; w.style.setProperty("--c", exrCol(Math.max(0, t0)));
-  w.innerHTML = `<div class="pr5-card"><small class="pr5-k">${esc(k)}</small><b class="pr5-n">${esc(name)}</b>
-    <div class="pr5-v"><b>${esc(txt)}</b>${prevTxt ? `<span>vorher ${esc(prevTxt)}</span>` : ""}</div>
-    ${d ? `<div class="pr5-rk"><div class="pr5-sym">${sym(t0)}</div><div class="pr5-tx"><small>Übungsrang</small><b class="pr5-tn">${exrName(t0)}</b><span class="pr5-rest">&nbsp;</span></div><div class="pr5-up">Stufe hoch</div></div>
-    <div class="pr5-barw"><div class="pr5-bar"><i></i></div><span class="pr5-nx"></span></div>
-    <div class="pr5-steps">${RANKS.map((r, i) => `<i style="--h:${(28 + i * 7.2).toFixed(0)}%;--sc:${exrCol(i)}" title="${r.n}"></i>`).join("")}</div>` : ""}
-    <button class="pr5-ok" data-pr3="ok">Weiter</button></div>`;
+  $("#pr4")?.remove(); clearTimeout(pr3Show._t); prStop();
+  const place = !!rk?.place, d = rk?.d, A = d ? (place ? { t: -1, pct: 0 } : exrInfo(d, rk.v0)) : null, B = d ? exrInfo(d, rk.v1) : null, up = d && B.t > A.t;
+  const fn = /^Laufen/.test(name) ? "Laufen" : name, k = place ? "Erste Einheit" : label === "TEMPO" ? "Neues bestes Tempo" : label === "STRECKE" ? "Neue Bestweite" : "Neuer Bestwert";
+  // Aufstieg / Einstufung: wie beim Haupt-Rang (Ring lädt, Zeichen zerspringt, neues Zeichen) – nur mit dem Übungs-Symbol
+  const ascend = () => { const fin = exrInfo(d, rk.v1), n = RANKS[B.t].n, sz = s => Math.round(s * .8);
+    rkAsc(place ? -1 : A.t, B.t, { pct: place ? 0 : Math.max(.05, Math.min(.9, A.pct / 100)),
+      k: `${place ? "Einstufung" : "Übungsrang"} · ${esc(name)}`, s: place ? `Mit deiner ersten Einheit startest du in <b>${n}</b>.` : `${esc(txt)} – Aufstieg in <b>${n}</b>.`,
+      s2: fin.nx != null ? `Nächste Stufe: ${RANKS[fin.nx].n} ab ${exrShort(d, exrNeed(d, fin.nx))}` : "Höchste Stufe erreicht – GOD-LEVEL." }); };
+  if (up && place) { ascend(); return; }
+  // Bestwert-Karte: Wert zählt hoch, im Rang-Block lädt der Balken – bei Aufstieg zerreißt der Block und baut sich im neuen Rang neu auf
+  const t0 = d ? A.t : -1, w = document.createElement("div"); w.id = "pr4"; w.className = "pr8 pr9"; w.style.setProperty("--c", exrCol(Math.max(0, t0)));
+  const nm = String(txt).match(/^(\d+(?:[.,]\d+)?)(.*)$/), pm = String(prevTxt || "").match(/^(\d+(?:[.,]\d+)?)/), num = s => parseFloat(String(s).replace(",", "."));
+  const blk = (tt, info, pct) => exqHTML({ t: tt, rest: info.nx != null ? `${info.rest} bis ${RANKS[info.nx].n}` : "Höchste Stufe", v: tt >= 0 ? (info.nx != null ? Math.floor(pct) + " %" : "MAX") : null, pct, cls: "big" });
+  w.innerHTML = `<div class="pr8-card">
+    <small class="pr8-k">${esc(place ? "Erste Einheit" : k)}</small><b class="pr8-n">${esc(name)}</b>
+    <div class="pr8-v"><b class="pr8-num">${nm ? esc(nm[1]) : esc(txt)}</b>${nm ? `<span class="pr8-u">${esc(nm[2])}</span>` : ""}</div>${prevTxt ? `<div class="pr8-p">vorher ${esc(prevTxt)}</div>` : ""}
+    ${d ? `<div class="pr9-slot">${blk(t0, A, A.pct)}</div>` : ""}
+    <button class="pr8-ok" data-pr3="ok">Weiter</button></div>`;
   document.body.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("on")));
   if (navigator.vibrate) try { navigator.vibrate([25, 40, 50]); } catch {}
-  let alive = true; const close = () => { if (!w.isConnected) return; alive = false; w.classList.remove("on"); w.classList.add("out"); setTimeout(() => w.remove(), 330); };
+  let alive = true; const close = () => { if (!w.isConnected) return; alive = false; prStop(); w.classList.remove("on"); w.classList.add("out"); setTimeout(() => w.remove(), 300); };
   w.addEventListener("click", e => { if (e.target === w || e.target.closest("[data-pr3]")) close(); });
-  if (!d) { if (sndOn()) prChime(false); pr3Show._t = setTimeout(close, 4500); return; }
-  const bar = w.querySelector(".pr5-bar i"), steps = [...w.querySelectorAll(".pr5-steps i")], symEl = w.querySelector(".pr5-sym"), tn = w.querySelector(".pr5-tn"), nx = w.querySelector(".pr5-nx"), rest = w.querySelector(".pr5-rest"), card = w.querySelector(".pr5-card");
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const setTier = (tt, pop) => { w.style.setProperty("--c", exrCol(Math.max(0, tt))); tn.textContent = exrName(tt); tn.classList.toggle("god-text", tt >= 10);
-    steps.forEach((s, i) => { s.classList.toggle("on", i <= tt); s.classList.toggle("cur", i === tt); });
-    nx.innerHTML = tt < 10 ? `${rkSym(tt + 1, 26)}` : ""; if (pop) { symEl.innerHTML = sym(tt); symEl.classList.remove("pop"); void symEl.offsetWidth; symEl.classList.add("pop"); } };
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), card = w.querySelector(".pr8-card");
+  const count = () => new Promise(res => { const el = w.querySelector(".pr8-num"); if (!nm) { el.classList.add("p8"); return setTimeout(res, 350); }
+    const to = num(nm[1]), from = pm ? Math.min(num(pm[1]), to) : to * .7, dec = (nm[1].split(/[.,]/)[1] || "").length, dur = 850, t1 = performance.now(); let last = -1;
+    const step = now => { if (!alive) return res(); const p = Math.min(1, (now - t1) / dur), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e, s = v.toFixed(dec).replace(".", ",");
+      if (s !== el.textContent) { el.textContent = s; const q = Math.floor(p * 14); if (q !== last && sndOn()) { last = q; prClick(); } }
+      if (p < 1) requestAnimationFrame(step); else { el.textContent = nm[1]; el.classList.add("p8"); res(); } };
+    setTimeout(() => requestAnimationFrame(step), 300); });
   (async () => {
-    setTier(t0, false); bar.style.transition = "none"; bar.style.width = segs[0].p0 + "%"; await sleep(520);
-    for (let i = 0; i < segs.length && alive; i++) { const s = segs[i], last = i === segs.length - 1;
-      if (i > 0) { setTier(s.t, true); bar.style.transition = "none"; bar.style.width = "0%"; void bar.offsetWidth; }
-      const dur = last ? 1000 : place ? 420 : 750; bar.style.transition = `width ${dur}ms cubic-bezier(.4,.1,.2,1)`; bar.style.width = Math.max(2, s.p1) + "%";
-      await sleep(dur + 40); if (!alive) return;
-      if (!last) { card.classList.remove("lvl"); void card.offsetWidth; card.classList.add("lvl"); if (sndOn()) prTick(s.t + 1, place); await sleep(place ? 230 : 620); } }
-    if (!alive) return; const fin = exrInfo(d, rk.v1); rest.textContent = fin.nx != null ? `${fin.rest} bis ${RANKS[fin.nx].n}` : "Höchste Stufe erreicht";
-    if (place) w.querySelector(".pr5-k").textContent = `Eingerankt · ${exrName(B.t)}`;
-    card.classList.add("done"); if (sndOn()) prChime(B.t > A.t);
-    pr3Show._t = setTimeout(close, 3800);
+    await count(); if (!alive) return;
+    if (!d) { card.classList.add("done"); if (sndOn()) prChime(false); pr3Show._t = setTimeout(close, 4200); return; }
+    const slot = w.querySelector(".pr9-slot"); let ex = slot.querySelector(".exq");
+    const bar = () => slot.querySelector(".exq-bar > i"), pctEl = () => slot.querySelector(".exq-v b");
+    const fill = (p0, p1, ms) => new Promise(res => { const b = bar(), pe = pctEl(), t1 = performance.now();
+      const st = now => { if (!alive) return res(); const q = Math.min(1, (now - t1) / ms), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, v = p0 + (p1 - p0) * e;
+        if (b) b.style.width = v + "%"; if (pe && pe.textContent !== "MAX") pe.textContent = Math.floor(v) + " %"; q < 1 ? requestAnimationFrame(st) : res(); };
+      requestAnimationFrame(st); });
+    await sleep(220); if (!alive) return;
+    const to = up ? 100 : Math.max(2, B.pct), dur = up ? 1100 : 1000;
+    if (sndOn()) prCharge(dur / 1000, A.pct / 100, to / 100, Math.max(0, A.t));
+    ex.classList.add("charge"); await fill(A.pct, to, dur); if (!alive) return; ex.classList.remove("charge");
+    if (!up) { const fin = exrInfo(d, rk.v1); slot.innerHTML = blk(B.t, fin, B.pct); slot.querySelector(".exq").classList.add("settle");
+      card.classList.add("done"); if (sndOn()) prChime(false); pr3Show._t = setTimeout(close, 4200); return; }
+    // Überladen → Risse → Block zerreißt in Splitter → neuer Block setzt sich aus Splittern zusammen
+    ex.classList.add("over"); if (navigator.vibrate) try { navigator.vibrate(30); } catch {}
+    await sleep(520); if (!alive) return;
+    const W = ex.offsetWidth, H = ex.offsetHeight, C = 6, R = 3, pts = [];
+    for (let j = 0; j <= R; j++) for (let i = 0; i <= C; i++) { const ed = i === 0 || j === 0 || i === C || j === R;
+      pts.push([i / C * 100 + (ed && (j === 0 || j === R) && i % C ? 0 : ed ? 0 : (Math.random() - .5) * 11), j / R * 100 + (ed ? 0 : (Math.random() - .5) * 22)]); }
+    const P = (i, j) => pts[j * (C + 1) + i], polys = [];
+    for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) { const a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), e = P(i, j + 1), f = (i + j) % 2;
+      polys.push(f ? [a, b, c] : [a, b, e], f ? [a, c, e] : [b, c, e]); }
+    const shards = (html, cls) => polys.map(p => { const s = document.createElement("div"); s.className = "pr9-sh " + cls; s.innerHTML = html;
+      s.style.clipPath = `polygon(${p.map(q => q[0].toFixed(1) + "% " + q[1].toFixed(1) + "%").join(",")})`;
+      const cx = (p[0][0] + p[1][0] + p[2][0]) / 3, cy = (p[0][1] + p[1][1] + p[2][1]) / 3; s._v = [(cx - 50) / 50, (cy - 50) / 50]; slot.appendChild(s); return s; });
+    const oldHTML = ex.outerHTML.replace("over", ""), fin = exrInfo(d, rk.v1);
+    const o = shards(oldHTML, "old"); ex.style.visibility = "hidden"; slot.classList.add("burst"); if (sndOn()) prBreak(B.t);
+    o.forEach(s => { const [vx, vy] = s._v, dx = vx * W * (.35 + Math.random() * .45), dy = vy * H * 1.6 + (Math.random() - .3) * 60, r = (Math.random() - .5) * 140;
+      s.animate([{ transform: "none", opacity: 1, filter: "brightness(1.8)" }, { transform: `translate(${dx}px,${dy}px) rotate(${r}deg) scale(.7)`, opacity: 0, filter: "brightness(1)" }],
+        { duration: 620 + Math.random() * 260, easing: "cubic-bezier(.15,.7,.3,1)", fill: "forwards" }); });
+    await sleep(560); if (!alive) return;
+    slot.innerHTML = blk(B.t, fin, 0); ex = slot.querySelector(".exq"); ex.style.visibility = "hidden"; w.style.setProperty("--c", exrCol(B.t)); card.classList.toggle("god", B.t >= 10);
+    const n2 = shards(ex.outerHTML.replace('style="', 'style="visibility:visible;'), "new");
+    n2.forEach((s, i) => { const [vx, vy] = s._v, dx = vx * W * (.5 + Math.random() * .5), dy = vy * H * 2 + (Math.random() - .5) * 80, r = (Math.random() - .5) * 160;
+      s.animate([{ transform: `translate(${dx}px,${dy}px) rotate(${r}deg) scale(.6)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 560, delay: 60 + Math.random() * 300, easing: "cubic-bezier(.2,.9,.25,1.15)", fill: "forwards" }); });
+    await sleep(980); if (!alive) return;
+    slot.querySelectorAll(".pr9-sh").forEach(s => s.remove()); ex.style.visibility = ""; ex.classList.add("born"); slot.classList.remove("burst"); card.classList.add("lvl");
+    if (sndOn()) prFull(B.t); if (navigator.vibrate) try { navigator.vibrate([20, 30, 60]); } catch {}
+    await fill(0, fin.nx != null ? B.pct : 100, 700); if (!alive) return;
+    await sleep(650); if (!alive) return;
+    alive = false; w.classList.remove("on"); w.classList.add("out"); setTimeout(() => w.remove(), 250); setTimeout(ascend, 160);
   })();
 }
+// Zerreißen: kurzer Knall mit Rauschen
+function prBreak(tier) { const a = audio(); if (!a) return; const t = a.currentTime + .01, len = a.sampleRate * .5 | 0, buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const n = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain(); n.buffer = buf; hp.type = "highpass"; hp.frequency.value = 1400; g.gain.value = .32; n.connect(hp).connect(g).connect(a.destination); n.start(t); PR_SRC.push(n);
+  const o = a.createOscillator(), og = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .3);
+  og.gain.setValueAtTime(.5, t); og.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(og).connect(a.destination); o.start(t); o.stop(t + .4); PR_SRC.push(o); }
+// Klick einer Fallblatt-Anzeige
+function prClick() { const a = audio(); if (!a) return; const t = a.currentTime + .005, len = a.sampleRate * .025 | 0, b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = "bandpass"; f.frequency.value = 2400 + Math.random() * 900; f.Q.value = 1.2; g.gain.value = .22; s.connect(f).connect(g).connect(a.destination); s.start(t); }
+// Lade-Ton: weiches „Ziiip“, das mit dem Balken ansteigt (Web Audio – Musik aus anderen Apps läuft weiter)
+let PR_SRC = [];
+function prStop() { PR_SRC.forEach(s => { try { s.stop(); } catch {} }); PR_SRC = []; }
+function prCharge(dur, p0, p1, tier) { const a = audio(); if (!a) return; const t = a.currentTime + .01, base = 180 * Math.pow(2, tier / 12), f0 = base * (1 + p0 * 1.5), f1 = base * (1 + p1 * 1.5);
+  const o = a.createOscillator(), o2 = a.createOscillator(), bp = a.createBiquadFilter(), g = a.createGain(); o.type = "sawtooth"; o2.type = "triangle";
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); o2.frequency.setValueAtTime(f0 * 2, t); o2.frequency.exponentialRampToValueAtTime(f1 * 2, t + dur);
+  bp.type = "bandpass"; bp.Q.value = 3; bp.frequency.setValueAtTime(f0 * 3, t); bp.frequency.exponentialRampToValueAtTime(f1 * 4, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.075, t + .06); g.gain.setValueAtTime(.075, t + dur - .08); g.gain.linearRampToValueAtTime(0, t + dur + .02);
+  o.connect(bp); o2.connect(bp); bp.connect(g).connect(a.destination); [o, o2].forEach(x => { x.start(t); x.stop(t + dur + .05); PR_SRC.push(x); });
+  // feines Rauschen dazu (Ladegeräusch)
+  const n = a.createBuffer(1, Math.ceil(a.sampleRate * (dur + .05)), a.sampleRate), dd = n.getChannelData(0); for (let i = 0; i < dd.length; i++) dd[i] = Math.random() * 2 - 1;
+  const ns = a.createBufferSource(), nf = a.createBiquadFilter(), ng = a.createGain(); ns.buffer = n; nf.type = "bandpass"; nf.Q.value = 6; nf.frequency.setValueAtTime(f0 * 6, t); nf.frequency.exponentialRampToValueAtTime(f1 * 8, t + dur);
+  ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(.035, t + .05); ng.gain.linearRampToValueAtTime(0, t + dur); ns.connect(nf).connect(ng).connect(a.destination); ns.start(t); PR_SRC.push(ns); }
+// Balken voll: dumpfer Schlag + heller Glanz-Ton, je Stufe etwas höher
+function prFull(tier) { const a = audio(); if (!a) return; const t = a.currentTime + .01, f = 523.25 * Math.pow(2, Math.min(10, tier) / 12 * 1.5);
+  const k = a.createOscillator(), kg = a.createGain(); k.type = "sine"; k.frequency.setValueAtTime(150, t); k.frequency.exponentialRampToValueAtTime(48, t + .25); kg.gain.setValueAtTime(.32, t); kg.gain.exponentialRampToValueAtTime(.0002, t + .4); k.connect(kg).connect(a.destination); k.start(t); k.stop(t + .45);
+  [[1, .16], [2, .06], [3, .025]].forEach(([m, v]) => { const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.0002, t + .9); o.connect(g).connect(a.destination); o.start(t); o.stop(t + 1); });
+  const n = a.createBuffer(1, a.sampleRate * .35 | 0, a.sampleRate), dd = n.getChannelData(0); for (let i = 0; i < dd.length; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dd.length, 3);
+  const ns = a.createBufferSource(), nf = a.createBiquadFilter(), ng = a.createGain(); ns.buffer = n; nf.type = "highpass"; nf.frequency.value = 2500; ng.gain.value = .07; ns.connect(nf).connect(ng).connect(a.destination); ns.start(t); }
 // Stufen-Ton: kurzer Klick, der mit jeder Stufe etwas höher klingt
 function prTick(tt, soft) { const a = audio(); if (!a) return; const t = a.currentTime + .01, f = 392 * Math.pow(2, Math.max(0, tt) / 12 * 2), o = a.createOscillator(), g = a.createGain(), o2 = a.createOscillator(), g2 = a.createGain();
   o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(soft ? .09 : .14, t + .006); g.gain.exponentialRampToValueAtTime(.0002, t + (soft ? .22 : .45)); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .5);
@@ -8582,15 +8969,15 @@ function rkAsc(from, to, opt = {}) {
       else out.push({ poly: [...c0, ...arc, ...c1.slice().reverse()], a: mid, inner: 0, cut: c0 }); }
     return out.map(p => ({ ...p, clip: `polygon(${p.poly.map(xy).join(",")})` })); };
   const PO = pieces(13 + (from + 1) * 7, 7 + (to % 2)), PN = pieces(29 + to * 11, god ? 9 : 8);
-  const oldS = place ? unr : rkSym(from, SZ), newS = rkSym(to, SZ), NO = PO.length, NN = PN.length;
+  const SYM = opt.sym || rkSym, oldS = place ? (opt.unr || unr) : SYM(from, SZ), newS = SYM(to, SZ), NO = PO.length, NN = PN.length;
   W.innerHTML = `<div class="ra-bg"></div><div class="ra-tint"></div>
     <div class="ra-emb"><div class="ra-glow"></div><svg class="ra-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2.2"/><circle class="ra-prc" cx="50" cy="50" r="47" fill="none" stroke="${oc}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - startPct)).toFixed(1)}" transform="rotate(-90 50 50)"/></svg>
       <div class="ra-l ra-old">${oldS}</div>${PO.map(p => `<div class="ra-l ra-op" style="clip-path:${p.clip}">${oldS}</div>`).join("")}
       ${PN.map(p => `<div class="ra-l ra-np" style="clip-path:${p.clip}">${newS}</div>`).join("")}<div class="ra-l ra-new">${newS}</div></div>
     <canvas class="ra-fx"></canvas><div class="ra-flash"></div><div class="ra-hint">Tippen</div>
-    <div class="ra-txt"><div class="ra-k">${place ? "Einstufung" : "Rangaufstieg"}</div><div class="ra-n ${god ? "god-text" : ""}">${r.n}</div>
-      <div class="ra-s">${place ? `Du wurdest in <b>${r.n}</b> eingestuft.` : `Herzlichen Glückwunsch zum Aufstieg in <b>${r.n}</b>.`}</div>
-      <div class="ra-s2">${god ? "Ganz oben angekommen. Jetzt heißt es: halten." : `Ab jetzt kostet dein Rang ${String(r.cost).replace(".", ",")} RP pro Tag.`}</div>
+    <div class="ra-txt"><div class="ra-k">${opt.k || (place ? "Einstufung" : "Rangaufstieg")}</div><div class="ra-n ${god ? "god-text" : ""}">${r.n}</div>
+      <div class="ra-s">${opt.s || (place ? `Du wurdest in <b>${r.n}</b> eingestuft.` : `Herzlichen Glückwunsch zum Aufstieg in <b>${r.n}</b>.`)}</div>
+      <div class="ra-s2">${opt.s2 || (god ? "Ganz oben angekommen. Jetzt heißt es: halten." : `Ab jetzt kostet dein Rang ${String(r.cost).replace(".", ",")} RP pro Tag.`)}</div>
       <button class="ra-btn" data-raclose="1">Weiter</button></div>`;
   document.body.appendChild(W);
   const $q = s => W.querySelector(s), $a = s => [...W.querySelectorAll(s)];
@@ -8710,6 +9097,7 @@ function rkAsc(from, to, opt = {}) {
 }
 function rkAscLab() { const st = rankState();
   return `<div class="rk-sec"><b>Rang-Aufstieg testen</b><small>Spielt die Aufstiegs-Animation mit Sound ab (Ton am Handy an). Tippe am Ende auf das Symbol für den Text.</small><button class="btn" data-action="achtest" style="margin-top:8px;width:100%">Erfolgs-Meldung testen</button>
+    <b style="display:block;margin-top:14px">Übungs-Animationen testen</b><small>Nur für dich – nichts wird gespeichert.</small><div class="ra-lab">${[["same", "Bestwert (gleiche Stufe)"], ["up", "Bestwert mit Aufstieg"], ["multi", "Mehrere Stufen auf einmal"], ["place", "Einranken (erste Einheit)"], ["run", "Lauf-Rekord (Tempo)"]].map(([k, n]) => `<button class="btn" data-action="exrtest" data-v="${k}">${n}</button>`).join("")}</div>
     <div class="ra-lab"><button class="btn" data-action="ratest" data-ft="-1:0">Einstufung → ${rkGl(0)} Bronze</button>${RANKS.slice(1).map((x, i) => `<button class="btn" data-action="ratest" data-ft="${i}:${i + 1}">${rkGl(i)} → ${rkGl(i + 1)} ${x.n}</button>`).join("")}</div></div>`; }
 
 /* ---------- Erfolge: Symbole statt Emojis, kleiner Rahmen in Rangfarben (eckig-rund) ---------- */
@@ -9035,8 +9423,51 @@ function achievements(all) {
   .sort((a, b) => { const ti = c => c.lvl ? (c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1) : -1; return (b.lvl > 0) - (a.lvl > 0) || (isV2() ? ti(b) - ti(a) : 0) || b.lvl - a.lvl || b.pct - a.pct; });
   return { cats, trainings, km, longest, prCount, unlocked: cats.reduce((a, c) => a + c.lvl, 0), total: cats.reduce((a, c) => a + c.goals.length, 0) };
 }
+function awardsHTML(a) {
+  let html = `<div class="kpis perf-card">
+      <div class="kpi"><b>${a.trainings}</b><span>Trainings</span></div>
+      <div class="kpi"><b>${a.longest}</b><span>längste Serie</span></div>
+      <div class="kpi"><b>${a.prCount}</b><span>Bestleistungen</span></div></div>
+    <h2>Meilensteine · ${a.unlocked}/${a.total}</h2><div class="note" style="margin:-4px 0 10px">Diese Pokale bleiben für immer – im Gegensatz zum Rang.</div>
+    <div class="tasks">${a.cats.map((c, ci) => {
+      const pct = c.pct * 100;
+      const ti = c.lvl ? (c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1) : -1;   // Index der erreichten Stufe in TIER
+      const col = c.lvl ? (isV2() ? RK_FX[ti] : TIER_COL[ti]) : "var(--muted)";
+      const god = ti === TIER.length - 1;
+      const sh = god ? "shine god-shine" : ti >= 8 ? "shine" : "";   // ab Legende schimmert der Hintergrund
+      return `<div class="card ach ${c.lvl ? "unl" : "lock"} ${god ? "god" : ""} ${sh}" style="--tc:${c.lvl ? col : "transparent"}">
+        <div class="ach-top">
+          ${isV2() ? `<div class="ach-ico ach3">${zAchBadge(c, ti)}</div>` : `<div class="ach-ico ${c.lvl ? "" : "off"} ${god ? "god ico-god" : ti >= 8 ? "ico-shine" : ""}" style="--tc:${c.lvl ? col : "var(--muted)"}">${achIco(c)}</div>`}
+          <div style="min-width:0;flex:1">
+            <div class="ach-n">${esc(c.n)}</div>
+            <div class="ach-l" style="color:${c.lvl ? col : "var(--muted)"}">${c.lvl ? (c.fmt ? `Stufe ${c.lvl}/${c.goals.length}` : `${rIco(RANKS[c.lvl - 1])} <span class="${TIER[c.lvl - 1] === "GOD-LEVEL" ? "god-text" : ""}">${TIER[c.lvl - 1]}</span> · Stufe ${c.lvl}/${c.goals.length}`) : "Noch keine Stufe"}</div>
+          </div>
+          <div class="ach-v">${c.fmt ? `<span style="font-size:15px" class="${c.v === 10 ? "god-text" : ""}">${c.fmt(c.v)}</span>` : `${fmtN(c.v, c.dec ? 1 : 0)}<small>${c.u}</small>`}</div>
+        </div>
+        <div class="ach-bar"><i class="${god ? "god-bar" : ""}" style="width:${pct}%;background:${isV2() && c.lvl ? (god ? "linear-gradient(90deg,#FFFFFF,#9FE9FF,#7A8CFF,#C9B5FF,#FFFFFF,#9FE9FF,#7A8CFF,#C9B5FF,#FFFFFF) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : `linear-gradient(90deg, ${fr3Mix(RK_FX[ti], "#000000", .3)}, ${RK_FX[ti]})`) : god ? "linear-gradient(90deg,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : "var(--accent)"}"></i></div>
+        <div class="ach-f"><span>${c.next ? `${c.fmt ? `Nächstes Ziel: <b class="${c.next === 10 ? "god-text" : ""}">${c.fmt(c.next)}</b> erreichen` : `Nächste Stufe: ${rIco(RANKS[c.lvl])} <b class="${TIER[c.lvl] === "GOD-LEVEL" ? "god-text" : ""}">${TIER[c.lvl]}</b> bei <span style="white-space:nowrap">${fmtN(c.next, 0) + c.u}</span>`}` : `<span class="god-text" style="font-weight:800">Alle Stufen geschafft – Respekt!</span>`}</span>
+          <span class="ach-dots">${c.goals.map((g, i) => { const t = c.fmt ? g : i; return `<i class="${i < c.lvl && t === TIER.length - 1 ? "god-dot" : ""}" style="background:${i < c.lvl ? TIER_COL[t] : "var(--surface-2)"}" title="${TIER[i]}: ${fmtN(g, 0)}${c.u}"></i>`; }).join("")}</span></div>
+        ${friendLine(c)}
+        <details class="ach-info"><summary><span class="i-btn">i</span> So steigst du auf</summary>
+          <div class="note" style="margin:6px 0 8px">${c.info || AINFO[c.icon] || ""}</div>
+          ${c.goals.map((g, i) => c.fmt
+            ? `<div class="rl ${i === c.lvl - 1 ? "on" : ""} ${RANKS[g].god ? "godrow" : ""}"><span>${rIco(RANKS[g])}</span><b>${RANKS[g].n}</b><small>einmal erreichen</small><small>${i < c.lvl ? "✓" : ""}</small></div>`
+            : `<div class="rl rl5 ${i === c.lvl - 1 ? "on" : ""} ${TIER[i] === "GOD-LEVEL" ? "godrow" : ""}"><span class="rl-emo">${rIco(RANKS[i])}</span><b>${TIER[i]}</b>
+            <small>ab ${fmtN(g, 0) + c.u}</small><small>${i < c.lvl ? "✓" : ""}</small></div>`).slice().reverse().join("")}
+        </details>
+      </div>`; }).join("")}</div>
+`;
+  return html;
+}
+// Ein Rang-Block (Bestwerte-Liste und Bestwert-Animation)
+function exqHTML(o) { const t = o.t ?? -2, cls = t >= 0 ? "t" + t : "t-";
+  return `<div class="exq ${cls} ${o.cls || ""}" style="--c:${exrCol(Math.max(0, t))};--k:${t >= 0 ? (.55 + t * .045).toFixed(2) : 0}" ${o.attr || ""}>
+      <div class="exq-m">${o.name != null ? `<b class="exq-n">${esc(o.name)}</b>` : ""}<div class="exq-r">${t > -2 ? `<em class="${t >= 10 ? "god-text" : ""}">${exrName(t)}</em>` : ""}<span class="exq-rest">${esc(o.rest || "")}</span></div></div>
+      <div class="exq-v">${o.v != null ? `<b>${esc(o.v)}</b>` : ""}${o.sub ? `<span>${esc(o.sub)}</span>` : ""}</div>
+      ${o.pct != null ? `<i class="exq-bar"><i style="width:${o.pct}%"></i></i>` : ""}</div>`; }
 function renderAwards(all, part) {
   const a = withFriendCats(achievements(all));
+  if (part === "awards") return awardsHTML(a);
   // Rekorde pro Übung
   const recs = {};
   for (const w of all) for (const e of w.exercises || []) {
@@ -9049,16 +9480,20 @@ function renderAwards(all, part) {
     .sort((x, y) => (y.t - x.t) || y.date.localeCompare(x.date));
   const unit = r => r.u ? r.u : r.mode === "weight" && r.kg ? `≈ ${fmtN(r.v, 0)} kg max` : r.mode === "time" ? "Zeit" : r.mode === "cardio" ? "Tempo" : "Wdh.";
   const prCount = all.reduce((a, w) => a + (w.prs || []).length, 0), top = rl.find(r => r.t >= 0), cnt = Array(11).fill(0); rl.forEach(r => { if (r.t >= 0) cnt[r.t]++; });
-  let html = `<div class="exr-top perf-card"><div class="exr-best">${top ? rkSym(top.t, 58) : `<span class="exr-none">?</span>`}<div><small>Bester Übungsrang</small><b style="color:${top ? exrCol(top.t) : "var(--muted)"}" class="${top?.t >= 10 ? "god-text" : ""}">${top ? exrName(top.t) : "Noch keiner"}</b><span>${top ? esc(top.name) : "Trag Übungen mit Gewicht ein"}</span></div></div>
-      <div class="exr-kp"><div><b>${rl.length}</b><span>Übungen mit Bestwert</span></div><div><b>${prCount}</b><span>neue Bestleistungen</span></div></div>
-      <div class="exr-dist">${RANKS.map((r, i) => `<i class="${cnt[i] ? "on" : ""}" style="--c:${exrCol(i)}" title="${r.n}: ${cnt[i]}"><em style="height:${cnt[i] ? 18 + Math.min(1, cnt[i] / Math.max(...cnt)) * 82 : 6}%"></em><b>${cnt[i] || ""}</b></i>`).join("")}</div>
-      <details class="exr-how"><summary>So funktionieren Übungs-Ränge</summary><p>Jede Übung hat eigene Stufen von <b>Bronze</b> bis <b>GOD-LEVEL</b>. Gezählt wird dein bester Satz als geschätztes Maximalgewicht (1 Wiederholung) – bei Klimmzügen und Dips im Verhältnis zu deinem Körpergewicht, sonst Wiederholungen, Zeit oder Tempo. Einbeinige und einarmige Maschinen (ISO-Lateral) haben eigene, niedrigere Grenzen.</p>
-        <div class="exr-ex">${[["Bankdrücken", "150 kg Max"], ["Kniebeugen", "190 kg Max"], ["Kreuzheben", "220 kg Max"], ["Beinstrecker", "140 kg Max"], ["Klimmzüge", "30 Wdh. / 2× Körpergewicht"], ["Laufen & Laufband", "3:25 /km"], ["Plank", "6 min"]].map(([n, v]) => `<div><span>${n}</span><b>${v}</b></div>`).join("")}</div><p class="muted">GOD-LEVEL ist bewusst ambitioniert – Platin bis Meister sind starke, realistische Ziele.</p></details></div>
+  const ranked = rl.filter(r => r.t >= 0), avg = ranked.length ? Math.round(ranked.reduce((a, r) => a + r.t, 0) / ranked.length) : -1, mx = Math.max(1, ...cnt);
+  const SH = ["B", "S", "G", "P", "D", "M", "GM", "C", "L", "My", "GOD"];
+  let html = `<div class="exq-top perf-card" style="--c:${top ? exrCol(top.t) : "var(--muted)"}">
+      <div class="exq-hd"><div class="exq-hx"><small>Bester Übungsrang</small><b class="${top?.t >= 10 ? "god-text" : ""}">${top ? exrName(top.t) : "Noch keiner"}</b><span>${top ? `${esc(top.name)} · ${esc(top.txt)}` : "Trag Übungen mit Gewicht ein"}</span></div></div>
+      <div class="exq-kp"><div><b>${rl.length}</b><span>Übungen</span></div><div><b class="${avg >= 10 ? "god-text" : ""}">${avg >= 0 ? RANKS[avg].n : "–"}</b><span>im Schnitt</span></div><div><b>${prCount}</b><span>Bestleistungen</span></div></div>
+      <div class="exq-ch"><div class="exq-cht"><small>Verteilung</small><span>${ranked.length} von ${rl.length} eingestuft</span></div>
+        <div class="exq-cols">${RANKS.map((r, i) => `<div class="${cnt[i] ? "on" : ""} ${top && i === top.t ? "top" : ""}" title="${r.n}: ${cnt[i]}"><b>${cnt[i] || ""}</b><i><em style="--h:${cnt[i] ? Math.max(.08, cnt[i] / mx) : 0};--dl:${(i * .04).toFixed(2)}s"></em></i><span>${SH[i]}</span></div>`).join("")}</div></div>
+      <details class="exr-how"><summary>So funktionieren Übungs-Ränge</summary><p>Jede Übung hat eigene Stufen von <b>Bronze</b> bis <b>GOD-LEVEL</b>. Gezählt wird dein bester Satz als geschätztes Maximalgewicht (1 Wiederholung) – bei Klimmzügen und Dips im Verhältnis zu deinem Körpergewicht, sonst Wiederholungen, Zeit oder Tempo. Einbeinige und einarmige Maschinen (ISO-Lateral) haben eigene, niedrigere Grenzen. Tippe eine Übung an, um alle Stufen zu sehen.</p>
+        <div class="exr-ex">${[["Bankdrücken", "150 kg Max"], ["Kniebeugen", "190 kg Max"], ["Kreuzheben", "220 kg Max"], ["Beinstrecker", "140 kg Max"], ["Klimmzüge", "30 Wdh."], ["Laufen & Laufband", "3:25 /km"], ["Plank", "6 min"]].map(([n, v]) => `<div><span>${n}</span><b>${v}</b></div>`).join("")}</div><p class="muted">GOD-LEVEL ist bewusst ambitioniert – Platin bis Meister sind starke, realistische Ziele.</p></details></div>
+    ${APP.admin ? `<div class="exq-test"><small>Animation testen (nur du)</small><div>${[["same", "Bestwert"], ["up", "Aufstieg"], ["multi", "2 Stufen"], ["place", "Einranken"], ["god", "GOD"]].map(([v, l]) => `<button data-action="exrtest" data-v="${v}">${l}</button>`).join("")}</div></div>` : ""}
     <div style="margin-top:12px"></div>`;
-  html += rl.length ? `<div class="recs">${rl.map(r => `<div class="rec2 exr-row" style="--c:${exrCol(r.t)}">
-      <span class="exr-sym">${r.t >= 0 ? rkSym(r.t, 40) : `<span class="exr-none">${r.t === -2 ? "★" : "?"}</span>`}</span>
-      <div class="rn">${esc(r.name)}${r.t > -2 ? `<div class="exr-l"><b class="${r.t >= 10 ? "god-text" : ""}">${exrName(r.t)}</b>${r.nx != null ? `<span>${esc(r.rest)} bis ${RANKS[r.nx].n}</span>` : `<span>Höchste Stufe erreicht</span>`}</div><div class="exr-bar"><i style="width:${r.pct}%"></i></div>` : ""}</div>
-      <div class="rv"><b>${esc(r.txt)}</b><span>${esc(unit(r))} · ${dShort(r.date)}</span></div>${recFriends(r)}</div>`).join("")}</div>`
+  const tab = r => !r.d ? "" : `<div class="exr-tab">${RANKS.map((x, i) => { const v = exrNeed(r.d, i), ok = i <= r.t; return `<div class="${ok ? "ok" : ""} ${i === r.t ? "cur" : ""}" style="--c:${exrCol(i)}">${rkGl(i)}<b class="${i >= 10 ? "god-text" : ""}">${x.n}</b><span>ab ${exrShort(r.d, v)}</span><i>${ok ? CHECK : ""}</i></div>`; }).join("")}</div>`;
+  const val = r => r.mode === "weight" && r.kg ? `≈ ${fmtN(r.v, 0)} kg Max` : r.u ? r.u : r.mode === "time" ? "Zeit" : r.mode === "cardio" ? "Tempo" : "Wdh.";
+  html += rl.length ? `<div class="recs exq-list">${rl.map(r => exqHTML({ name: r.name, t: r.t, rest: r.t > -2 ? (r.nx != null ? `${r.rest} bis ${RANKS[r.nx].n}` : "Höchste Stufe") : "Bestwert", v: r.txt, sub: `${val(r)} · ${dShort(r.date)}`, pct: r.t > -2 ? (r.nx != null ? r.pct : 100) : null, attr: r.d ? 'data-action="exrtab" role="button"' : "" }) + recFriends(r).replace(/^/, "") + tab(r)).join("")}</div>`
     : `<div class="card empty">Sobald du Übungen einträgst, erscheinen hier deine Bestwerte – jede Übung mit eigenem Rang.</div>`;
   return html;
 }
@@ -13156,6 +13591,14 @@ document.addEventListener("click", async e => {
   else if (a === "calprev") keepScroll(() => changeMonth(-1));
   else if (a === "calnext") keepScroll(() => changeMonth(1));
   else if (a === "dckt") { const b = el.closest(".dck"), o = !b.classList.contains("open"); b.classList.toggle("open", o); if (el.closest("#view-cal")) S.dckOpen = o; else if (!o) { S.wkSel = null; keepScroll(renderStart); } }
+  else if (a === "exrtest") { raUnlock(); closeSheet(); const v = el.dataset.v, kd = exrDef("Bankdrücken", "Brust", "weight", true);
+    setTimeout(() => { if (v === "same") pr3Show("Bankdrücken", "weight", "80 kg × 8", "", "REKORD", { d: kd, v0: 94, v1: 101 });
+      else if (v === "up") pr3Show("Bankdrücken", "weight", "82,5 kg × 8", "", "REKORD", { d: kd, v0: 96, v1: 104 });
+      else if (v === "multi") pr3Show("Klimmzüge", "weight", "14 Wdh.", "9 Wdh.", "REKORD", { d: exrDef("Klimmzüge", "Rücken", "weight", true), v0: 1.3, v1: 1.6 });
+      else if (v === "god") pr3Show("Bankdrücken", "weight", "130 kg × 6", "125 kg × 6", "REKORD", { d: kd, v0: 141, v1: 152 });
+      else if (v === "place") pr3Show("Beinstrecker einbeinig (ISO-Lateral)", "weight", "35 kg × 12", "", "PLATZ", { d: exrDef("Beinstrecker einbeinig (ISO-Lateral)", "Beine", "weight", true), v0: 0, v1: 49, place: true });
+      else pr3Show("Laufen – schnellstes Tempo", "pace", "5:12 /km auf 5 km", "5:31 /km", "TEMPO", { d: { k: "pace" }, v0: 5.52, v1: 5.2 }); }, 150); }
+  else if (a === "exrtab") { const n = el.nextElementSibling; if (n?.classList.contains("exr-tab")) { const o = !n.classList.contains("open"); document.querySelectorAll(".exr-tab.open").forEach(x => x.classList.remove("open")); n.classList.toggle("open", o); el.classList.toggle("open", o); } }
   else if (a === "wkday") { S.wkSel = S.wkSel === el.dataset.day ? null : el.dataset.day; keepScroll(renderStart); }
   else if (a === "calday") { S.dckOpen = true; S.calSel = el.dataset.day; keepScroll(renderCal); const ag = $("#gcAg"), t = ag?.querySelector(`[data-gcd="${S.calSel}"]`); if (ag && t) ag.scrollTop = t.offsetTop - ag.offsetTop - 4; }
   else if (a === "gcconnect") gcConnect();
