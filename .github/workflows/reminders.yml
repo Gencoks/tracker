@@ -1,9 +1,19 @@
 name: Erinnerungen senden
 
 on:
+  # Hauptauslöser: cron-job.org ruft alle 5 Minuten die GitHub-Schnittstelle auf (workflow_dispatch).
+  # Der GitHub-eigene Zeitplan unten ist nur Reserve – GitHub startet ihn oft Stunden zu spät.
+  workflow_dispatch:
   schedule:
-    - cron: "*/10 * * * *"   # alle 10 Minuten (GitHub kann ein paar Minuten später starten)
-  workflow_dispatch:          # zum Testen auch per Knopfdruck startbar
+    - cron: "*/30 * * * *"
+
+# Nie zwei Läufe gleichzeitig: der nächste wartet, bis der vorige fertig ist (zusätzlich zur Sperre im Skript)
+concurrency:
+  group: erinnerungen
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   send:
@@ -13,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install --no-save --no-audit --no-fund firebase-admin@12
       - run: node push/push/send-reminders.mjs
         env:

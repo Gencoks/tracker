@@ -1,5 +1,5 @@
 // Service Worker: macht die App installierbar, offline nutzbar und kümmert sich um Benachrichtigungen
-const CACHE = "tracker-v12";
+const CACHE = "tracker-v13";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./badge-96.png"];
 const PROJECT = "fir-8213f";
 
@@ -85,8 +85,27 @@ async function cardImage(p, cur, accent) {
   return "data:image/png;base64," + btoa(bin);
 }
 
+// ---------- Eine Sammelnachricht: alle offenen Punkte in einer Benachrichtigung ----------
+const label = it => (it.kind === "todo" ? "📝 " : it.kind === "steps" ? "👟 " : it.kind === "weight" ? "⚖️ " : "☐ ") + (it.t || "");
+async function showSummary(p) {
+  const all = p.items || [], n = all.length;
+  let accent = "#FFC400";
+  try { const { st } = await readState(); if (st.accent) accent = st.accent; } catch {}
+  let image = null;
+  try { image = all.length ? await cardImage(p, all[0], accent) : null; } catch (e) { image = null; }
+  const lines = all.slice(0, 6).map(label);
+  if (n > 6) lines.push(`… und ${n - 6} weitere`);
+  // gleicher tag pro Tag: eine neuere Sammelnachricht ersetzt die ältere, statt sich zu stapeln
+  await self.registration.showNotification(n === 1 ? "🐐 Noch 1 Punkt offen" : `🐐 Noch ${n} Punkte offen`, {
+    body: lines.join("\n"), tag: "summary-" + (p.date || todayKey()), renotify: true, badge: "./badge-96.png", ...(image ? { image } : {}),
+    data: { open: "", date: p.date, total: p.total },
+    actions: [{ action: "open", title: "Öffnen" }],
+  });
+}
+
 // ---------- Benachrichtigungen anzeigen: jeder offene Punkt einzeln, mit „✓ Erledigt“ ----------
 async function showItems(p) {
+  if (p.style === "one" && (p.items || []).length) return showSummary(p);
   const items = (p.items || []).slice(0, 8);
   let accent = "#FFC400";
   try { const { st } = await readState(); if (st.accent) accent = st.accent; } catch {}
@@ -191,17 +210,19 @@ async function backgroundReminder() {
   if (plan.date !== k) return;
   const fired = st.firedDate === k ? (st.fired || []) : [];
   const recent = t => toMin(t) <= nowMin && nowMin - toMin(t) <= 90;
-  const items = [], seen = new Set();
-  const add = arr => arr.forEach(it => { if (!seen.has(it.id)) { seen.add(it.id); items.push(it); } });
+  const genItems = [], items = [], seen = new Set();
+  const add = (arr, into) => arr.forEach(it => { if (!seen.has(it.id)) { seen.add(it.id); into.push(it); } });
   const gen = (plan.general || []).filter(recent).filter(t => !fired.includes("g" + t)).pop();
-  if (gen) add(plan.items || []);
+  if (gen) add(plan.items || [], genItems);
   (plan.general || []).filter(t => toMin(t) <= nowMin).forEach(t => fired.includes("g" + t) || fired.push("g" + t));
   for (const t of plan.tasks || []) {
     const id = "t" + t.key + t.time;
     if (fired.includes(id) || toMin(t.time) > nowMin) continue;
-    if (!t.done && recent(t.time)) add([t]);
+    if (!t.done && recent(t.time)) add([t], items);
     fired.push(id);
   }
-  if (items.length) await showItems({ date: plan.date, total: plan.total, items });
+  // erst merken, dann zeigen: so kommt nichts doppelt, falls Android den Hintergrundlauf abbricht
   await c.put("state", new Response(JSON.stringify({ ...st, firedDate: k, fired })));
+  if (genItems.length) await showItems({ date: plan.date, total: plan.total, items: genItems, style: plan.style || "one" });
+  if (items.length) await showItems({ date: plan.date, total: plan.total, items, style: "each" });
 }

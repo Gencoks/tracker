@@ -331,6 +331,16 @@
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-edge, var(--accent)); }
   .btn.block { width: 100%; }
   .muted { color: var(--muted); }
+  .pushtest-out:empty { display: none; }
+  .pushtest-out { margin-top: 10px; display: grid; gap: 6px; }
+  .pt-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: var(--muted); animation: ptIn .25s ease-out both; }
+  .pt-row i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 12px; background: var(--border); color: var(--text, #fff); }
+  .pt-row.ok i { background: var(--accent); color: var(--accent-ink); }
+  .pt-row.bad i { background: var(--danger, #e5484d); color: #fff; }
+  .pt-row.bad span { color: var(--text, inherit); }
+  .pt-row.wait i { animation: ptPulse 1.4s ease-in-out infinite; }
+  @keyframes ptIn { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes ptPulse { 50% { opacity: .4; } }
 
   /* Hero / Fortschritt */
   .hero { display: flex; align-items: center; gap: 18px; }
@@ -3607,6 +3617,7 @@ const db = initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabMa
 
 /* ===================== EINSTELLUNGEN ===================== */
 let REMIND_TIMES = ["19:30"];          // allgemeine Erinnerungen (in der App änderbar, mehrere möglich)
+let PUSH_STYLE = "one";                // allgemeine Erinnerung: "one" = eine Sammelnachricht, "each" = jeder Punkt einzeln mit „✓ Erledigt“
 const remindTxt = () => REMIND_TIMES.length ? REMIND_TIMES.join(", ") : "aus";
 const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
 
@@ -3816,6 +3827,8 @@ onAuthStateChanged(auth, async user => {
     await ensureFriendCode(ud);
     if (Array.isArray(ud.remindTimes)) REMIND_TIMES = ud.remindTimes;
     else if (ud.remindAt && /^\d\d:\d\d$/.test(ud.remindAt)) REMIND_TIMES = [ud.remindAt];
+    PUSH_STYLE = ud.pushStyle === "each" ? "each" : "one";
+    S.pushTest = ud.push?.test || null;
     // Gewicht-Aufgaben einmalig bei bestehender eigener Liste ergänzen
     if (S.taskCfg && !ud.weightAdded && !S.taskCfg.some(t => t.kind === "weight")) {
       S.taskCfg = [...DEFAULT_TASKS.filter(t => t.kind === "weight"), ...S.taskCfg];
@@ -3831,6 +3844,7 @@ onAuthStateChanged(auth, async user => {
   loadAllWo();
   applyPending();
   writePushCfg();
+  refreshPushToken();
   renderAll();
   loadWorkout(S.trainDate);
 });
@@ -13477,9 +13491,14 @@ function openSettings() {
         <div><b>${S.pushOn ? "✓ Push ist an" : "Push bei geschlossener App"}</b>
           <div class="muted" style="font-size:13px;margin-top:2px">${S.pushOn ? "Erinnerungen kommen auch, wenn die App zu ist." : VAPID_KEY ? "Erinnerungen auch, wenn die App ganz geschlossen ist." : "Noch nicht eingerichtet – siehe Anleitung im Chat."}</div></div>
         ${VAPID_KEY ? `<button class="btn ${S.pushOn ? "" : "primary"}" style="padding:8px 12px;flex:none" data-action="${S.pushOn ? "pushoff" : "pushon"}">${S.pushOn ? "Aus" : "Aktivieren"}</button>` : ""}
-      </div></div>
+      </div>
+      <button class="btn block" style="margin-top:12px" data-action="pushtest" ${S.pushTesting ? "disabled" : ""}>${S.pushTesting ? "Teste …" : "🔔 Test-Benachrichtigung senden"}</button>
+      <div id="pushTestOut" class="pushtest-out" aria-live="polite">${pushTestHtml()}</div></div>
     <h2 style="margin-top:16px">Allgemein</h2>
-    <p class="muted" style="margin:0 0 10px;font-size:14px">Zu diesen Uhrzeiten bekommst du jede offene Aufgabe als Benachrichtigung – mit „✓ Erledigt“ zum direkten Abhaken.</p>
+    <p class="muted" style="margin:0 0 10px;font-size:14px">Zu diesen Uhrzeiten bekommst du alles, was noch offen ist. Ist schon alles erledigt, kommt nichts.</p>
+    <div class="switch" style="margin-bottom:10px">
+      <button class="${PUSH_STYLE === "one" ? "on" : ""}" data-action="pushstyle" data-v="one">Eine Nachricht</button>
+      <button class="${PUSH_STYLE === "each" ? "on" : ""}" data-action="pushstyle" data-v="each">Einzeln mit ✓</button></div>
     <div class="tasks">${REMIND_TIMES.length ? REMIND_TIMES.map(t => `
       <div class="todo"><span class="tap" style="font-size:20px;font-weight:800">${t} Uhr</span>
         <button class="mini" data-action="delgen" data-v="${t}" title="Entfernen">${ICON.x}</button></div>`).join("")
@@ -13493,6 +13512,7 @@ function openSettings() {
         <button class="mini" data-action="taskbell" data-key="${t.key}">${ICON.bell.replace("<svg", '<svg width="17" height="17"')}</button></div>`).join("")}</div>` : ""}
     ${permHint()}`;
   showSheet(true);
+  watchPushTest();
 }
 async function saveGeneralTimes() {
   REMIND_TIMES = [...new Set(REMIND_TIMES)].sort();
@@ -13644,6 +13664,8 @@ document.addEventListener("click", async e => {
   else if (a === "delgen") { REMIND_TIMES = REMIND_TIMES.filter(x => x !== el.dataset.v); saveGeneralTimes(); }
   else if (a === "taskbell") openTaskBell(el.dataset.key);
   else if (a === "pushon") enablePush();
+  else if (a === "pushtest") runPushTest();
+  else if (a === "pushstyle") { PUSH_STYLE = el.dataset.v === "each" ? "each" : "one"; setDoc(userRef(), { pushStyle: PUSH_STYLE }, { merge: true }).catch(() => {}); saveReminderState(); openSettings(); }
   else if (a === "pushoff") disablePush();
   else if (a === "belladd") { const v = twVal("taskTime"); changeTaskReminds(el.dataset.key, l => [...l, v], `Erinnerung um ${v} Uhr hinzugefügt`); if ("Notification" in window && Notification.permission === "default") enableNotifications(); }
   else if (a === "bellrm") { const v = el.dataset.v; changeTaskReminds(el.dataset.key, l => l.filter(x => x !== v), `Erinnerung ${v} Uhr entfernt`); }
@@ -13892,7 +13914,7 @@ function reminderPlan() {
     date: k, total: tasksFor(appNow()).length, general: REMIND_TIMES, items: openItemsToday(),
     tasks: [...tasksFor(appNow()).flatMap(t => remindsOf(t).map(time => ({ id: "task-" + t.key, key: t.key, t: t.t, time, done: !!done[t.key], kind: t.kind === "weight" ? "weight" : "task" }))),
       ...S.todos.filter(t => !t.done && t.remind && (!t.due || t.due <= k)).map(t => ({ id: "todo-" + t.id, key: "todo" + t.id, todoId: t.id, t: t.text, time: t.remind, done: false, kind: "todo" }))],
-    pushOn: !!S.pushOn,
+    pushOn: !!S.pushOn, style: PUSH_STYLE,
   };
 }
 async function readState() {
@@ -13926,9 +13948,11 @@ async function checkReminder() {
   const fired = st.firedDate === plan.date ? (st.fired || []) : [];
   const due = dueNotifications(plan, fired, now.getHours() * 60 + now.getMinutes());
   if (!due.length) return;
-  const items = [], seen = new Set();
-  for (const n of due) { fired.push(n.id); for (const it of n.items) if (!seen.has(it.id)) { seen.add(it.id); items.push(it); } }
-  if (items.length) (swReg.active || navigator.serviceWorker.controller)?.postMessage({ type: "show", payload: { date: plan.date, total: plan.total, items } });
+  const gen = [], single = [], seen = new Set();
+  for (const n of due) { fired.push(n.id); for (const it of n.items) if (!seen.has(it.id)) { seen.add(it.id); (n.id[0] === "g" ? gen : single).push(it); } }
+  const sw = swReg.active || navigator.serviceWorker.controller;
+  if (gen.length) sw?.postMessage({ type: "show", payload: { date: plan.date, total: plan.total, items: gen, style: PUSH_STYLE } });
+  if (single.length) sw?.postMessage({ type: "show", payload: { date: plan.date, total: plan.total, items: single, style: "each" } });
   await c.put("state", new Response(JSON.stringify({ ...st, plan, firedDate: plan.date, fired })));
 }
 // Abhaken aus der Benachrichtigung, das der Service Worker nicht direkt speichern konnte, jetzt nachholen
@@ -13956,29 +13980,123 @@ function writePushCfg() {
     for (let d = 0; d < 7; d++) { const p = planFor(d); weekNames[d] = p.name; if (p.type === "rest") restDays.push(d); }
     const cfg = {
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
-      general: REMIND_TIMES, weekNames, restDays,
+      general: REMIND_TIMES, weekNames, restDays, style: PUSH_STYLE,
       tasks: (S.taskCfg || DEFAULT_TASKS).map(t => ({ key: t.key, t: t.t || "Training", days: t.days || null, remind: remindsOf(t)[0] || null, reminds: remindsOf(t), training: !!t.training, kind: t.kind || null })),
       todoRem: (S.todos || []).filter(t => !t.done && t.remind).slice(0, 40).map(t => ({ id: t.id, remind: t.remind, due: t.due || null })),
     };
     setDoc(userRef(), { push: { enabled: true, cfg } }, { merge: true }).catch(() => {});
   }, 800);
 }
+// Verständliche Fehlermeldungen für Push (Codes aus Firebase und vom Server)
+function pushErrText(code) {
+  const c = String(code || "");
+  if (c === "no-support") return "Dieser Browser kann keine Push-Nachrichten empfangen. Am Handy Chrome nehmen, am iPhone die App erst zum Home-Bildschirm hinzufügen.";
+  if (c === "denied" || c.includes("permission-blocked") || c.includes("permission-default")) return "Benachrichtigungen sind für diese Seite blockiert. Tippe links neben der Adresse auf das Schloss-Symbol → Berechtigungen → Benachrichtigungen erlauben. In der installierten App: Android-Einstellungen → Apps → Tracker → Benachrichtigungen.";
+  if (c === "no-sw") return "Der Hintergrund-Dienst der App (Service Worker) läuft nicht. Lade die Seite neu und versuche es nochmal.";
+  if (c === "offline" || c.includes("network") || c.includes("unavailable")) return "Keine Internetverbindung. Versuche es mit Netz nochmal.";
+  if (c.includes("token-subscribe-failed") || c.includes("token-update-failed")) return "Das Gerät konnte sich nicht bei Firebase Cloud Messaging anmelden. Meist ist in Firebase/Google Cloud die „Firebase Cloud Messaging API“ aus oder der Web-Push-Schlüssel passt nicht.";
+  if (c.includes("unsupported-browser")) return "Dieser Browser unterstützt Firebase-Push nicht (z. B. Firefox im privaten Modus oder ein In-App-Browser). Nimm Chrome oder Edge.";
+  if (c === "keine-geraete") return "Für dein Konto ist kein Gerät für Push gespeichert. Tippe oben auf „Aktivieren“.";
+  if (c.includes("registration-token-not-registered") || c.includes("invalid-registration-token")) return "Das gespeicherte Gerät ist abgelaufen und wurde entfernt. Öffne die App auf dem Gerät einmal neu, dann wird es automatisch neu angemeldet.";
+  if (c.includes("third-party-auth-error") || c.includes("mismatched-credential")) return "Firebase hat den Versand abgelehnt: Das Server-Konto passt nicht zum Projekt (GitHub-Secret prüfen).";
+  if (c.includes("quota") || c.includes("message-rate-exceeded")) return "Zu viele Nachrichten in kurzer Zeit. Später nochmal testen.";
+  if (c === "abgelaufen") return "Der Server hat die Test-Anfrage nicht rechtzeitig bearbeitet. Wahrscheinlich läuft der Zeitplan (cron-job.org) noch nicht.";
+  return "Unbekannter Fehler" + (c ? ` (${c})` : "") + ".";
+}
+// Push-Token dieses Geräts holen und im Konto speichern (höchstens 5 Geräte)
+async function getPushToken(ask) {
+  if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) throw { code: "no-support" };
+  if (Notification.permission === "denied") throw { code: "denied" };
+  if (Notification.permission !== "granted") { if (!ask || (await Notification.requestPermission()) !== "granted") throw { code: "denied" }; }
+  if (!navigator.onLine) throw { code: "offline" };
+  const { getMessaging, getToken, isSupported } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js");
+  if (!(await isSupported())) throw { code: "no-support" };
+  const reg = swReg || await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 6000))]);
+  if (!reg) throw { code: "no-sw" };
+  const token = await getToken(getMessaging(fbApp), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+  if (!token) throw { code: "token-subscribe-failed" };
+  const u = await getDoc(userRef()), old = u.data()?.push?.tokens || [];
+  if (!old.includes(token)) {
+    const prev = localStorage.getItem("tracker-pushtoken");   // altes Token dieses Geräts ersetzen statt doppelt zu behalten
+    const tokens = [...old.filter(t => t !== prev), token].slice(-5);
+    await updateDoc(userRef(), { "push.tokens": tokens });
+  }
+  try { localStorage.setItem("tracker-pushtoken", token); } catch {}
+  return token;
+}
+// Beim Start still erneuern: Tokens laufen ab oder ändern sich, sonst wäre Push irgendwann unbemerkt aus
+async function refreshPushToken() {
+  if (!S.uid || !VAPID_KEY || !S.pushOn || !("Notification" in window) || Notification.permission !== "granted") return;
+  try { await getPushToken(false); } catch (e) { console.warn("Push-Token:", e.code || e.message || e); }
+}
 async function enablePush() {
   if (!VAPID_KEY) { toast("Push ist noch nicht eingerichtet (Schlüssel fehlt)"); return; }
   try {
-    if (Notification.permission !== "granted" && (await Notification.requestPermission()) !== "granted") { toast("Benachrichtigungen wurden nicht erlaubt"); return; }
-    const { getMessaging, getToken, isSupported } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js");
-    if (!(await isSupported())) { toast("Push wird von diesem Browser nicht unterstützt"); return; }
-    const reg = swReg || await navigator.serviceWorker.ready;
-    const token = await getToken(getMessaging(fbApp), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
-    if (!token) throw new Error("kein Token");
-    const u = await getDoc(userRef());
-    const tokens = [...new Set([...(u.data()?.push?.tokens || []), token])].slice(-5);
-    await setDoc(userRef(), { push: { enabled: true, tokens } }, { merge: true });
+    await getPushToken(true);
+    await setDoc(userRef(), { push: { enabled: true } }, { merge: true });
     S.pushOn = true; writePushCfg(); saveReminderState();
     toast("Push ist an – auch bei geschlossener App 🔔");
     openSettings();
-  } catch (e) { toast("Push konnte nicht aktiviert werden: " + (e.code || e.message)); }
+  } catch (e) { toast("Push konnte nicht aktiviert werden: " + pushErrText(e.code || e.message)); if (!$("#sheet").classList.contains("hidden")) openSettings(); }
+}
+// ---------- Test-Knopf ----------
+// 1. zeigt sofort eine Nachricht auf diesem Gerät (prüft Erlaubnis und Service Worker),
+// 2. meldet das Gerät bei Firebase an, 3. bittet den Server um eine echte Push-Nachricht.
+function pushTestHtml() {
+  const t = S.pushTest, l = S.pushTestLocal;
+  const row = (ok, txt) => `<div class="pt-row ${ok === true ? "ok" : ok === false ? "bad" : "wait"}"><i>${ok === true ? "✓" : ok === false ? "!" : "…"}</i><span>${txt}</span></div>`;
+  let h = "";
+  if (l?.error) return row(false, esc(l.error));
+  if (l?.shown) h += row(true, "Anzeige auf diesem Gerät klappt.");
+  if (l?.token) h += row(true, "Gerät ist bei Firebase angemeldet.");
+  if (!t?.at) return h;
+  const ago = m => m < 1 ? "gerade eben" : m < 60 ? `vor ${m} Min.` : `vor ${Math.round(m / 60)} Std.`;
+  const age = Math.floor((Date.now() - t.at) / 60000);
+  if (!t.doneAt || t.result === "läuft") h += row(null, age >= 12
+    ? "Der Server hat noch nicht reagiert. Wahrscheinlich läuft der Zeitplan (cron-job.org) noch nicht – siehe Anleitung."
+    : `Server-Nachricht angefordert (${ago(age)}). Sie kommt beim nächsten Server-Lauf, meist innerhalb von 5 Minuten – auch bei geschlossener App.`);
+  else if (t.result === "ok") h += row(true, `Server-Nachricht an ${t.ok} Gerät${t.ok === 1 ? "" : "e"} geschickt (${ago(Math.floor((Date.now() - t.doneAt) / 60000))}).${t.fail ? ` ${t.fail} altes Gerät wurde aussortiert.` : ""}`);
+  else h += row(false, "Server: " + esc(pushErrText(t.result === "fehler" ? (t.errors || [])[0] : t.result)));
+  return h;
+}
+function pushTestPaint() { const o = $("#pushTestOut"); if (o) o.innerHTML = pushTestHtml(); }
+let pushTestPoll = null;
+async function runPushTest() {
+  if (S.pushTesting) return;
+  S.pushTesting = true; S.pushTestLocal = {}; openSettings();
+  try {
+    if (!VAPID_KEY) throw { code: "no-support" };
+    // Schritt 1: Erlaubnis + lokale Anzeige
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) throw { code: "no-support" };
+    if (Notification.permission === "default" && (await Notification.requestPermission()) !== "granted") throw { code: "denied" };
+    if (Notification.permission !== "granted") throw { code: "denied" };
+    const reg = swReg || await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 6000))]);
+    if (!reg) throw { code: "no-sw" };
+    await reg.showNotification("🐐 Test auf diesem Gerät", { body: "So sehen deine Erinnerungen aus. Die Server-Nachricht kommt gleich hinterher.", tag: "local-test", badge: "./badge-96.png", data: {} });
+    S.pushTestLocal.shown = true; pushTestPaint();
+    // Schritt 2: Gerät anmelden
+    await getPushToken(false);
+    S.pushTestLocal.token = true; pushTestPaint();
+    // Schritt 3: Server bitten (ersetzt eine alte Anfrage komplett)
+    const test = { at: Date.now(), pending: true };
+    await updateDoc(userRef(), { "push.test": test });
+    S.pushTest = test;
+  } catch (e) {
+    S.pushTestLocal = { error: pushErrText(e.code || e.message) };
+  }
+  S.pushTesting = false; openSettings();
+  watchPushTest();
+}
+// Ergebnis vom Server abholen, solange das Menü offen ist
+function watchPushTest() {
+  clearInterval(pushTestPoll);
+  if (!S.pushTest?.at || (S.pushTest.doneAt && S.pushTest.result !== "läuft")) return;
+  pushTestPoll = setInterval(async () => {
+    if (!$("#pushTestOut") || Date.now() - S.pushTest.at > 20 * 60000) { clearInterval(pushTestPoll); return; }
+    try { const u = await getDoc(userRef()); S.pushTest = u.data()?.push?.test || S.pushTest; } catch {}
+    pushTestPaint();
+    if (S.pushTest.doneAt && S.pushTest.result !== "läuft") clearInterval(pushTestPoll);
+  }, 15000);
 }
 async function disablePush() {
   S.pushOn = false;
