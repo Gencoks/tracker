@@ -24,7 +24,7 @@
     t = t || {};
     var mode = t.mode || "dark", accent = t.accent || "#FFC400", r = document.documentElement;
     // ===== Version 2 („Minimal“): eigene Paletten, Schrift, Wallpaper – alle Daten bleiben gleich =====
-    var V3 = t.ui !== "v1", V2 = V3, PAL2 = { graphit: ["dark", "#f5f5f2", "#111111"], papier: ["light", "#111111", "#f5f5f2"], rose: ["dark", "#ead7dd", "#0f0e10"], creme: ["light", "#E8532A", "#efe9df"], tiefsee: ["dark", "#5ad1ff", "#0a1220"], sand: ["light", "#29241f", "#eee8df"], salbei: ["dark", "#bcd6c3", "#0f1311"], nacht: ["dark", "#aab8ff", "#0b0d14"] };
+    var V3 = t.ui !== "v1", V2 = V3, PAL2 = { graphit: ["dark", "#f5f5f2", "#111111"], papier: ["light", "#111111", "#f5f5f2"], rose: ["dark", "#ead7dd", "#0f0e10"], creme: ["light", "#E8532A", "#efe9df"], tiefsee: ["dark", "#5ad1ff", "#0a1220"], sand: ["light", "#29241f", "#eee8df"], salbei: ["dark", "#bcd6c3", "#0f1311"], nacht: ["dark", "#aab8ff", "#0b0d14"], weiss: ["light", "#121215", "#f4f4f6"] };
     // Eigene Farbwelt: aus Hintergrund, Kästchen und Schrift die übrigen Töne ableiten
     window.__palC = function (r, pc) {
       function hx(c) { c = (c || "#000000").replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16) || 0; }); }
@@ -1478,6 +1478,7 @@
   :root[data-ui=v2][data-pal=salbei] { --bg: #0f1311; --surface: #171e1a; --surface-2: #202923; --border: #2b3530; --text: #e9f0ea; --muted: #88968d; }
   :root[data-ui=v2][data-pal=creme] { --bg: #efe9df; --surface: #fbf8f3; --surface-2: #e9e2d6; --border: #ddd3c4; --text: #1d1a17; --muted: #857a6c; }
   :root[data-ui=v2][data-pal=tiefsee] { --bg: #0a1220; --surface: #121d30; --surface-2: #1a2840; --border: #243450; --text: #ecf4ff; --muted: #8698b5; }
+  :root[data-ui=v2][data-pal=weiss] { --bg: #f4f4f6; --surface: #ffffff; --surface-2: #f0f0f3; --border: #e3e3e8; --text: #121215; --muted: #6b6b74; --shade: rgba(18,18,24,.28); }
   :root[data-ui=v2][data-pal=nacht] { --bg: #0b0d14; --surface: #141826; --surface-2: #1d2233; --border: #272d42; --text: #eef1f8; --muted: #8b92a9; }
   /* Schriften */
   :root[data-ui=v2] { --fb: Poppins, Inter, system-ui, sans-serif; --fh: var(--fb); --radius: 18px; }
@@ -3544,6 +3545,80 @@ html #pr4 .pr10.god .pr10-ok { color: #fff !important; background: linear-gradie
 .ach-r .rkg svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; } .ach-r .rkg svg .f { fill: currentColor; fill-opacity: .22; stroke: none; }
 .ach-r .rkg { color: color-mix(in srgb, var(--c) 80%, #fff); }
 </style>
+<style id="v4css">
+/* ================= Feinschliff (gilt für alle Farbwelten der aktuellen Oberfläche) =================
+   Einheitliche Knöpfe, weiche Übergänge, gut lesbare Zahlen. Nur Darstellung – an Daten und Funktionen ändert sich nichts. */
+:root.ui3 {
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: .14s; --t-med: .24s;
+  --focus: color-mix(in srgb, var(--accent) 75%, transparent);
+}
+:root.ui3 body { -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* Zahlen gleich breit, damit nichts springt, wenn sie sich ändern */
+:root.ui3 :is(.t4ring b, .kpi b, .num-in, nav.bottom .badge, .tw) { font-variant-numeric: tabular-nums; }
+
+/* Knöpfe: überall dasselbe Gefühl – kurz eindrücken, Farben gleiten */
+:root.ui3 :is(.btn, .chip, .mini, .icon-btn, .h3ic, .switch button, nav.bottom button, .t3note, .t3food, .t4todo, .box-check, .t3week .c) {
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-med) ease, border-color var(--t-med) ease, color var(--t-med) ease, box-shadow var(--t-med) ease, opacity var(--t-med) ease;
+}
+:root.ui3 :is(.btn, .chip, .mini, .icon-btn, .h3ic, .switch button, .t3note, .t3food, .t4todo, .t3week .c):active:not(:disabled) { transform: scale(.96); }
+:root.ui3 nav.bottom button:active { transform: scale(.9); }
+:root.ui3 .btn { min-height: 44px; font-weight: 600; letter-spacing: -.005em; }
+:root.ui3 .btn:disabled { opacity: .55; cursor: default; }
+:root.ui3 :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Aufgaben: leichter Druck beim Antippen */
+:root.ui3 .task { transition: transform var(--t-fast) var(--ease-out), background-color var(--t-med) ease, border-color var(--t-med) ease; }
+:root.ui3 .task:active:not(:has(input:focus)) { transform: scale(.985); }
+
+/* Blatt von unten: gleitet herein statt aufzuspringen, Hintergrund blendet weich ein */
+@keyframes v4sheetIn { from { transform: translateY(100%); } }
+@keyframes v4fade { from { opacity: 0; } }
+:root.ui3:not(.d3) .sheet:not(.hidden) { animation: v4sheetIn .34s var(--ease-out); }
+:root.ui3:not(.d3) .sheet-bg:not(.hidden) { animation: v4fade .24s ease; }
+/* Reiterwechsel über die Leiste: sanft einblenden (nur Deckkraft, damit nichts verrutscht) */
+:root.ui3:not(.d3) :is(#view-start, #view-cal, #view-train, #view-perf, #view-todo):not(.hidden) { animation: v4fade .22s ease; }
+@media (prefers-reduced-motion: reduce) {
+  :root.ui3 .sheet:not(.hidden), :root.ui3 .sheet-bg:not(.hidden), :root.ui3 :is(#view-start, #view-cal, #view-train, #view-perf, #view-todo):not(.hidden) { animation: none; }
+  :root.ui3 :is(.btn, .chip, .mini, .icon-btn, .h3ic, .switch button, nav.bottom button, .t3note, .t3food, .t4todo, .task, .t3week .c):active { transform: none; }
+}
+
+/* Schmale Handys: Gewichtsfeld etwas schmaler, damit der Aufgabentitel Platz hat */
+@media (max-width: 400px) {
+  :root.ui3 .task .num-in { width: 64px; min-width: 0; }
+}
+
+/* PC: ruhige Hover-Effekte und dezente Scrollleiste */
+@media (hover: hover) and (pointer: fine) {
+  :root.ui3 :is(.btn, .chip, .mini, .icon-btn, .h3ic, .switch button, .t3note, .t3food, .t4todo, .t3week .c):hover:not(:disabled):not(.on) { filter: brightness(1.06); }
+  :root.ui3[data-theme=light] :is(.btn, .chip, .mini, .icon-btn, .h3ic, .switch button, .t3note, .t3food, .t4todo, .t3week .c):hover:not(:disabled):not(.on) { filter: brightness(.97); }
+  :root.ui3 .task:hover { border-color: color-mix(in srgb, var(--text) 18%, transparent); }
+  :root.ui3 nav.bottom button:hover:not(.on) { color: var(--text); }
+  :root.ui3 { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 22%, transparent) transparent; }
+}
+/* Breite Bildschirme: etwas mehr Luft, Leiste und Blätter wachsen mit */
+@media (min-width: 1024px) {
+  :root.ui3 .app { max-width: 720px; padding-left: 24px; padding-right: 24px; }
+  :root.ui3 .sheet { max-width: 720px; }
+  :root.ui3[data-ui=v2] nav.bottom { max-width: 680px; }
+  :root.ui3 h1 { font-size: 36px; }
+}
+
+/* ================= Farbwelt „Weiß“ ================= */
+/* Klarer Hintergrund ohne Korn, weiße Karten mit weichem Schatten statt Rand */
+:root.ui3[data-pal=weiss] { --w-shadow: 0 1px 2px rgba(18, 18, 28, .05), 0 8px 24px -12px rgba(18, 18, 28, .14); --w-line: rgba(18, 18, 28, .07); }
+:root.ui3[data-pal=weiss]:is([data-wall=korn], [data-wall=fels], [data-wall=nebel]) body::before { background: var(--bg) !important; }
+:root.ui3[data-pal=weiss] #app :is(.t3card, .t3food, .card, .task, .todo, .kpi, .rec2, .switch, .t3note) {
+  background-color: var(--surface) !important; border-color: var(--w-line) !important; box-shadow: var(--w-shadow); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root.ui3[data-pal=weiss] #app :is(.t3card, .card, .task, .todo, .kpi, .rec2, .switch) :is(.card, .task, .todo, .kpi, .rec2, .switch, .t3note) { box-shadow: none; background-color: var(--surface-2) !important; }
+:root.ui3[data-pal=weiss] .t3note { border-style: solid !important; }
+:root.ui3[data-pal=weiss] .task.done { box-shadow: none; background-color: color-mix(in srgb, var(--surface) 70%, var(--bg)) !important; }
+:root.ui3[data-pal=weiss] nav.bottom { background: color-mix(in srgb, #fff 90%, transparent) !important; border-color: var(--w-line) !important; box-shadow: 0 10px 34px -10px rgba(18, 18, 28, .22) !important; }
+:root.ui3[data-pal=weiss] .sheet { background: #fff; border-color: var(--w-line); box-shadow: 0 -10px 40px -12px rgba(18, 18, 28, .18); }
+:root.ui3[data-pal=weiss] :is(.num-in, .text-in, input[type=text], input[type=number], textarea) { background-color: var(--surface-2); border-color: transparent; }
+:root.ui3[data-pal=weiss] :is(.num-in, .text-in, input[type=text], input[type=number], textarea):focus { background-color: #fff; border-color: var(--text); }
+:root.ui3[data-pal=weiss] h2::after { background: var(--w-line); }
+</style>
 </head>
 <body>
 
@@ -5505,7 +5580,7 @@ document.addEventListener("toggle", e => { if (e.target.classList?.contains("fr-
    Gleiche Daten, Aufgaben, Ränge und Einstellungen wie Version 1 – nur die Optik ist neu.
    Umschalten unter ⚙ Einstellungen → „App-Version“. */
 const isV2 = () => document.documentElement.dataset.ui === "v2";
-const V2_PALS = [["graphit", "Graphit", ["#111111", "#2a2a2a", "#f5f5f2"]], ["creme", "Creme & Orange", ["#efe9df", "#ffffff", "#E8532A"]], ["tiefsee", "Tiefsee", ["#0a1220", "#16243a", "#5ad1ff"]], ["papier", "Papier", ["#f5f5f2", "#d9d9d3", "#111111"]], ["rose", "Stein & Rosé", ["#0f0e10", "#3a3a3d", "#ead7dd"]],
+const V2_PALS = [["weiss", "Weiß", ["#f4f4f6", "#ffffff", "#121215"]], ["graphit", "Graphit", ["#111111", "#2a2a2a", "#f5f5f2"]],["creme", "Creme & Orange", ["#efe9df", "#ffffff", "#E8532A"]], ["tiefsee", "Tiefsee", ["#0a1220", "#16243a", "#5ad1ff"]], ["papier", "Papier", ["#f5f5f2", "#d9d9d3", "#111111"]], ["rose", "Stein & Rosé", ["#0f0e10", "#3a3a3d", "#ead7dd"]],
   ["sand", "Sand", ["#eee8df", "#c9bba6", "#29241f"]], ["salbei", "Salbei", ["#0f1311", "#2b3530", "#bcd6c3"]], ["nacht", "Mitternacht", ["#0b0d14", "#272d42", "#aab8ff"]]];
 const V2_FONTS = [["modern", "Modern", "Poppins", "Poppins"], ["klar", "Klar", "Inter", "Inter"], ["geo", "Geometrisch", "Montserrat", "Montserrat"],
   ["tech", "Technisch", "Space Grotesk", "'Space Grotesk'"], ["elegant", "Elegant", "Playfair Display", "'Playfair Display'"], ["mono", "Mono", "Space Mono", "'Space Mono'"]];
@@ -5986,7 +6061,7 @@ function v3Lock() {
 function v3TodayHTML() {
   const now = new Date(), k = todayKey(), tasks = tasksFor(appNow()), done = S.days[k]?.done || {}, cnt = tasks.filter(t => done[t.key]).length, left = tasks.length - cnt;
   const pct = tasks.length ? Math.round(cnt / tasks.length * 100) : 0, plan = planFor(appNow().getDay()), rk = S.allWo && S.daysFull ? RANKS[rankState().tier] : null;
-  const monday = addDays(now, -((appNow().getDay() + 6) % 7)), openTodos = todosForToday().filter(t => !t.done).length;
+  const monday = addDays(appNow(), -((appNow().getDay() + 6) % 7)), openTodos = todosForToday().filter(t => !t.done).length;   // appNow: zwischen 0 und 3 Uhr zählt noch der Vortag
   const week = [...Array(7)].map((_, i) => { const d = addDays(monday, i), dk = keyOf(d), inf = dayInfo(dk), fut = dk > k;
     const cls = [inf.complete ? "full" : inf.count > 0 ? "part" : "", fut ? "future" : "", dk === k ? "today sel" : ""].join(" ");
     const bar = !inf.complete && inf.count > 0 ? `<span class="bar"><i style="width:${(inf.count / inf.total) * 100}%"></i></span>` : "";
