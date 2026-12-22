@@ -580,22 +580,6 @@
   .rec { gap: 10px; padding-right: 14px; }
   .rec .medal { font-size: 22px; }
   .rec .rv { font-size: 14px; text-align: right; max-width: 45%; }
-  /* Bestleistung-Feier */
-  .pr-banner { position: fixed; z-index: 90; left: 50%; top: calc(14px + env(safe-area-inset-top)); width: min(420px, calc(100vw - 24px));
-    display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--accent); color: var(--accent-ink);
-    box-shadow: 0 14px 40px rgba(0,0,0,.35); transform: translate(-50%, -160%); animation: prIn .6s cubic-bezier(.2,1.4,.4,1) forwards; }
-  .pr-banner.out { animation: prOut .5s ease-in forwards; }
-  .pr-banner b { font-size: 17px; font-weight: 800; display: block; }
-  .pr-banner div div { font-size: 14px; font-weight: 600; margin-top: 2px; }
-  .pr-banner .trophy { font-size: 38px; animation: trophy 1s ease-in-out .5s 2; }
-  @keyframes prIn { to { transform: translate(-50%, 0); } }
-  @keyframes prOut { from { transform: translate(-50%, 0); } to { transform: translate(-50%, -160%); opacity: 0; } }
-  @keyframes trophy { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-14deg) scale(1.2); } 75% { transform: rotate(14deg) scale(1.2); } }
-  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 89; overflow: hidden; }
-  .confetti i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; opacity: 0;
-    animation-name: fall; animation-timing-function: cubic-bezier(.3,.6,.6,1); animation-fill-mode: forwards; }
-  @keyframes fall { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: .9; transform: translate(var(--dx), 105vh) rotate(var(--rot)); } }
-  @media (prefers-reduced-motion: reduce) { .confetti { display: none; } .pr-banner, .pr-banner .trophy { animation-duration: .01s; } }
   /* Übungen verschieben */
   #exList .ex { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .grip { font-size: 20px; cursor: grab; touch-action: none; color: var(--muted); }
@@ -1381,7 +1365,7 @@
   .ul-r.got { opacity: 1; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); } .ul-r b { display: block; font-size: 14px; margin-bottom: 2px; } .ul-r small { color: var(--muted); font-weight: 700; }
   /* Akku sparen */
   :root.pw-pause *, :root.pw-pause *::before, :root.pw-pause *::after { animation-play-state: paused !important; }
-  :root.pw-pause :is(#rankup, #rankup *, .pr-banner, .pr-banner *, .confetti i, .holding, #meadow > :not(.grass):not(.bush):not(.tall), #meadow > :not(.grass):not(.bush):not(.tall) *, #toast, #sheet, #sheet *) { animation-play-state: running !important; }
+  :root.pw-pause :is(#rankup, #rankup *,  .holding, #meadow > :not(.grass):not(.bush):not(.tall), #meadow > :not(.grass):not(.bush):not(.tall) *, #toast, #sheet, #sheet *) { animation-play-state: running !important; }
   :root.pw-saver #meadow .grass, :root.pw-saver #meadow .bush svg { animation: none; }
   :root.cosm-myth:not(.pw-full) { animation: mythCycle 14s steps(70) infinite, mythShift 9s steps(150) infinite; }
   :root.cosm-bg nav.bottom { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(9,9,13,.93); }
@@ -1594,11 +1578,6 @@
   :root[data-ui=v2] #view-perf .switch button { border-radius: 999px; }
   :root[data-ui=v2] #view-perf .switch button.on { background: var(--text); color: var(--bg); }
   :root[data-ui=v2] .fr-board .me, :root[data-ui=v2] .fr-row.me { background: color-mix(in srgb, var(--text) 8%, transparent) !important; border-color: color-mix(in srgb, var(--text) 30%, transparent) !important; }
-
-  /* Trainings-Header: Spielwiese-Knopf */
-  .pg-open { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--text) 40%, transparent); font-weight: 600; font-size: 13px; position: relative; }
-  .pg-open svg { width: 17px; height: 17px; }
-  .pg-open .dot { position: absolute; top: 4px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #ff5c5c; box-shadow: 0 0 0 2px var(--bg); }
 
   /* ================= SPIELWIESE ================= */
   #pg { position: fixed; inset: 0; z-index: 55; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg); overscroll-behavior: contain; }
@@ -1910,7 +1889,7 @@
 
   /* v47: einheitliche Ecken für alles Anklickbare */
   :root[data-ui=v2] { --rc: 12px; }
-  :root[data-ui=v2] :is(.btn, .opt, .pg-open, .w3start, .gw-main, .gw-row button, .t3note, .t3add) { border-radius: 14px; }
+  :root[data-ui=v2] :is(.btn, .opt, .w3start, .gw-main, .gw-row button, .t3note, .t3add) { border-radius: 14px; }
   :root[data-ui=v2] .switch, :root[data-ui=v2] #view-perf .switch { border-radius: 16px; padding: 4px; }
   :root[data-ui=v2] .switch button, :root[data-ui=v2] #view-perf .switch button { border-radius: 12px; }
   .ti { width: 1em; height: 1em; vertical-align: -.14em; flex: none; display: inline-block; }
@@ -2737,8 +2716,6 @@ html:root.ui3 :focus:not(:focus-visible):not(input):not(textarea) { outline: non
 @keyframes pfFlk { from { transform: scaleY(.86) skewX(-3deg); } to { transform: scaleY(1.08) skewX(3deg); } }
 @media (max-width: 420px) { .fr2-pics { gap: 34px; padding: 0 16px; } .fr2-row { flex-direction: column; text-align: center; } }
 
-
-
 .rk3e { display: inline-block; width: var(--s); height: var(--s); vertical-align: middle; flex: none; margin-right: 2px; } .rk3e svg { display: block; overflow: visible; }
 .rk3e .pf-spin { transform-box: view-box; transform-origin: 60px 60px; animation: tSpin 26s linear infinite; } .rk3e .pf-spin.f { animation-duration: 9s; }
 .rk3e .pf-orbit { transform-box: view-box; transform-origin: 60px 60px; animation: tSpin 6s linear infinite; } .rk3e .pf-orbit2 { transform-box: view-box; transform-origin: 60px 60px; animation: tSpin 4s linear infinite; }
@@ -2911,93 +2888,10 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 </style>
 
 <style id="x4css">
-/* ===== Neuer Bestwert: Karte klappt in 3D auf, Rang-Zeichen mit Glanz ===== */
-#pr4 { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,0); transition: background .3s; -webkit-tap-highlight-color: transparent; perspective: 900px; }
+/* ===== Neuer Bestwert / Erfolg: dunkle Fläche hinter der Karte ===== */
+#pr4 { position: fixed; inset: 0; z-index: 9990; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,0); transition: background .3s; -webkit-tap-highlight-color: transparent; perspective: 900px; }
 #pr4.on { background: rgba(0,0,0,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-.pr4-card { position: relative; width: min(320px, 88vw); padding: 26px 20px 18px; border-radius: 28px; text-align: center; color: var(--text);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, #fff 12%), var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.3), 0 0 60px -20px var(--c);
-  transform: rotateX(62deg) translateY(60px) scale(.82); opacity: 0; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.2,1.35,.35,1), opacity .3s; overflow: hidden; }
-#pr4.on .pr4-card { transform: none; opacity: 1; } #pr4.out .pr4-card { transform: translateY(24px) scale(.94); opacity: 0; transition: transform .35s, opacity .3s; }
-.pr4-glow { position: absolute; left: 50%; top: 66px; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--c) 55%, transparent), transparent 30%, transparent 50%, color-mix(in srgb, var(--c) 40%, transparent), transparent 80%); filter: blur(14px); opacity: .7; animation: pr4spin 6s linear infinite; pointer-events: none; }
-@keyframes pr4spin { to { transform: rotate(360deg); } }
-.pr4-sym { position: relative; display: grid; place-items: center; height: 100px; margin-bottom: 8px; }
-.pr4-sym > .rks, .pr4-ic { transform: scale(.3) rotateY(-180deg); opacity: 0; transition: transform .8s cubic-bezier(.2,1.5,.35,1) .25s, opacity .3s .25s; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
-#pr4.on .pr4-sym > .rks, #pr4.on .pr4-ic { transform: none; opacity: 1; }
-.pr4-ic { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%), var(--surface-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -3px 0 rgba(0,0,0,.3); }
-.pr4-ic svg { width: 44px; height: 44px; }
-.pr4-sp { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); opacity: 0; }
-#pr4.on .pr4-sp { animation: pr4sp 1.1s cubic-bezier(.15,.8,.3,1) .45s both; }
-.pr4-sp:nth-child(2) { --a: 20deg; } .pr4-sp:nth-child(3) { --a: 80deg; } .pr4-sp:nth-child(4) { --a: 145deg; } .pr4-sp:nth-child(5) { --a: 210deg; } .pr4-sp:nth-child(6) { --a: 265deg; } .pr4-sp:nth-child(7) { --a: 320deg; }
-@keyframes pr4sp { 0% { opacity: 0; transform: rotate(var(--a)) translateX(10px) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(78px) scale(1); } }
-.pr4-k { position: relative; display: inline-block; font: 700 10.5px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--c); padding: 6px 10px; border-radius: 99px; background: color-mix(in srgb, var(--c) 12%, transparent); }
-.pr4-n { position: relative; display: block; margin-top: 10px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
-.pr4-v { position: relative; margin-top: 4px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--c); text-shadow: 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
-#pr4.on .pr4-v { animation: pr4pop .6s cubic-bezier(.2,1.6,.4,1) .55s both; }
-@keyframes pr4pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
-.pr4-p { position: relative; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-.pr4-rk { position: relative; margin-top: 14px; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--text) 5%, transparent); text-align: left; }
-.pr4-rk > div:first-child { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; } .pr4-rk b { color: var(--c); font-size: 13.5px; } .pr4-rk span { font-size: 11.5px; color: var(--muted); text-align: right; }
-.pr4-bar { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--text) 9%, transparent); margin-top: 8px; overflow: hidden; } .pr4-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, #000), var(--c)); transition: width 1.1s cubic-bezier(.3,.8,.3,1) .7s; }
-#pr4.on .pr4-bar i { width: var(--p); }
-.pr4-up { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--c) 10%, transparent); overflow: hidden; }
-.pr4-up::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); }
-#pr4.on .pr4-up::after { animation: pr4sh 1.2s ease-in-out 1s; }
-@keyframes pr4sh { to { transform: translateX(120%); } }
-.pr4-up > span { display: grid; justify-items: center; gap: 3px; } .pr4-up small { font-size: 11px; font-weight: 700; } .pr4-from { opacity: .55; } .pr4-up > svg { width: 20px; height: 20px; color: var(--c); }
-.pr4-to { animation: none; } #pr4.on .pr4-to { animation: pr4pop .6s cubic-bezier(.2,1.6,.4,1) 1s both; } .pr4-to small { color: var(--c); }
-.pr4-up i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); font-style: normal; font-weight: 800; color: var(--muted); }
-.pr4-upt { position: relative; margin-top: 6px; font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
-.pr4-ok { position: relative; width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 16px; font: inherit; font-weight: 800; font-size: 15px; color: #111; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 0 color-mix(in srgb, var(--c) 55%, #000), 0 10px 20px -6px color-mix(in srgb, var(--c) 60%, transparent); transition: transform .1s, box-shadow .1s; }
-.pr4-ok:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 0 color-mix(in srgb, var(--c) 55%, #000); }
-/* ===== Bestwert / Einranken: Stufen-Weg ===== */
-.pr5-card { position: relative; width: min(340px, 90vw); padding: 22px 20px 18px; border-radius: 28px; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 70px -20px rgba(0,0,0,.75); transform: translateY(26px) scale(.96); opacity: 0; transition: transform .5s cubic-bezier(.2,1.15,.3,1), opacity .25s; }
-#pr4.on .pr5-card { transform: none; opacity: 1; } #pr4.out .pr5-card { transform: translateY(18px) scale(.97); opacity: 0; transition: transform .3s, opacity .25s; }
-.pr5-k { display: block; font: 700 10.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.pr5-n { display: block; margin-top: 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
-.pr5-v { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 2px; } .pr5-v b { font-size: 30px; font-weight: 800; letter-spacing: -.02em; } .pr5-v span { font-size: 12.5px; color: var(--muted); }
-#pr4.on .pr5-v b { animation: pr5in .55s cubic-bezier(.2,1.5,.4,1) .2s both; }
-@keyframes pr5in { from { transform: scale(.7); opacity: 0; } }
-.pr5-rk { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 18px; }
-.pr5-sym { position: relative !important; inset: auto !important; flex: none; width: 80px; height: 80px; display: grid; place-items: center; }
-.pr5-sym.pop { animation: pr5pop .6s cubic-bezier(.2,1.55,.35,1); }
-.pr5-sym > .rks { position: relative !important; inset: auto !important; margin: 0 !important; }
-@keyframes pr5pop { 0% { transform: scale(.35) rotateY(160deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
-.pr5-q { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 26px; color: var(--muted); background: color-mix(in srgb, var(--text) 7%, transparent); box-shadow: inset 0 2px 6px rgba(0,0,0,.35); }
-.pr5-tx { display: grid; gap: 1px; min-width: 0; } .pr5-tx small { font-size: 11px; color: var(--muted); font-weight: 600; }
-.pr5-tn { font-size: 22px; font-weight: 800; color: var(--c); transition: color .3s; } .pr5-rest { font-size: 12.5px; color: var(--muted); min-height: 1.2em; }
-.pr5-up { position: absolute; right: 0; top: 6px; font: 800 11px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: #111; background: var(--c); padding: 5px 9px; border-radius: 99px; opacity: 0; transform: scale(.6); pointer-events: none; }
-.pr5-card.lvl .pr5-up { animation: pr5up .95s cubic-bezier(.2,1.4,.4,1); }
-@keyframes pr5up { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: 1; transform: scale(1.08); } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
-.pr5-barw { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
-.pr5-bar { position: relative; flex: 1; height: 14px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); box-shadow: inset 0 2px 4px rgba(0,0,0,.35); overflow: hidden; }
-.pr5-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #000), var(--c)); box-shadow: 0 0 12px -2px var(--c), inset 0 1px 0 rgba(255,255,255,.35); }
-.pr5-bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%) 0 0 / 60% 100% no-repeat; animation: pr5shine 1.6s linear infinite; }
-@keyframes pr5shine { from { background-position: -80% 0; } to { background-position: 220% 0; } }
-.pr5-card.lvl .pr5-bar { animation: pr5flash .5s ease-out; } @keyframes pr5flash { 0% { box-shadow: inset 0 2px 4px rgba(0,0,0,.35), 0 0 0 0 var(--c); } 40% { box-shadow: inset 0 2px 4px rgba(0,0,0,.35), 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent); } 100% { box-shadow: inset 0 2px 4px rgba(0,0,0,.35); } }
-.pr5-nx { flex: none; width: 28px; display: grid; place-items: center; opacity: .8; }
-.pr5-steps { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; height: 46px; align-items: end; margin-top: 16px; }
-.pr5-steps i { height: var(--h); border-radius: 6px 6px 3px 3px; background: color-mix(in srgb, var(--text) 9%, transparent); transition: background .35s, box-shadow .35s, transform .35s; }
-.pr5-steps i.on { background: linear-gradient(180deg, var(--sc), color-mix(in srgb, var(--sc) 50%, #000)); }
-.pr5-steps i.cur { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--sc), 0 0 14px -2px var(--sc); }
-.pr5-ok { width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 16px; font: inherit; font-weight: 800; font-size: 15px; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); transition: transform .1s, background .2s; }
-.pr5-ok:active { transform: translateY(2px); }
-.pr5-card.done .pr5-ok { background: var(--c); color: #111; }
-:root:is([data-theme=light], [data-theme=white]) .pr5-tn { color: color-mix(in srgb, var(--c) 62%, #000); }
-/* ===== Erfolg: Karte über der Leiste, springt auf, Leuchtrand läuft einmal herum ===== */
-.ach-pop { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 98px); z-index: 9998; width: min(360px, 92vw); display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 14px; border-radius: 24px; color: var(--text); overflow: hidden;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 86%, #fff 14%), var(--surface)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 3px 0 0 var(--g), 0 20px 40px -14px rgba(0,0,0,.7);
-  transform: translate(-50%, 30px) perspective(700px) rotateX(-55deg) scale(.7); transform-origin: 50% 100%; opacity: 0; transition: transform .6s cubic-bezier(.2,1.4,.35,1), opacity .25s; }
-.ach-pop.in { transform: translate(-50%, 0); opacity: 1; } .ach-pop.out { transform: translate(-50%, 16px) scale(.95); opacity: 0; transition: transform .4s, opacity .35s; }
-.ach-rim { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--ra, 0deg), transparent 0 60%, var(--g) 75%, #fff 80%, var(--g) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: achrim 2.2s linear .3s; pointer-events: none; }
-@property --ra { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes achrim { to { --ra: 360deg; } }
-.ach-b { flex: none; display: grid; filter: drop-shadow(0 8px 12px rgba(0,0,0,.5)); } .ach-pop.in .ach-b { animation: achflip .9s cubic-bezier(.3,1.3,.4,1) .15s both; }
-@keyframes achflip { 0% { transform: rotateY(-180deg) scale(.5); } 100% { transform: none; } }
-.ach-tx { display: grid; min-width: 0; gap: 2px; } .ach-tx small { font: 700 10px ui-monospace, Menlo, monospace; letter-spacing: .15em; text-transform: uppercase; color: var(--g); }
-.ach-tx b { font-size: 16.5px; font-weight: 800; line-height: 1.2; } .ach-tx em { font-style: normal; font-weight: 800; font-size: 13.5px; color: var(--g); } .ach-tx em span { font-weight: 600; color: var(--muted); margin-left: 8px; font-size: 11.5px; }
-.ach-shine { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%); transform: translateX(-120%); pointer-events: none; } .ach-pop.in .ach-shine { animation: pr4sh 1.3s ease-in-out .5s; }
+
 /* ===== Übungs-Ränge (Bestwerte) ===== */
 .exr-top { padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); }
 .exr-best { display: flex; align-items: center; gap: 14px; } .exr-best > div { display: grid; gap: 1px; min-width: 0; } .exr-best small { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
@@ -3014,8 +2908,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .exr-l { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-top: 2px; } .exr-l b { color: var(--c); font-size: 12.5px; font-weight: 800; } .exr-l span { font-size: 11px; color: var(--muted); }
 .exr-bar { height: 4px; border-radius: 9px; background: color-mix(in srgb, var(--text) 8%, transparent); margin-top: 6px; overflow: hidden; } .exr-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c); }
 .exr-mini { display: inline-grid; vertical-align: -5px; margin-right: 6px; }
-:root:is([data-theme=light], [data-theme=white]) :is(.pr4-v, .pr4-k, .pr4-rk b, .pr4-upt, .pr4-to small, .exr-l b, .exr-best b, .ach-tx small, .ach-tx em) { color: color-mix(in srgb, var(--c, var(--g)) 62%, #000) !important; text-shadow: none !important; }
-:root:is([data-theme=light], [data-theme=white]) .ach-tx :is(small, em) { color: color-mix(in srgb, var(--g) 62%, #000) !important; }
+:root:is([data-theme=light], [data-theme=white]) :is(.exr-l b, .exr-best b) { color: color-mix(in srgb, var(--c, var(--g)) 62%, #000) !important; text-shadow: none !important; }
 </style>
 
 <style id="d3css">
@@ -3055,7 +2948,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 :root.d3.ui3 :is(.card, .t3card, .t4, .rank-card) :is(.kpi, .card) { box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), 0 6px 12px -6px rgba(0,0,0,.5) !important; background: var(--d3-face2) !important; }
 
 /* ---------- drückbar: gibt nach wie eine Taste ---------- */
-:root.d3.ui3 :is(.task, .todo, .w3blk, .rec2, .chip, .btn, .icon-btn, .h3ic, .t3apps > *, nav.bottom button, .switch button, .tabs3 button, .cal .c, .t3week .c, .gbar button, .mini, .pr4-ok, .yr3-m) {
+:root.d3.ui3 :is(.task, .todo, .w3blk, .rec2, .chip, .btn, .icon-btn, .h3ic, .t3apps > *, nav.bottom button, .switch button, .tabs3 button, .cal .c, .t3week .c, .gbar button, .mini, .yr3-m) {
   transition: transform .11s cubic-bezier(.3,.7,.4,1), box-shadow .11s, filter .11s !important; }
 :root.d3.ui3 :is(.task, .todo, .w3blk, .rec2):active { transform: translateY(2px) scale(.988); box-shadow: inset 0 1px 0 var(--d3-top), 0 0 0 var(--d3-edge), 0 4px 10px -6px rgba(0,0,0,.6) !important; }
 
@@ -3159,23 +3052,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 @keyframes exbsh { 0%, 72% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
 .exb.off::after { display: none; } .exb.off { opacity: .8; }
 @media (prefers-reduced-motion: reduce) { .exb::after { animation: none; } }
-/* ===== Bestwert-Karte: Stufen als kleine Fenster ===== */
-.pr6-track, .pr6-track * { box-sizing: border-box; }
-.pr6-track { position: relative; height: 108px; margin: 18px -20px 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, #000 80%, transparent); mask: linear-gradient(90deg, #000 80%, transparent); }
-.pr6-m { position: absolute; left: 0; top: 12px; width: 76px; height: 84px; transform: translateX(var(--x, 400px)); transition: transform .6s cubic-bezier(.3,1,.3,1), filter .45s, opacity .45s; border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, var(--surface)); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--sc) 70%, transparent), 0 4px 10px -6px rgba(0,0,0,.6); display: grid; justify-items: center; align-content: center; gap: 2px; padding: 6px 4px; text-align: center; }
-.pr6-m b { font-size: 10.5px; font-weight: 800; line-height: 1.15; } .pr6-m span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
-.pr6-m.past { filter: grayscale(1) brightness(.7); transform: translateX(var(--x)) scale(.88); }
-.pr6-m.here { opacity: 0; }
-.pr6-main { position: absolute; left: 40px; top: 2px; width: 176px; height: 104px; z-index: 25; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 17%, transparent), transparent 75%), var(--surface); border: 1px solid color-mix(in srgb, var(--c) 40%, color-mix(in srgb, var(--text) 10%, transparent));
-  box-shadow: inset 3px 0 0 var(--c), 0 12px 24px -12px rgba(0,0,0,.75); transition: border-color .35s; }
-.pr6-mb { flex: none; display: grid; } .pr6-main.pr6pop .pr6-mb { animation: pr5pop .6s cubic-bezier(.2,1.55,.35,1); }
-.pr6-mt { display: grid; gap: 1px; min-width: 0; } .pr6-mt small { font-size: 10.5px; color: var(--muted); font-weight: 600; } .pr6-mt b { font-size: 15px; font-weight: 800; color: var(--c); line-height: 1.15; } .pr6-mt span { font-size: 11px; color: var(--muted); white-space: nowrap; }
-.pr6-up { position: absolute; right: 8px; top: -2px; font: 800 9.5px ui-monospace, Menlo, monospace; font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #111; background: var(--c); padding: 4px 7px; border-radius: 99px; opacity: 0; pointer-events: none; }
-.pr5-card.lvl .pr6-up { animation: pr5up .95s cubic-bezier(.2,1.4,.4,1); }
-.pr5-rest { margin-top: 8px; font-size: 12.5px; color: var(--muted); min-height: 1.2em; }
-.pr5-bar i { box-shadow: inset 0 1px 0 rgba(255,255,255,.3) !important; }
-:root:is([data-theme=light], [data-theme=white]) .pr6-mt b { color: color-mix(in srgb, var(--c) 62%, #000); }
+
 /* ===== Bestwerte: Farbrand + Stufentabelle ===== */
 .rec2.exr-row { background-image: linear-gradient(90deg, color-mix(in srgb, var(--c) 15%, transparent), transparent 55%) !important; box-shadow: inset 3px 0 0 var(--c) !important; cursor: pointer; }
 :root.d3.ui3 .rec2.exr-row { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 15%, transparent), transparent 55%), var(--surface) !important; box-shadow: inset 3px 0 0 var(--c), inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop) !important; }
@@ -3196,7 +3073,6 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .rk3c .rk3-ringw { filter: drop-shadow(0 6px 18px rgba(0,0,0,.55)) drop-shadow(0 0 22px color-mix(in srgb, var(--rc) 40%, transparent)); }
 @keyframes rk3rays { to { transform: rotate(360deg); } }
 
-
 /* ===== Übungs-Medaillon: Ring in Rangfarbe, Edelsteine = Stufe, Übungs-Figur in der Mitte, Lichtbögen laufen um ===== */
 .exm { position: relative; display: inline-grid; width: var(--s); height: var(--s); flex: none; vertical-align: middle; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
 .exm > .exm-fr, .exm > .exm-orb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
@@ -3216,20 +3092,6 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .exm.off { opacity: .85; }
 @media (prefers-reduced-motion: reduce) { .exm-orb, .exm-orb .o2, .exm.hi .exm-fr path, .exm.god .exm-fr { animation: none; } }
 
-/* ===== Bestwert-Karte: Laden, voll, Stufe hoch ===== */
-.pr5-sym { position: relative !important; perspective: 500px; width: 88px !important; height: 88px !important; }
-.pr5-sh { display: grid; transform-style: preserve-3d; }
-.pr5-sym.flip .pr5-sh { animation: pr5flip .62s cubic-bezier(.3,1.2,.4,1); }
-@keyframes pr5flip { 0% { transform: rotateY(0) scale(1); } 45% { transform: rotateY(90deg) scale(.9); } 55% { transform: rotateY(-90deg) scale(.9); } 100% { transform: rotateY(0) scale(1); } }
-.pr5-wave { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; pointer-events: none; }
-.pr5-card.lvl .pr5-wave { animation: pr5wave .7s cubic-bezier(.2,.7,.3,1); }
-@keyframes pr5wave { 0% { opacity: .9; transform: scale(.9); border-width: 4px; } 100% { opacity: 0; transform: scale(2.1); border-width: 1px; } }
-.pr5-card.lvl .pr5-bar i { animation: pr5white .45s ease-out; } @keyframes pr5white { 0% { filter: brightness(2.2) saturate(.3); } 100% { filter: none; } }
-.pr5-card.chg .pr5-bar i::after { animation-duration: .7s; }
-.pr5-card.lvl .pr5-steps i.cur { animation: pr5step .5s cubic-bezier(.2,1.6,.4,1); } @keyframes pr5step { 0% { transform: translateY(4px) scaleY(.7); } 100% { transform: translateY(-3px); } }
-.pr5-steps i.cur { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--sc) !important; }
-.pr5-nx .exm { opacity: .85; }
-
 /* ===== Übungs-Symbol (ohne Rahmen) ===== */
 .exs { position: relative; display: inline-grid; width: var(--s); height: var(--s); flex: none; vertical-align: middle; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
 .exs svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -3238,13 +3100,10 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 #rkasc .exs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
 /* Bestwert-Karte: flüssig (nur transform/opacity), ohne Weichzeichner */
 #pr4.on { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,.6) !important; }
-.pr5-bar i { width: 100% !important; transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
-.pr5-bar i::after { display: none !important; }
-.pr5-card { will-change: transform, opacity; }
+
 /* keine farbigen Seitenstreifen mehr */
 .rec2.exr-row, :root.d3.ui3 .rec2.exr-row { background-image: none !important; }
 .rec2.exr-row { box-shadow: none !important; } :root.d3.ui3 .rec2.exr-row { background: var(--surface) !important; box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop) !important; }
-.ach-pop { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 40px -14px rgba(0,0,0,.7) !important; }
 
 /* ===== Übungs-Element (Periodensystem-Kachel) ===== */
 .exe { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .24); overflow: hidden; vertical-align: middle;
@@ -3270,36 +3129,6 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .ed-b b { position: absolute; left: 0; right: 0; top: -1px; text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); }
 .ed-l { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; margin-top: 4px; } .ed-l span { text-align: center; font: 600 9.5px ui-monospace, Menlo, monospace; color: var(--muted); }
 
-/* ===== Rekord-Tafel ===== */
-.pr7 { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; padding: 22px; background: rgba(0,0,0,0); transition: background .25s; -webkit-tap-highlight-color: transparent; }
-.pr7.on { background: rgba(0,0,0,.62); }
-.pr7-card { width: min(340px, 90vw); padding: 18px 18px 16px; border-radius: 26px; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 28px 60px -20px rgba(0,0,0,.8); transform: translateY(30px) scale(.95); opacity: 0; transition: transform .45s cubic-bezier(.2,1.2,.3,1), opacity .2s; will-change: transform, opacity; }
-.pr7.on .pr7-card { transform: none; opacity: 1; } .pr7.out .pr7-card { transform: translateY(16px) scale(.97); opacity: 0; transition: transform .25s, opacity .2s; }
-.pr7-hd { display: flex; align-items: center; gap: 12px; } .pr7-hd > div { display: grid; min-width: 0; }
-.pr7-hd small { font: 700 10.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .15em; text-transform: uppercase; color: #E8B64C; } .pr7-hd b { font-size: 18px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pr7-cup { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(160deg, #3a2e12, #1c160a); border: 1px solid #6b5420; }
-.pr7-cup svg { width: 26px; height: 26px; fill: none; stroke: #F2C95C; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pr7-cup svg .f { fill: #F2C95C; fill-opacity: .25; stroke: none; }
-.pr7.on .pr7-cup { animation: pr7cup .7s cubic-bezier(.2,1.6,.4,1) .1s both; } @keyframes pr7cup { 0% { transform: scale(.3) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
-.pr7-board { margin-top: 14px; padding: 14px 12px 12px; border-radius: 16px; background: #0b0b0e; box-shadow: inset 0 2px 8px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05); display: grid; justify-items: center; gap: 8px; }
-.pr7-row { display: flex; gap: 3px; perspective: 300px; flex-wrap: nowrap; }
-.fc { position: relative; display: grid; place-items: center; min-width: calc(var(--fs, 25px) * .95); height: calc(var(--fs, 25px) * 1.6); padding: 0 2px; border-radius: 6px; background: linear-gradient(#26262c 0 49%, #000 49% 51%, #1e1e23 51% 100%); box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255,255,255,.08); }
-.fc.sp { min-width: calc(var(--fs, 25px) * .3); background: none; box-shadow: none; }
-.fc b { display: block; font: 800 var(--fs, 25px)/1 Poppins, Inter, sans-serif; color: #f6f2e8; font-variant-numeric: tabular-nums; transform-origin: 50% 50%; }
-.fc.f b { animation: fcflip .07s linear; } @keyframes fcflip { 0% { transform: rotateX(80deg); opacity: .4; } 100% { transform: none; opacity: 1; } }
-.pr7-card.set .fc:not(.sp) b { color: #F2C95C; transition: color .3s; }
-.pr7-prev { font-size: 12px; color: #8b8b94; }
-.pr7-rk { display: flex; align-items: center; gap: 12px; margin-top: 14px; } .pr7-tx { flex: 1; display: grid; min-width: 0; }
-.pr7-tx small { font-size: 10.5px; color: var(--muted); font-weight: 600; } .pr7-tn { font-size: 18px; font-weight: 800; color: var(--c); } .pr7-rest { font-size: 12px; color: var(--muted); min-height: 1.2em; }
-.pr7-nx { opacity: .6; flex: none; }
-.pr7-el { display: grid; } .pr7-el.pulse { animation: pr7pulse .5s cubic-bezier(.2,1.6,.4,1); } @keyframes pr7pulse { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
-.pr7-bar { position: relative; height: 10px; margin-top: 12px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); box-shadow: inset 0 1px 3px rgba(0,0,0,.4); overflow: hidden; }
-.pr7-bar i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #000), var(--c)); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
-.pr7-card.lvl .pr7-bar i { animation: pr5white .45s ease-out; }
-.pr7-ok { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 15px; font: inherit; font-weight: 800; font-size: 15px; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
-.pr7-card.done .pr7-ok { background: #F2C95C; color: #1a1408; }
-:root:is([data-theme=light], [data-theme=white]) .pr7-tn { color: color-mix(in srgb, var(--c) 60%, #000); }
-
 /* ===== Übungs-Abzeichen (Plakette wie bei den Erfolgen) ===== */
 .exb2.achb { box-shadow: 0 2px 6px rgba(0,0,0,.4) !important; }
 .exb2 .achb-c svg { filter: none !important; }
@@ -3317,33 +3146,11 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 /* ===== Bestwert-Karte (aus einem Guss) ===== */
 .pr8 { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; padding: 22px; background: rgba(0,0,0,0); transition: background .25s; -webkit-tap-highlight-color: transparent; }
 .pr8.on { background: rgba(0,0,0,.62); }
-.pr8-card { position: relative; width: min(330px, 88vw); padding: 26px 20px 16px; border-radius: 26px; text-align: center; color: var(--text); background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 28px 60px -20px rgba(0,0,0,.8); transform: translateY(26px) scale(.96); opacity: 0; transition: transform .45s cubic-bezier(.2,1.15,.3,1), opacity .2s; will-change: transform, opacity; overflow: hidden; }
-.pr8-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 150px; background: radial-gradient(70% 100% at 50% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 100%); pointer-events: none; }
-.pr8.on .pr8-card { transform: none; opacity: 1; } .pr8.out .pr8-card { transform: translateY(14px) scale(.97); opacity: 0; transition: transform .25s, opacity .2s; }
-.pr8-b { position: relative; display: grid; justify-items: center; }
-.pr8.on .pr8-b > * { animation: pr8in .6s cubic-bezier(.2,1.5,.4,1) .08s both; } @keyframes pr8in { 0% { transform: scale(.5) translateY(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
-.pr8-b.pulse > * { animation: pr7pulse .5s cubic-bezier(.2,1.6,.4,1); }
-.pr8-ic { width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center; background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--accent); }
-.pr8-ic svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .pr8-ic svg .f { fill: currentColor; fill-opacity: .2; stroke: none; }
-.pr8-k { position: relative; display: block; margin-top: 14px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.pr8-n { position: relative; display: block; margin-top: 2px; font-size: 17px; font-weight: 700; }
-.pr8-v { position: relative; display: flex; justify-content: center; align-items: baseline; gap: 6px; margin-top: 6px; }
-.pr8-num { font-size: 40px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; } .pr8-num.p8 { animation: pr8pop .45s cubic-bezier(.2,1.6,.4,1); } @keyframes pr8pop { 40% { transform: scale(1.12); } }
-.pr8-u { font-size: 18px; font-weight: 700; color: var(--muted); }
-.pr8-p { position: relative; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
-.pr8-rk { position: relative; margin-top: 18px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); text-align: left; }
-.pr8-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .pr8-tn { font-size: 15px; font-weight: 800; color: var(--c); } .pr8-rest { font-size: 12px; color: var(--muted); text-align: right; }
-.pr8-bar { position: relative; height: 8px; margin-top: 9px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
-.pr8-bar i { position: absolute; inset: 0; border-radius: inherit; background: var(--c); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
-.pr8-card.lvl .pr8-bar i { animation: pr5white .45s ease-out; }
-.pr8-ok { position: relative; width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 15px; font: inherit; font-weight: 700; font-size: 15px; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
-:root:is([data-theme=light], [data-theme=white]) .pr8-tn { color: color-mix(in srgb, var(--c) 60%, #000); }
 
 /* ===== Bestwerte: Rang-Karten nur mit Schrift, jede Stufe mit eigenem, dezentem Kasten-Design ===== */
 .exq-top { padding: 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); }
-.exq-hd { display: flex; align-items: center; gap: 14px; } .exq-sym { flex: none; width: 70px; display: grid; place-items: center; }
-.exq-un { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 22px; color: var(--muted); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.exq-hd { display: flex; align-items: center; gap: 14px; }
+
 .exq-hx { display: grid; min-width: 0; gap: 1px; } .exq-hx small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .exq-hx b { font-size: 26px; font-weight: 800; line-height: 1.15; } .exq-hx span { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .exq-kp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 4%, transparent); }
@@ -3358,58 +3165,28 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .exq-cols .top em { background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 55%, #000)); }
 @keyframes exqgrow { from { transform: scaleY(0); } }
 .exq-cols span { font: 600 9.5px ui-monospace, Menlo, monospace; color: var(--muted); } .exq-cols .top span { color: var(--c); font-weight: 800; }
-.exq-list { display: grid; gap: 8px; }
-.exq { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; height: 76px; padding: 0 16px 3px; border-radius: 18px; overflow: hidden; cursor: pointer; isolation: isolate;
-  background: #16161a; border: 1px solid color-mix(in srgb, var(--c) 30%, rgba(255,255,255,.07)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); color: #f5f5f2; --muted: #a3a3ad; }
+
 /* Licht wie beim Haupt-Rang: Rangfarbe flutet weich von links in den Block – je höher, desto kräftiger */
-.exq::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: var(--k);
-  background: radial-gradient(130% 260% at 0% 50%, color-mix(in srgb, var(--c) 34%, transparent) 0%, color-mix(in srgb, var(--c) 16%, transparent) 42%, color-mix(in srgb, var(--c) 6%, transparent) 75%, transparent 100%); }
-.exq::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
-.exq-m { display: grid; gap: 2px; min-width: 0; } .exq-n { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.exq-r { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
-.exq-r em.god-text { color: transparent !important; }
-.exq-r em { flex: none; font-style: normal; font-size: 13px; font-weight: 800; letter-spacing: -.005em; color: #f5f5f2; }
-.exq-r span { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.exq-v { display: grid; justify-items: end; gap: 2px; text-align: right; } .exq-v b { font-size: 15px; font-weight: 800; white-space: nowrap; } .exq-v span { font-size: 11px; color: var(--muted); white-space: nowrap; }
-.exq-bar { position: absolute; left: 16px; right: 16px; bottom: 9px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
-.exq-bar i { display: block; height: 100%; background: var(--c); border-radius: inherit; box-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent); }
-.exq.t- { --c: #8a8a93; } .exq.t- .exq-bar { display: none; }
+
 /* Ab Legende: ein langsamer Lichtstreif zieht über den Block */
-.exq:is(.t8, .t9)::before { background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--c) 20%, transparent) 48%, rgba(255,255,255,.06) 50%, transparent 62%) -100% 0 / 220% 100% no-repeat; animation: exqsh 7s ease-in-out infinite; }
-.exq.t9::before { animation-duration: 5s; }
-@keyframes exqsh { 0%, 55% { background-position: 160% 0; } 100% { background-position: -100% 0; } }
-.exq.t10 { background: radial-gradient(140% 160% at 0% 0%, #2a1f6e 0%, #120e2e 55%, #0d0d14 100%); border-color: color-mix(in srgb, #A9E8FF 40%, transparent); }
-.exq.t10::after { opacity: .6; background: radial-gradient(120% 220% at 0% 50%, rgba(169,232,255,.22), transparent 70%); }
-.exq.t10::before { background: radial-gradient(1px 1px at 18% 30%, #fff, transparent), radial-gradient(1px 1px at 42% 72%, #cfe9ff, transparent), radial-gradient(1.3px 1.3px at 63% 22%, #fff, transparent), radial-gradient(1px 1px at 80% 64%, #b9d6ff, transparent), radial-gradient(1px 1px at 30% 55%, #fff, transparent), radial-gradient(1px 1px at 90% 30%, #fff, transparent); animation: exetw 3.5s ease-in-out infinite; }
-.exq.t10 .exq-bar i { background: linear-gradient(90deg, #A9E8FF, #C9A7FF); }
+
+
+
 .exq-hx b { color: var(--text) !important; } .exq-hx b.god-text { color: transparent !important; }
-:root.d3.ui3 .exq { box-shadow: inset 0 1px 0 var(--d3-top), 0 2px 0 var(--d3-edge), var(--d3-drop); }
+
 .exr-tab .rkg { width: 22px; height: 22px; color: var(--c); }
-@media (prefers-reduced-motion: reduce) { .exq-cols em, .exq.t9::before, .exq.t10::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .exq-cols em { animation: none; } }
 
 /* Bestwert-Animation mit Rang-Block */
-.pr9 .pr8-card { overflow: visible; }
-.pr9-slot { position: relative; margin: 18px 0 6px; height: 76px; text-align: left; }
-.pr9-slot .exq { cursor: default; }
-.exq.big .exq-r em { font-size: 20px; } .exq.big .exq-m { gap: 0; } .exq.big .exq-v b { font-size: 14px; color: var(--muted); font-weight: 700; } .exq.big .exq-bar { height: 4px; }
-.exq.big .exq-bar i { transition: none; }
-.pr9-sh { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
-.pr9-sh > .exq { visibility: visible !important; }
-.exq.charge .exq-bar i { box-shadow: 0 0 12px var(--c), 0 0 2px #fff; }
-.exq.over { animation: exqover .5s cubic-bezier(.3,.6,.4,1) both; }
-.exq.over::before { background: linear-gradient(transparent, transparent), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 76' preserveAspectRatio='none'%3E%3Cpath d='M150 0 L140 22 L158 34 L132 52 L146 76 M140 22 L104 30 L80 18 M158 34 L196 44 L230 30 L262 52 M132 52 L92 60 L60 48' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round' opacity='.9'/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: exqcrack .5s steps(1) both; }
-@keyframes exqover { 0% { transform: none; } 20% { transform: translateX(-2px) scale(1.01); } 40% { transform: translateX(3px) scale(1.02); } 60% { transform: translateX(-3px) scale(1.025); } 80% { transform: translateX(2px) scale(1.03); filter: brightness(1.4); } 100% { transform: scale(1.04); filter: brightness(1.9); } }
-@keyframes exqcrack { 0% { opacity: 0; } 35% { opacity: .5; } 70% { opacity: 1; } }
-.pr9-slot.burst::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: 3; width: 30px; height: 30px; margin: -15px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, #fff, var(--c) 40%, transparent 70%); animation: pr9flash .6s ease-out both; }
-@keyframes pr9flash { from { transform: scale(.3); opacity: 1; } to { transform: scale(14); opacity: 0; } }
-.exq.born { animation: exqborn .7s cubic-bezier(.2,.9,.3,1.2) both; }
-.exq.born::after { animation: exqbornl 1.4s ease-out both; }
-@keyframes exqborn { 0% { transform: scale(1.06); filter: brightness(2); box-shadow: 0 0 0 2px var(--c), 0 0 40px var(--c); } 100% { transform: none; filter: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent), 0 0 18px color-mix(in srgb, var(--c) 25%, transparent); } }
-@keyframes exqbornl { 0% { opacity: 1; filter: brightness(2.2); } 100% { opacity: var(--k); filter: none; } }
-.exq.settle { animation: exqset .5s ease both; } @keyframes exqset { from { filter: brightness(1.5); } }
-.pr9 .pr8-card.lvl .pr8-k { color: var(--c); }
-@media (prefers-reduced-motion: reduce) { .exq.over, .exq.born { animation: none; } }
+
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce) { }
 .exq-test { margin-top: 12px; padding: 10px 12px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--text) 18%, transparent); }
 .exq-test small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 7px; } .exq-test div { display: flex; flex-wrap: wrap; gap: 6px; }
 .exq-test button { padding: 7px 11px; border-radius: 10px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); border: 0; }
@@ -3514,6 +3291,60 @@ html #pr4 .pr10 .pr10-ok { position: relative; overflow: hidden; border: 0 !impo
 html #pr4 .pr10 .pr10-ok::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); animation: pr10btn 2.8s ease-in-out 1.2s infinite; }
 @keyframes pr10btn { 0% { left: -60%; } 45%, 100% { left: 130%; } }
 html #pr4 .pr10.god .pr10-ok { color: #fff !important; background: linear-gradient(90deg, #FF4FD8, #7A5CFF, #3FD8FF) !important; box-shadow: 0 6px 22px rgba(122,92,255,.45) !important; }
+
+/* ===== Feiern: Farbpunkt vor Rangnamen, kleiner Fortschritt (Pille oben), Bestwert/Erfolg (Karte mit Licht wie beim Rangaufstieg) ===== */
+i.rkdot[style] { display: inline-block; flex: none; width: .5em; height: .5em; min-width: 6px; min-height: 6px; margin-right: .4em; border-radius: 50%; vertical-align: .08em; background: var(--d); box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 0 .55em color-mix(in srgb, var(--d) 60%, transparent); font-style: normal; }
+i.rkdot.god[style] { background: conic-gradient(from 210deg, #FF4FD8, #7A5CFF, #3FD8FF, #FFD86B, #FF4FD8); box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 0 .55em rgba(127,190,255,.65); }
+.celp { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 12px); z-index: 9996; pointer-events: none; display: flex; align-items: center; gap: 10px; max-width: min(360px, calc(100vw - 24px)); padding: 7px 16px 7px 7px; border-radius: 999px; color: #f5f5f2; font-family: var(--fb, inherit);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--c) 22%, #131317) 0%, #121215 72%); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow: 0 12px 30px -12px rgba(0,0,0,.85), 0 0 24px -6px color-mix(in srgb, var(--c) 55%, transparent); transform: translate(-50%, -16px) scale(.86); opacity: 0; will-change: transform, opacity; }
+.celp.in { animation: celpIn .45s cubic-bezier(.2,1.45,.35,1) forwards; } .celp.out { animation: celpOut .32s ease-in forwards; }
+@keyframes celpIn { to { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+@keyframes celpOut { from { transform: translate(-50%, 0) scale(1); opacity: 1; } to { transform: translate(-50%, -12px) scale(.94); opacity: 0; } }
+.celp-sh { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.celp-sh::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.2), transparent); transform: translateX(-120%); }
+.celp.in .celp-sh::after { animation: celpShine .9s ease-out .18s; } @keyframes celpShine { to { transform: translateX(260%); } }
+.celp-ic { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: color-mix(in srgb, var(--c) 80%, #fff); background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 32%, #1b1b20), #0e0e11 75%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent); }
+.celp-ic svg { width: 19px; height: 19px; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 75%, transparent)); }
+.celp-ic::before, .celp-ic::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; }
+.celp.in .celp-ic::before { animation: celpRing .75s cubic-bezier(.15,.7,.3,1) .12s; } .celp.g3.in .celp-ic::after { animation: celpRing .95s cubic-bezier(.15,.7,.3,1) .32s; }
+@keyframes celpRing { 0% { transform: scale(.8); opacity: .95; } 100% { transform: scale(2.3); opacity: 0; } }
+.celp-t { position: relative; min-width: 0; line-height: 1.15; }
+.celp-t b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: color-mix(in srgb, var(--c) 70%, #fff); font-variant-numeric: tabular-nums; }
+.celp-t small { display: block; margin-top: 1px; font-size: 11.5px; color: rgba(255,255,255,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.celp.g2 .celp-t b { font-size: 16px; } .celp.g3 { padding-right: 18px; } .celp.g3 .celp-t b { font-size: 17px; } .celp.g3 .celp-ic { width: 38px; height: 38px; }
+.celp-sp { position: absolute; left: 24px; top: 50%; width: 0; height: 0; } .celp.g3 .celp-sp { left: 26px; }
+.celp-sp i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px var(--c), 0 0 2px var(--c); opacity: 0; }
+.celp.in .celp-sp i { animation: celpSp var(--du, .75s) cubic-bezier(.12,.8,.3,1) var(--dl, .1s) both; }
+@keyframes celpSp { 0% { transform: translate(0, 0) scale(1.2); opacity: 1; } 70% { opacity: .9; } 100% { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; } }
+.celp.bump .celp-ic { animation: celpBump .45s cubic-bezier(.2,1.6,.4,1); } @keyframes celpBump { 40% { transform: scale(1.18); } }
+.celp.god { border-color: rgba(159,233,255,.55); background: linear-gradient(100deg, rgba(122,92,255,.3), #121215 72%); }
+#pr4 .cel-tint { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s; background: radial-gradient(70% 45% at 50% 40%, color-mix(in srgb, var(--rc) 26%, transparent), transparent 70%), radial-gradient(120% 60% at 50% 115%, color-mix(in srgb, var(--rc) 18%, transparent), transparent 70%); }
+#pr4.on .cel-tint { opacity: 1; } #pr4.out .cel-tint { opacity: 0; transition-duration: .3s; }
+#pr4.god .cel-tint { background: radial-gradient(60% 45% at 50% 40%, rgba(122,92,255,.32), transparent 70%), radial-gradient(50% 40% at 15% 20%, rgba(255,79,216,.2), transparent 70%), radial-gradient(50% 40% at 85% 75%, rgba(63,216,255,.2), transparent 70%); }
+#pr4 .pr10 { position: relative; z-index: 1; }
+#pr4 .cel-fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+#pr4 .cel-flash { position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: 0; background: radial-gradient(circle at 50% var(--fy, 40%), #fff, color-mix(in srgb, var(--rc) 55%, #fff) 28%, transparent 70%); }
+#pr4 .cel-flash.go { animation: celFlash .9s ease-out; } @keyframes celFlash { 0% { opacity: .8; } 100% { opacity: 0; } }
+#pr4 .pr10.hit .pr10-rw { animation: celPop .55s cubic-bezier(.2,1.6,.4,1); } @keyframes celPop { 35% { transform: scale(1.07); } }
+.cel-a .pr10-sym .achb { filter: drop-shadow(0 10px 16px rgba(0,0,0,.55)); }
+.cel-a .cel-av b { font-size: 30px; letter-spacing: -.01em; color: var(--rc); } .cel-a .cel-av b.god-text { color: transparent; }
+.cel-a .pr10-r { justify-content: center; } .cel-a .pr10-r span { flex: none; color: rgba(255,255,255,.72); }
+.cel-more { margin: 12px 0 4px; padding: 8px 10px 9px; border-radius: 12px; display: grid; gap: 5px; text-align: left; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); }
+.cel-more > small { font-size: 9.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.cel-more > div { display: flex; align-items: center; min-width: 0; font-size: 12.5px; color: #ececf1; }
+.cel-more > div b { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cel-more > div span { flex: none; margin-left: 8px; color: rgba(255,255,255,.62); font-variant-numeric: tabular-nums; }
+.cel-more > .cel-more-n { color: rgba(255,255,255,.55); font-weight: 600; }
+.cel-more > div.new { animation: celNew .7s ease-out; } @keyframes celNew { from { opacity: 0; transform: translateY(6px); } }
+#rkasc .cel-more { margin-top: 14px; }
+.cel-lab { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .cel-lab .chip { cursor: pointer; } .cel-lab .chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .celp, .celp.in, .celp.out, .celp.bump .celp-ic { animation: none !important; transform: translate(-50%, 0) !important; transition: opacity .2s; }
+  .celp.in { opacity: 1; } .celp.out { opacity: 0; } .celp-sp, .celp-sh, .celp-ic::before, .celp-ic::after { display: none; }
+  #pr4 .pr10, #pr4.on .pr10, #pr4.out .pr10, #pr4 .pr10 .pr10-rw { transform: none !important; transition: opacity .2s !important; }
+  #pr4 .pr10 *, #pr4 .pr10 *::before, #pr4 .pr10 *::after, #pr4 .pr10::before, #pr4 .cel-flash, .cel-more > div.new { animation: none !important; }
+}
 
 /* Bestwerte v3: Karte durchgehend in Rangfarbe getönt, Mini-Ring mit Rang-Zeichen, gedämpfte Zweitschrift */
 .exc { padding: 13px 14px 9px 13px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 15%, #141417) 0%, color-mix(in srgb, var(--c) 7%, #121215) 50%, color-mix(in srgb, var(--c) 18%, #141417) 100%); border-color: color-mix(in srgb, var(--c) 28%, rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 6px 18px rgba(0,0,0,.25); }
@@ -3675,7 +3506,7 @@ html.ui3 #view-perf .rl.rk3l.on { background: color-mix(in srgb, var(--rc) 22%, 
 html.ui3 #view-perf .rl.rk3l.lock { background: rgba(8,8,12,.32); border-color: rgba(255,255,255,.05); }
 html.ui3 #view-perf .rl.rk3l.lock b { opacity: .78; }
 /* Erfolge und Bestwerte: schlichte Karten, Ring in der Akzentfarbe, Symbol in Schriftfarbe */
-html.ui3 #view-perf :is(.exc, .exq-top, .exr-tab > div, .exq) { --c: var(--accent) !important; }
+html.ui3 #view-perf :is(.exc, .exq-top, .exr-tab > div) { --c: var(--accent) !important; }
 html.ui3 #view-perf .exc, html.ui3 #view-perf .exc.god { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
 html.ui3 #view-perf .exc::before { display: none !important; }
 html.ui3 #view-perf .exc-ring { background: none; }
@@ -3703,7 +3534,7 @@ html.ui3 #view-perf .exq-cols em { background: color-mix(in srgb, var(--text) 24
 html.ui3 #view-perf .exq-cols .top em { background: var(--accent) !important; }
 html.ui3 #view-perf .exq-cols :is(.top b, .top span) { color: var(--accent); }
 /* Höchste Stufe: kein Farbverlauf, keine Animation – einfach in der Akzentfarbe */
-html.ui3 #view-perf :is(.exc, .exq-top) :is(.god-text, .exq-r em.god-text, .exq-hx b.god-text) { background: none !important; background-image: none !important; -webkit-text-fill-color: currentColor !important; color: var(--accent) !important; animation: none !important; text-shadow: none !important; filter: none !important; }
+html.ui3 #view-perf :is(.exc, .exq-top) :is(.god-text, .exq-hx b.god-text) { background: none !important; background-image: none !important; -webkit-text-fill-color: currentColor !important; color: var(--accent) !important; animation: none !important; text-shadow: none !important; filter: none !important; }
 /* Keine Farbanimationen bei Erfolgen und Bestwerten (Stufenlisten klappen weich auf) */
 html.ui3 #view-perf :is(.exc, .exq-top, .kpis) :is(*, *::before, *::after):not(.exr-tab) { animation: none !important; }
 html.ui3 #view-perf :is(.exc, .exq-top) { animation: none !important; }
@@ -5204,7 +5035,7 @@ function bestBefore(name, mode, date) {
   }
   return best;
 }
-function checkPR(i) {
+function checkPR(i, j) {
   const e = S.workout?.exercises?.[i]; if (!e || !S.allWo) return;
   const cur = prValue(e), prev = bestBefore(e.name, exMode(e), S.trainDate);
   const tag = e.name + "|" + exMode(e), m = exMode(e), d = exrDef(e.name, e.group, m, exWeighted(e));
@@ -5218,7 +5049,7 @@ function checkPR(i) {
     (S.workout.placed ||= []).push(tag);
     prShow(e.name, m, prText(e), "", "PLATZ", { d, v0: 0, v1: exrVal(d, cur), place: true });
     saveWorkout();
-  }
+  } else progCheck(e, j);
 }
 // Lauf-Rekorde: schnellstes Tempo (ab 1 km) und weiteste Strecke
 function runBest(date) { let km = 0, pace = Infinity, kmD = "", paceD = "";
@@ -5404,7 +5235,7 @@ function checkRank() {
   if (!S.allWo) return;
   const st = rankState(); setTimeout(zAchCheck, 50);
   if (isV2()) setTimeout(() => raPrewarm(st.placed ? (st.next ? [[st.tier + 1, false]] : []) : [[0, true]]), 4000);
-  if (!S.rankPlaced && st.placed) { S.rankPlaced = true; setDoc(userRef(), { rankPlaced: true }, { merge: true }).catch(() => {}); if (isV2() && st.hist.length <= 2 && st.tier === 0) setTimeout(() => rkAsc(-1, 0, { pct: 0 }), 400); }
+  if (!S.rankPlaced && st.placed) { S.rankPlaced = true; setDoc(userRef(), { rankPlaced: true }, { merge: true }).catch(() => {}); if (isV2() && st.hist.length <= 2 && st.tier === 0) setTimeout(() => celPush({ k: "rank", from: -1, to: 0, opt: { pct: 0 }, t: 0 }), 400); }
   const seen = S.rankSeen, prevPeak = st.hist.slice(0, -1).reduce((m, h) => Math.max(m, rankOf(h.y)), 0);
   if (S.rankBest == null) { S.rankBest = Math.max(seen ?? st.tier, prevPeak); setDoc(userRef(), { rankBest: S.rankBest }, { merge: true }).catch(() => {}); }
   if (seen == null) { S.rankSeen = st.tier; setDoc(userRef(), { rankSeen: st.tier }, { merge: true }).catch(() => {}); return; }
@@ -5519,7 +5350,7 @@ function friendLine(c) {
   const rows = frFriends().map(p => ({ p, s: p.stats?.[c.icon] })).filter(x => x.s && x.s.v > 0);
   if (!rows.length) return "";
   const all = [{ me: true, name: "Du", v: c.v }, ...rows.map(x => ({ name: x.p.name, v: x.s.v, g: x.s.g }))].sort((a, b) => b.v - a.v);
-  const pos = all.findIndex(x => x.me) + 1, val = v => c.fmt ? c.fmt(v) : fmtN(v, c.dec ? 1 : 0) + (c.u || "");
+  const pos = all.findIndex(x => x.me) + 1, val = v => c.fmt ? rkDot(Math.max(0, v)) + c.fmt(v) : fmtN(v, c.dec ? 1 : 0) + (c.u || "");
   return `<div class="ach-fr"><span class="ach-fr-pos">${li(pos === 1 && c.v > 0 ? "trophy" : "users", 14)} Platz ${pos} von ${all.length}</span><span class="ach-fr-l">${all.slice(0, 4).map(x => {
     const lv = x.me ? c.lvl : (x.g || c.goals).filter(g => x.v >= g).length, ti = c.fmt ? Math.max(0, x.v) : lv - 1, col = lv ? "var(--accent)" : "var(--muted)";   // ruhig: Freunde in der Akzentfarbe statt Stufenfarben
     return `<span class="ach-fr-c ${x.me ? "me" : ""}">${avatar(x.name, col, 20)}${val(x.v)}</span>`; }).join("")}</span></div>`;
@@ -5720,15 +5551,9 @@ function renderStart() {
     </div>${week.replace('class="week"', 'class="week v2week"')}`;
   card.replaceWith(...box.childNodes);
 }
-// Training: Knopf zur Spielwiese im Kopf
 function renderTrain() {
   renderTrainV1();
   if (!isV2()) return;
-  const hd = $("#view-train header.top"); if (!hd || hd.querySelector(".pg-open")) return renderTrainV3Hook();
-  if (isV3()) return renderTrainV3Hook();
-  const b = document.createElement("button"); b.className = "pg-open"; b.dataset.pg = "open";
-  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg>Spielwiese${PG.w.some(pgRunning) ? '<span class="dot"></span>' : ""}`;
-  hd.appendChild(b);
   renderTrainV3Hook();
 }
 
@@ -6645,7 +6470,7 @@ function w3AddSet(ex, m, reps, extra = null) {
   if (ei < ex.sets.length) { ex.sets[ei] = { ...ns, ...(ex.sets[ei]._ph ? { _ph: ex.sets[ei]._ph } : {}) }; nr = ei + 1; } else { ex.sets.push(ns); nr = ex.sets.length; }
   W3.si = extra ? w3SiDef(ex) : ei + 1;
   saveWorkout(false); pgBeep(1046, 90); pgBuzz(30);
-  { const xi = (S.workout?.exercises || []).indexOf(ex); if (xi >= 0) setTimeout(() => checkPR(xi), 350); }
+  { const xi = (S.workout?.exercises || []).indexOf(ex); if (xi >= 0) setTimeout(() => checkPR(xi, nr - 1), 350); }
   toast(extra ? `✓ Satz ${nr}: ${ns.reps ? ns.reps + " Wdh." : fmtSec(ns.sec)} in ${fmtMs((extra.dur || 0) * 1000, false)} gespeichert` : `✓ Satz ${nr} gespeichert`);
   w3Load(ex);
   if (!extra && tbLogSaved()) { W3T.cnt = 0; w3TSave(); w3Render(); return; }
@@ -7981,19 +7806,14 @@ const PR3_ICO = {
   time: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>', pace: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>',
   reps: '<path d="M12 2.5c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>',
 };
-function pr3Show(name, mode, txt, prevTxt, label, rk) {
-  $("#pr4")?.remove(); clearTimeout(pr3Show._t); prStop();
-  const place = !!rk?.place, d = rk?.d, A = d ? (place ? { t: -1, pct: 0 } : exrInfo(d, rk.v0)) : null, B = d ? exrInfo(d, rk.v1) : null, up = d && B.t > A.t;
+function pr3Show(name, mode, txt, prevTxt, label, rk, more = []) {
+  celKill(); clearTimeout(pr3Show._t); prStop(); more = (more || []).slice();
+  const RM = celRM(), place = !!rk?.place, d = rk?.d, A = d ? (place ? { t: -1, pct: 0 } : exrInfo(d, rk.v0)) : null, B = d ? exrInfo(d, rk.v1) : null, up = d && B.t > A.t;
   const fn = /^Laufen/.test(name) ? "Laufen" : name, k = place ? "Erste Einheit" : label === "TEMPO" ? "Neues bestes Tempo" : label === "STRECKE" ? "Neue Bestweite" : "Neuer Bestwert";
-  // Aufstieg / Einstufung: wie beim Haupt-Rang (Ring lädt, Zeichen zerspringt, neues Zeichen) – nur mit dem Übungs-Symbol
-  const ascend = () => { const fin = exrInfo(d, rk.v1), n = RANKS[B.t].n, sz = s => Math.round(s * .8);
-    rkAsc(place ? -1 : A.t, B.t, { pct: place ? 0 : Math.max(.05, Math.min(.9, A.pct / 100)),
-      k: `${place ? "Einstufung" : "Übungsrang"} · ${esc(name)}`, s: place ? `Mit deiner ersten Einheit startest du in <b>${n}</b>.` : `${esc(txt)} – Aufstieg in <b>${n}</b>.`,
-      s2: fin.nx != null ? `Nächste Stufe: ${RANKS[fin.nx].n} ab ${exrShort(d, exrNeed(d, fin.nx))}` : "Höchste Stufe erreicht – GOD-LEVEL." }); };
-  // Aufstieg oder Einstufung: direkt die echte Rang-Aufstiegs-Animation (gleich wie beim Haupt-Rang)
-  // Aufstieg bei Übungen: bleibt in der Bestwert-Karte (die große Rang-Animation gehört nur dem Haupt-Rang)
-  // Bestwert-Karte im Stil der Rang-Karte: Rangzeichen mit Fortschrittsring; bei neuer Stufe wechselt das Zeichen in der Karte
-  const t0 = d ? A.t : -1, colOf = tt => tt >= 0 ? RK_FX[tt] : "#9a9aa6", col = colOf(t0), w = document.createElement("div"); w.id = "pr4";
+  // Bestwert-Karte im Stil der Rang-Karte: Rangzeichen mit Fortschrittsring; bei neuer Stufe wechselt das Zeichen in der Karte.
+  // Licht wie beim Rangaufstieg: Einschlag mit Druckwelle und Strahlen, Funken laden den Ring auf, bei neuer Stufe zusätzlich Lichtsäule und Blitz.
+  const t0 = d ? A.t : -1, colOf = tt => tt >= 0 ? RK_FX[tt] : "#9a9aa6", col = d ? colOf(t0) : celCol(celMyTier()), w = document.createElement("div"); w.id = "pr4";
+  w.style.setProperty("--rc", col); w.classList.toggle("god", t0 >= 10);
   const nm = String(txt).match(/^(\d+(?:[.,]\d+)?)(.*)$/), pm = String(prevTxt || "").match(/^(\d+(?:[.,]\d+)?)/), num = s => parseFloat(String(s).replace(",", "."));
   const C = 2 * Math.PI * 46, p0 = d ? A.pct : 0, pEnd = d ? (B.nx != null ? B.pct : 100) : 0;
   const symOf = tt => tt >= 0 ? `<span class="pr10-gl ${tt >= 10 ? "god" : ""}">${rkGl(tt)}</span>` : `<span class="pr10-unr"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#131318" stroke="#3a3a44" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="none" stroke="#2a2a33" stroke-width="2" stroke-dasharray="4 6"/><text x="50" y="62" text-anchor="middle" font-size="32" font-weight="800" fill="#5a5a66">?</text></svg></span>`;
@@ -8001,17 +7821,22 @@ function pr3Show(name, mode, txt, prevTxt, label, rk) {
   const restOf = (tt, inf) => tt < 0 ? "Noch nicht eingestuft" : inf.nx != null ? `${esc(String(inf.rest).replace(/^noch\s+/, "noch "))} bis ${RANKS[inf.nx].n}` : "Höchste Stufe erreicht";
   const ring = d ? `<svg class="rk3-pr" viewBox="0 0 100 100">${godRing}<circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><g class="pr10-spark">${[...Array(8)].map((_, i) => { const a = i * 45 * Math.PI / 180, q = 46 + (i % 2 ? 5 : 2); return `<circle cx="${(50 + Math.cos(a) * q).toFixed(1)}" cy="${(50 + Math.sin(a) * q).toFixed(1)}" r="${i % 2 ? .9 : 1.5}" fill="${["#fff", "#FFB8EE", "#9FE9FF", "#FFE29A"][i % 4]}"/>`; }).join("")}</g><circle class="rk3-prc pr10-arc" cx="50" cy="50" r="46" fill="none" stroke="${t0 >= 10 ? "url(#pr10cos)" : col}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" transform="rotate(-90 50 50)"/><circle class="pr10-dot" r="3.4" fill="#fff" stroke="${col}" stroke-width="1.6" cx="50" cy="4"/></svg><div class="pr10-sym">${symOf(t0)}</div>`
     : `<span class="pr10-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg></span>`;
-  w.innerHTML = `<div class="pr10 card rank-card rk3c ${t0 >= 10 ? "god rk3god" : ""}" style="--rc:${col};--tc:${col}">
+  w.innerHTML = `<div class="cel-tint"></div><div class="pr10 card rank-card rk3c ${t0 >= 10 ? "god rk3god" : ""}" style="--rc:${col};--tc:${col}">
     <div class="pr10-top"><div class="rk3-ringw pr10-rw">${ring}<i class="pr10-burst"></i></div></div>
     <div class="pr10-k">${esc(k)}</div><div class="pr10-n">${esc(name)}</div>
     <div class="pr10-v"><b class="pr10-num">${nm ? esc(nm[1]) : esc(txt)}</b>${nm ? `<span>${esc(nm[2])}</span>` : ""}</div>${prevTxt ? `<div class="pr10-p">vorher ${esc(prevTxt)}</div>` : ""}
-    ${d ? `<div class="pr10-r"><b class="pr10-rn ${t0 >= 10 ? "god-text" : ""}">${t0 >= 0 ? exrName(t0) : "Ohne Rang"}</b><i></i><span class="pr10-rs">${restOf(t0, A)}</span><em class="pr10-pc">${Math.floor(p0)} %</em></div>` : ""}
-    <button class="btn block pr10-ok" data-pr3="ok">Weiter</button></div>`;
-  document.body.appendChild(w); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("on")));
+    ${d ? `<div class="pr10-r"><b class="pr10-rn ${t0 >= 10 ? "god-text" : ""}">${t0 >= 0 ? rkDot(t0) + exrName(t0) : "Ohne Rang"}</b><i></i><span class="pr10-rs">${restOf(t0, A)}</span><em class="pr10-pc">${Math.floor(p0)} %</em></div>` : ""}
+    ${celMore(more)}<button class="btn block pr10-ok" data-pr3="ok">Weiter</button></div>`;
+  document.body.appendChild(w); const fx = RM ? null : celFx(w, col, t0 >= 10); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("on")));
   if (navigator.vibrate) try { navigator.vibrate([25, 40, 50]); } catch {}
-  let alive = true; const close = () => { if (!w.isConnected) return; alive = false; w.classList.remove("on"); w.classList.add("out"); setTimeout(() => w.remove(), 320); };
-  w.addEventListener("click", e => { if (e.target === w || e.target.closest("[data-pr3]")) close(); });
-  const sleep = ms => new Promise(r => setTimeout(r, ms)), card = w.querySelector(".pr10"); let maxed = false;
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), card = w.querySelector(".pr10"); let maxed = false, alive = true, fin0 = false, hurried = false;
+  const close = () => { if (!alive) return; alive = false; clearTimeout(pr3Show._t); w.classList.remove("on"); w.classList.add("out"); setTimeout(() => { fx?.stop(); w.remove(); }, 320); celDone(); };
+  const arm = ms => { clearTimeout(pr3Show._t); pr3Show._t = setTimeout(close, ms); }, fin = ms => { fin0 = true; card.classList.add("done"); arm(hurried ? 1000 : ms); };
+  // weitere Ereignisse während die Karte offen ist: unter „Außerdem“ aufnehmen (der kleine Fortschritt derselben Übung steckt schon im Bestwert)
+  CEL.open = { k: "pr", el: w, add: ev => { if (ev.k === "rank") return false; if (ev.k === "prog" && ev.name === name) return true; celMoreAdd(card, card.querySelector(".pr10-ok"), more, ev); if (fin0) arm(3200); return true; },
+    hurry: () => { hurried = true; if (fin0) arm(1000); }, kill: () => { alive = false; clearTimeout(pr3Show._t); fx?.stop(); w.remove(); CEL.open = null; } };
+  celTapClose(w, close);
+  const ctr = () => { const r = w.querySelector(".pr10-rw").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const setP = v => { const arc = w.querySelector(".pr10-arc"), dot = w.querySelector(".pr10-dot"), pc = w.querySelector(".pr10-pc"); if (!arc) return;
     arc.setAttribute("stroke-dashoffset", (C * (1 - v / 100)).toFixed(2)); const an = (v / 100 * 360 - 90) * Math.PI / 180; dot.setAttribute("cx", (50 + Math.cos(an) * 46).toFixed(2)); dot.setAttribute("cy", (50 + Math.sin(an) * 46).toFixed(2));
     dot.style.opacity = v > 1 ? 1 : 0; if (pc) pc.textContent = maxed ? "MAX" : Math.floor(v) + " %"; };
@@ -8024,27 +7849,33 @@ function pr3Show(name, mode, txt, prevTxt, label, rk) {
       if (s !== el.textContent) { el.textContent = s; const q = Math.floor(p * 12); if (q !== last && sndOn()) { last = q; prClick(); } }
       if (p < 1) requestAnimationFrame(step); else { el.textContent = nm[1]; card.classList.add("hit"); res(); } };
     setTimeout(() => requestAnimationFrame(step), 380); });
+  // neue Stufe: Zeichen, Farben und Texte wechseln
+  const applyUp = () => { const nc = colOf(B.t); w.querySelector(".pr10-sym").innerHTML = symOf(B.t);
+    card.style.setProperty("--rc", nc); card.style.setProperty("--tc", nc); card.classList.toggle("god", B.t >= 10); card.classList.toggle("rk3god", B.t >= 10); w.style.setProperty("--rc", nc); w.classList.toggle("god", B.t >= 10);
+    w.querySelector(".pr10-arc").setAttribute("stroke", B.t >= 10 ? "url(#pr10cos)" : nc); w.querySelector(".pr10-dot").setAttribute("stroke", nc);
+    const rn = w.querySelector(".pr10-rn"); rn.innerHTML = rkDot(B.t) + exrName(B.t); rn.classList.toggle("god-text", B.t >= 10); w.querySelector(".pr10-rs").innerHTML = restOf(B.t, B);
+    w.querySelector(".pr10-k").textContent = place ? "Eingestuft" : B.t - Math.max(0, A.t) > 1 ? `${B.t - Math.max(0, A.t)} Stufen aufgestiegen` : "Neue Stufe";
+    maxed = B.nx == null; return nc; };
   (async () => {
+    // „Bewegung reduzieren“: gleich das Endbild, ohne Zählen, Laden und Licht
+    if (RM) { const el = w.querySelector(".pr10-num"); if (el && nm) el.textContent = nm[1]; if (up) { applyUp(); card.classList.add("lvl"); } setP(d ? pEnd : 0); if (sndOn()) { if (up) prFull(B.t); else prChime(false); } return fin(up ? 5200 : 4200); }
     await count(); if (!alive) return;
-    if (!d) { card.classList.add("done"); if (sndOn()) prChime(false); pr3Show._t = setTimeout(close, 4200); return; }
+    { const [x, y] = ctr(); fx?.burst(x, y, up ? .45 : .6); fx?.sweep(y, up ? .4 : .55); }
+    if (!d) { if (sndOn()) prChime(false); const [x, y] = ctr(); fx?.embers(x, y, 1800, 7); return fin(3800); }
     await sleep(150); if (!alive) return;
     const to1 = up ? 100 : pEnd, dur = up ? 1000 : 900;
-    if (to1 > p0) { if (sndOn()) prCharge(dur / 1000, p0 / 100, to1 / 100, Math.max(0, t0)); card.classList.add("chg"); await run(p0, to1, dur); card.classList.remove("chg"); }
+    if (to1 > p0) { if (sndOn()) prCharge(dur / 1000, p0 / 100, to1 / 100, Math.max(0, t0)); card.classList.add("chg"); { const [x, y] = ctr(); fx?.charge(x, y, dur, up ? .85 : .4); } await run(p0, to1, dur); card.classList.remove("chg"); }
     if (!alive) return;
-    if (!up) { card.classList.add("done"); if (sndOn()) prChime(false); pr3Show._t = setTimeout(close, 4500); return; }
-    // neue Stufe: Ring leuchtet voll auf, altes Zeichen geht, neues Zeichen setzt sich mit Lichtring ein, Farbe wechselt
+    if (!up) { if (sndOn()) prChime(false); const [x, y] = ctr(); fx?.embers(x, y, 2000, 8); return fin(4200); }
+    // neue Stufe: Ring leuchtet voll auf, altes Zeichen geht, neues Zeichen schlägt mit Lichtsäule, Blitz und Druckwelle ein, Farbe wechselt
     card.classList.add("full"); await sleep(260); if (!alive) return;
-    const nc = colOf(B.t), symW = w.querySelector(".pr10-sym"), old = symW.firstElementChild;
-    old.classList.add("pr10-out"); await sleep(230); if (!alive) return;
-    symW.innerHTML = symOf(B.t); symW.firstElementChild.classList.add("pr10-in");
-    card.style.setProperty("--rc", nc); card.style.setProperty("--tc", nc); card.classList.toggle("god", B.t >= 10); card.classList.toggle("rk3god", B.t >= 10);
-    w.querySelector(".pr10-arc").setAttribute("stroke", B.t >= 10 ? "url(#pr10cos)" : nc); w.querySelector(".pr10-dot").setAttribute("stroke", nc);
-    const rn = w.querySelector(".pr10-rn"); rn.textContent = exrName(B.t); rn.classList.toggle("god-text", B.t >= 10); w.querySelector(".pr10-rs").innerHTML = restOf(B.t, B);
-    w.querySelector(".pr10-k").textContent = place ? "Eingestuft" : B.t - Math.max(0, A.t) > 1 ? `${B.t - Math.max(0, A.t)} Stufen aufgestiegen` : "Neue Stufe";
-    card.classList.remove("full"); card.classList.add("lvl"); maxed = B.nx == null; setP(0);
+    w.querySelector(".pr10-sym").firstElementChild?.classList.add("pr10-out"); await sleep(230); if (!alive) return;
+    const nc = applyUp(); w.querySelector(".pr10-sym").firstElementChild?.classList.add("pr10-in");
+    card.classList.remove("full"); card.classList.add("lvl"); setP(0);
+    { const [x, y] = ctr(); if (fx) { fx.setCol(nc, B.t >= 10); fx.column(x, y, 1); fx.burst(x, y, B.t - Math.max(0, A.t) > 1 || B.t >= 10 ? 1.3 : 1.05); fx.sweep(y, 1); fx.embers(x, y, 3000, 12); } celFlash(w, y); }
     if (sndOn()) prFull(B.t); if (navigator.vibrate) try { navigator.vibrate([20, 30, 70]); } catch {}
     await sleep(500); if (!alive) return; await run(0, pEnd, 800); if (!alive) return;
-    card.classList.add("done"); pr3Show._t = setTimeout(close, 5200);
+    fin(5200);
   })();
 }
 // ===== Klang-Set für Bestwerte: Glocken mit echten Obertönen, Hall-Raum, Bass-Schlag (alles Web Audio, Musik anderer Apps läuft weiter) =====
@@ -8150,10 +7981,7 @@ function softTone(len = 3, big = false) {
 
 // Einstellungen: Pokale ansehen, Animationen testen, Töne
 function trophyPrefsHTML(th) {
-  if (isV2()) return ""; if (false) return `<h2>Rang-Aufstieg</h2>
-    <p class="muted" style="font-size:12.5px;margin:10px 0 10px">Schau dir die Aufstiege an, die du schon erreicht hast.</p>
-    <div class="tp-grid">${RANKS.map((r, i) => { const got = (S.rankBest ?? 0) >= i;
-      return `<button class="tp-t ${got ? "" : "lock"}" data-action="${got ? "ratest" : ""}" data-ft="${i - 1}:${i}" ${got ? "" : `data-tplock="${i}"`}><span class="tp-ic tp-sym">${rkSym(i, 52)}${got ? "" : `<i class="tp-lock">${LOCK3}</i>`}</span><b class="${r.god ? "god-text" : ""}">${r.n}</b><small>${got ? "Ansehen" : "noch gesperrt"}</small></button>`; }).join("")}</div>`;
+  if (isV2()) return "";
   return `<h2>Pokale & Animationen</h2>
     <div class="v2row"><div><b>Töne bei Animationen</b><small>Ein warmer, ruhiger Ton beim Rang-Aufstieg und bei neuen Bestwerten</small></div><button class="v2tog ${th.snd !== false ? "on" : ""}" data-v2a="snd"></button></div>
     <div class="tp-grid">${RANKS.map((r, i) => { const got = (S.rankBest ?? 0) >= i;
@@ -8203,7 +8031,6 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-wlfx
 function rankFxUnlocks(tier) { return FX_WALLS.filter(w => w.tier === tier).map(w => ({ icon: `<span style="width:30px;height:30px;border-radius:9px;background:${fxPrev(w)};display:inline-block"></span>`, n: `Hintergrund „${w.n}“`, d: "Mit leichter Bewegung – unter Hintergründe → Rang-Hintergründe." })); }
 
 document.addEventListener("click", e => {
-  if (e.target.closest("[data-pr3test]")) { closeSheet(); setTimeout(() => pr3Show("Bankdrücken", "weight", "70 kg × 8", "67,5 kg × 8", "REKORD"), 150); return; }
   const l = e.target.closest("[data-tplock]"); if (l) toast(isV2() ? `Wird freigeschaltet, sobald du ${RANKS[+l.dataset.tplock].n} erreichst` : `🔒 Den ${RANKS[+l.dataset.tplock].n}-Pokal bekommst du, sobald du ${RANKS[+l.dataset.tplock].n} erreichst`);
 });
 
@@ -8887,7 +8714,6 @@ const FR3_INFO = ["Glut – warme Funken kreisen um einen glimmenden Ring", "Ste
   "Rubin-Kometen – vier Kometen mit Leuchtschweif kreisen in zwei Richtungen", "Feuerring – Flammenbögen rasen um den Ring, Funkenflug", "Nova – zwei Strahlenringe drehen gegeneinander, Stern oben",
   "Mythos – wieder der ursprüngliche Rahmen", "GOD-LEVEL – unverändert"];
 
-const FR3_LET_OLD = [["#F0A35E", "#C4672A"], ["#D6E6FF", "#7FA6D9"], ["#FFD24A", "#E89A00"], ["#8BF3E2", "#2FB8A8"], ["#9DC0FF", "#3D6BFF"], ["#7CF2B2", "#13B865"], ["#FF8A9C", "#D3163C"], ["#FFBE5C", "#FF6A00"], ["#FFA6E6", "#D63AB0"]];
 function fr3Dome(id) { return `<defs><radialGradient id="${id}v" cx="60" cy="60" r="51.5" gradientUnits="userSpaceOnUse"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
     <radialGradient id="${id}s" cx="44" cy="40" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
   <circle cx="60" cy="60" r="51.5" fill="url(#${id}v)"/><circle cx="60" cy="60" r="51.5" fill="url(#${id}s)"/>
@@ -9530,7 +9356,7 @@ function rkAsc(from, to, opt = {}) {
     <div class="ra-txt"><div class="ra-k">${opt.k || (place ? "Einstufung" : "Rangaufstieg")}</div><div class="ra-n ${god ? "god-text" : ""}">${r.n}</div>
       <div class="ra-s">${opt.s || (place ? `Du wurdest in <b>${r.n}</b> eingestuft.` : `Herzlichen Glückwunsch zum Aufstieg in <b>${r.n}</b>.`)}</div>
       <div class="ra-s2">${opt.s2 || (god ? "Ganz oben angekommen. Jetzt heißt es: halten." : `Ab jetzt kostet dein Rang ${String(r.cost).replace(".", ",")} RP pro Tag.`)}</div>
-      <button class="ra-btn" data-raclose="1">Weiter</button></div>`;
+      ${celMore(opt.more)}<button class="ra-btn" data-raclose="1">Weiter</button></div>`;
   document.body.appendChild(W);
   const $q = s => W.querySelector(s), $a = s => [...W.querySelectorAll(s)];
   const bg = $q(".ra-bg"), tint = $q(".ra-tint"), emb = $q(".ra-emb"), ring = $q(".ra-ring"), prc = $q(".ra-prc"), old = $q(".ra-old"), ops = $a(".ra-op"), nps = $a(".ra-np"), nw = $q(".ra-new"), glow = $q(".ra-glow"), flash = $q(".ra-flash"), hint = $q(".ra-hint"), txt = $q(".ra-txt"), cv = $q(".ra-fx"), cx = cv.getContext("2d");
@@ -9638,20 +9464,25 @@ function rkAsc(from, to, opt = {}) {
     if (t > T_IDLE) for (let i = 0; i < (god ? 22 : 14); i++) { const ph = ((tt * .28 + i * .618) % 1), x = X + Math.sin(i * 7.3 + tt * .6) * (40 + i * 4), y = Y + 70 - ph * 220; dot(x, y, 6, cols[i % cols.length], Math.sin(ph * Math.PI) * .7 * cl((t - T_IDLE) / 800)); }
     cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
   };
-  W._render = render; W._tap = t => { if (!tapT) tapT = t; };
+  W._render = render; W._tap = t => { if (!tapT) tapT = t; }; W._more = ev => celMoreAdd($q(".ra-txt"), $q(".ra-btn"), opt.more || (opt.more = []), ev);
+  // „Bewegung reduzieren“: ruhiges Standbild mit neuem Zeichen und Text, kein Ablauf
+  if (!opt.capture && celRM()) { document.documentElement.classList.add("ra-on"); bg.style.opacity = 1; go = true; tapT = T_IDLE; const still = () => render(T_IDLE + 1600); still(); addEventListener("resize", still); if (!opt.mute && sndOn()) prFull(to);
+    W.addEventListener("click", e => { if (!e.target.closest("[data-raclose]")) return; closed = true; W.classList.add("out"); document.documentElement.classList.remove("ra-on"); removeEventListener("resize", still); setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); try { opt.onClose && opt.onClose(); } catch {} }); return W; }
   if (!opt.capture) { document.documentElement.classList.add("ra-on"); let t0 = performance.now();
     let snd = null; const begin = buf => { if (go || closed) return; go = true; t0 = performance.now(); if (buf) snd = rkAscPlay(buf, 0); };
     bg.style.opacity = 1; if (opt.mute) begin(null); else { const pr = rkAscBuf(to, place); if (pr) { pr.then(begin); setTimeout(() => { if (!go) { begin(null); pr.then(buf => { if (buf && !closed) snd = rkAscPlay(buf, (performance.now() - t0) / 1000); }); } }, 4000); } else { begin(null); rkAscSound(to, place); } } if (navigator.vibrate) try { setTimeout(() => navigator.vibrate(30), T_BURST); setTimeout(() => navigator.vibrate([70, 40, 160]), T_IMP); } catch {}
     const loop = now => { if (!W.isConnected || closed) return; last = go ? now - t0 : 0; render(last); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-    W.addEventListener("click", e => { if (e.target.closest("[data-raclose]")) { closed = true; W.classList.add("out"); document.documentElement.classList.remove("ra-on"); try { snd && snd.stop && snd.stop(); } catch {} setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); return; }
+    W.addEventListener("click", e => { if (e.target.closest("[data-raclose]")) { closed = true; W.classList.add("out"); document.documentElement.classList.remove("ra-on"); try { snd && snd.stop && snd.stop(); } catch {} setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); try { opt.onClose && opt.onClose(); } catch {} return; }
       if (last > T_IDLE - 400 && !tapT) { tapT = last; rkAscTap(); } }); }
   return W;
 }
-function rkAscLab() { const st = rankState();
-  return `<div class="rk-sec"><b>Rang-Aufstieg testen</b><small>Spielt die Aufstiegs-Animation mit Sound ab (Ton am Handy an). Tippe am Ende auf das Symbol für den Text.</small><button class="btn" data-action="achtest" style="margin-top:8px;width:100%">Erfolgs-Meldung testen</button>
+function rkAscLab() {
+  return `<div class="rk-sec"><b>Erfolgsmeldung testen</b><small>Spielt die neuen Animationen ab – nichts wird gespeichert. „Kleiner Fortschritt“ mehrmals tippen: er wird jedes Mal etwas größer.</small>
+    <div class="cel-lab">${[["prog", "Kleiner Fortschritt"], ["pr", "Neuer Bestwert"], ["ach", "Neuer Erfolg"], ["rank", "Rangaufstieg"], ["multi", "Mehrere zugleich"]].map(([k, n], i) => `<button class="chip ${i ? "" : "on"}" data-action="celv" data-celv="${k}">${n}</button>`).join("")}</div>
+    <button class="btn" data-action="celtest" style="margin-top:8px;width:100%">Erfolgsmeldung testen</button>
     <b style="display:block;margin-top:14px">Übungs-Animationen testen</b><small>Nur für dich – nichts wird gespeichert.</small><div class="ra-lab">${[["same", "Bestwert (gleiche Stufe)"], ["up", "Bestwert mit Aufstieg"], ["multi", "Mehrere Stufen auf einmal"], ["place", "Einranken (erste Einheit)"], ["run", "Lauf-Rekord (Tempo)"]].map(([k, n]) => `<button class="btn" data-action="exrtest" data-v="${k}">${n}</button>`).join("")}</div>
+    <b style="display:block;margin-top:14px">Rang-Aufstieg testen</b><small>Spielt die Aufstiegs-Animation mit Sound ab (Ton am Handy an). Tippe am Ende auf das Symbol für den Text.</small>
     <div class="ra-lab"><button class="btn" data-action="ratest" data-ft="-1:0">Einstufung → ${rkGl(0)} Bronze</button>${RANKS.slice(1).map((x, i) => `<button class="btn" data-action="ratest" data-ft="${i}:${i + 1}">${rkGl(i)} → ${rkGl(i + 1)} ${x.n}</button>`).join("")}</div></div>`; }
-
 /* ---------- Erfolge: Symbole statt Emojis, kleiner Rahmen in Rangfarben (eckig-rund) ---------- */
 const ZAG = {   // 24×24, Linien in currentColor; Klasse f = gefüllte Fläche (leicht transparent)
   dumbbell: `<path class="f" d="M5 8h2.5v8H5zM16.5 8H19v8h-2.5z"/><path d="M2.5 10v4M21.5 10v4M5 8h2.5v8H5zM16.5 8H19v8h-2.5zM7.5 12h9"/>`,
@@ -9718,18 +9549,182 @@ function zAchBadge(c, ti, sz = 46) { const on = ti >= 0, t = Math.min(10, Math.m
   const [lt, md, dk] = !on ? ["#55555e", "#3a3a42", "#26262c"] : t >= 10 ? ["#E9F7FF", "#8FA8FF", "#3A2A9A"] : t === 9 ? ["#F2E6FF", "#B983FF", "#5B2DBE"] : FR2_PAL[t];
   const g = !on ? "#6b6b76" : t >= 10 ? "#A9E8FF" : FR3_LET[t];
   return `<span class="achb ${on ? "" : "off"} ${t >= 10 && on ? "god" : ""}" style="--s:${sz}px;--lt:${lt};--md:${md};--dk:${dk};--g:${g}"><span class="achb-r"><span class="achb-c"><svg viewBox="0 0 24 24" aria-hidden="true">${ZAG[zAchKey(c)] || ZAG.medal}</svg></span></span></span>`; }
-// kurze Meldung oben, wenn ein Erfolg eine neue Stufe erreicht
-function zAchToast(c, ti) { if ($("#pr4")) return; document.querySelector(".ach-pop")?.remove(); const el = document.createElement("div"); el.className = "ach-pop" + (ti >= 10 ? " god" : ""); el.style.setProperty("--g", ti >= 10 ? "#A9E8FF" : RK_FX[ti]);
-  el.innerHTML = `<i class="ach-rim"></i><span class="ach-b">${zAchBadge(c, ti, 64)}</span><span class="ach-tx"><small>Erfolg · neue Stufe</small><b>${esc(c.n)}</b><em class="${ti >= 10 ? "god-text" : ""}">${RANKS[ti]?.n || ""}<span>Stufe ${ti + 1} von 11</span></em></span><i class="ach-shine"></i>`;
-  document.body.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); if (sndOn()) prChime(false);
-  const out = () => { el.classList.remove("in"); el.classList.add("out"); setTimeout(() => el.remove(), 450); };
-  el.addEventListener("click", out); setTimeout(out, 3900); }
-let zAchQ = [], zAchBusy = false;
-function zAchCheck() { if (!isV2() || !S.allWo || !S.daysFull) return; let seen = {}; try { seen = JSON.parse(localStorage.getItem("tracker-achlvl") || "null") || null; } catch { seen = null; }
+/* ===== Feiern: ein System für alle Erfolgsmomente =====
+   Stufen: kleiner Fortschritt (Pille oben, hält beim Eintragen nicht auf) < Bestwert < Erfolg < Rangaufstieg (am stärksten).
+   Farben immer in der Farbe des jeweiligen Rangs. Was kurz hintereinander kommt, wird zu einer Meldung zusammengefasst.
+   Große Meldungen lassen sich mit einem Tipp wegtippen. „Bewegung reduzieren“: keine Bewegung und keine Funken, nur sanftes Ein- und Ausblenden. */
+const celRM = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+const celCol = t => t >= 0 ? RK_FX[Math.min(10, t)] : "#9a9aa6";
+const celMyTier = () => { try { return S.allWo && S.daysFull ? rankState().tier : 0; } catch { return 0; } };
+// kleiner Punkt in der Farbe eines Rangs (steht vor dem Rangnamen)
+const rkDot = t => t == null || t < 0 ? "" : `<i class="rkdot ${t >= 10 ? "god" : ""}" style="--d:${RK_FX[Math.min(10, t)]}" aria-hidden="true"></i>`;
+// Licht-Effekte im Stil des Rangaufstiegs: Leucht-Sprites, Strahlen, Druckwellen, Funken. Das Bild läuft nur, solange ein Effekt aktiv ist.
+function celFx(host, col, god) {
+  const cv = document.createElement("canvas"); cv.className = "cel-fx"; host.appendChild(cv);
+  const cx = cv.getContext("2d"), DPR = Math.min(1.25, devicePixelRatio || 1); let Wd = 0, Ht = 0, cols = [];
+  const fit = () => { Wd = innerWidth; Ht = innerHeight; cv.width = Wd * DPR; cv.height = Ht * DPR; }; fit(); addEventListener("resize", fit);
+  const setCol = (c, g) => { col = c; god = g; cols = g ? ["#9FE9FF", "#ffffff", "#7A8CFF", "#FF6FD8"] : [c, fr3Mix(c, "#ffffff", .45)]; }; setCol(col, god);
+  const SPR = {}, spr = c => SPR[c] || (SPR[c] = (() => { const s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "#fff"); gr.addColorStop(.18, c); gr.addColorStop(.5, c + "55"); gr.addColorStop(1, c + "00"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s; })());
+  const dot = (x, y, r, c, al) => { if (al <= 0 || r <= 0) return; cx.globalAlpha = Math.min(1, al); cx.drawImage(spr(c), x - r, y - r, r * 2, r * 2); };
+  const path = (pts, w, c, al) => { if (al <= 0) return; for (const [ww, cc, aa] of [[w * 6, c, .14], [w * 2.4, c, .42], [w, "#ffffff", .9]]) { cx.globalAlpha = Math.min(1, al * aa); cx.strokeStyle = cc; cx.lineWidth = ww; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(pts[0][0], pts[0][1]); cx.lineTo(pts[1][0], pts[1][1]); cx.stroke(); } };
+  let seed = 17; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
+  const eo = x => 1 - Math.pow(1 - x, 3), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const L = []; let raf = 0, dead = false;
+  const tick = now => { raf = 0; if (dead) return; cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, Wd, Ht); cx.globalCompositeOperation = "lighter";
+    for (let i = L.length - 1; i >= 0; i--) { const f = L[i], p = (now - f.t0) / f.d; if (p >= 1) { L.splice(i, 1); continue; } if (p >= 0) f.f(p, now); }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over"; if (L.length) raf = requestAnimationFrame(tick); };
+  const add = (d, f, dl = 0) => { if (dead) return; L.push({ t0: performance.now() + dl, d, f }); if (!raf) raf = requestAnimationFrame(tick); };
+  return { cv, setCol,
+    // Aufladen: Funken ziehen sich in den Ring
+    charge(x, y, d, k = 1) { const n = Math.round(12 + 14 * k), c0 = cols; add(d, p => { for (let i = 0; i < n; i++) { const ph = (p * 1.7 + i / n) % 1, a = i * 2.39, rr = (80 + 70 * k) * (1 - ph * ph); dot(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 4 + 3 * k, c0[i % c0.length], Math.min(1, p * 5) * ph * .9); } }); },
+    // Einschlag: Lichtkern, Druckwellen, Strahlen und Funken – k regelt die Stärke
+    burst(x, y, k = 1, dl = 0) { const c0 = col, cs = cols;
+      const rays = [...Array(Math.round(6 + 16 * k))].map(() => ({ a: R(0, 6.283), l: R(80, 230) * (.55 + .6 * k), w: R(1, 2.3) }));
+      const sp = [...Array(Math.round(18 + 62 * k))].map((_, i) => ({ a: R(0, 6.283), s: R(60, 300) * (.55 + .6 * k), l: R(.5, 1), z: R(1.3, 3.1), c: cs[i % cs.length] }));
+      const waves = k >= .9 ? [[0, 320 * k, c0], [.12, 190 * k, "#ffffff"]] : [[0, 150 + 160 * k, c0]];
+      add(950 + 650 * k, p => { const q = 1 - p;
+        dot(x, y, (60 + 90 * k) * (1 - p * .4), c0, q * q * (.55 + .35 * k)); if (p < .22) dot(x, y, 40 + 50 * k, "#ffffff", (1 - p / .22) * (.6 + .3 * k));
+        const e = eo(cl(p * 1.4)); for (const r of rays) path([[x + Math.cos(r.a) * 24, y + Math.sin(r.a) * 24], [x + Math.cos(r.a) * r.l * (.3 + .7 * e), y + Math.sin(r.a) * r.l * (.3 + .7 * e)]], r.w, c0, q * q * .75);
+        for (const [d0, mx, c2] of waves) { const w = cl((p - d0) / (.7 - d0)); if (w <= 0 || w >= 1) continue; const rr = 30 + eo(w) * mx; cx.globalAlpha = (1 - w) * .8; cx.strokeStyle = c2; cx.lineWidth = 7 * (1 - w) + 1; cx.beginPath(); cx.ellipse(x, y, rr, rr * .92, 0, 0, 6.283); cx.stroke(); }
+        for (const s of sp) { const age = p / s.l; if (age >= 1) continue; const dd = s.s * eo(Math.min(1, p * 1.5)); dot(x + Math.cos(s.a) * dd, y + Math.sin(s.a) * dd + 60 * p * p, s.z * 3 * (1 - age), s.c, 1 - age); } }, dl); },
+    // Lichtlinie quer über den Bildschirm
+    sweep(y, k = 1, dl = 0) { const c0 = col; add(700 + 500 * k, p => { const gr = cx.createLinearGradient(0, 0, Wd, 0); gr.addColorStop(0, c0 + "00"); gr.addColorStop(.35, c0); gr.addColorStop(.5, "#ffffff"); gr.addColorStop(.65, c0); gr.addColorStop(1, c0 + "00");
+      const q = 1 - p, h = 2 + q * 4 * k; cx.fillStyle = gr; cx.globalAlpha = q * .75 * k; cx.fillRect(0, y - h / 2, Wd, h); cx.globalAlpha = q * .22 * k; cx.fillRect(0, y - h * 3, Wd, h * 6); }, dl); },
+    // Lichtsäule von oben (neue Stufe)
+    column(x, y, k = 1, dl = 0) { const c0 = col; add(1200, p => { const q = 1 - p, bw = 26 * q * q + 2, g = cx.createLinearGradient(x - bw * 3, 0, x + bw * 3, 0); g.addColorStop(0, c0 + "00"); g.addColorStop(.4, c0); g.addColorStop(.5, "#ffffff"); g.addColorStop(.6, c0); g.addColorStop(1, c0 + "00"); cx.globalAlpha = Math.min(1, q * 1.4) * k; cx.fillStyle = g; cx.fillRect(x - bw * 3, 0, bw * 6, y); }, dl); },
+    // ruhige, aufsteigende Glut
+    embers(x, y, d = 1800, n = 10) { const cs = cols; add(d, (p, now) => { const tt = now / 1000; for (let i = 0; i < n; i++) { const ph = (tt * .3 + i * .618) % 1; dot(x + Math.sin(i * 7.3 + tt * .6) * (30 + i * 4), y + 50 - ph * 170, 5, cs[i % cs.length], Math.sin(ph * Math.PI) * .55 * Math.min(1, p * 5, (1 - p) * 4)); } }); },
+    stop() { dead = true; if (raf) cancelAnimationFrame(raf); removeEventListener("resize", fit); cv.remove(); } };
+}
+function celFlash(host, y) { if (celRM()) return; const f = document.createElement("i"); f.className = "cel-flash"; f.style.setProperty("--fy", Math.round(y) + "px"); host.appendChild(f); requestAnimationFrame(() => f.classList.add("go")); setTimeout(() => f.remove(), 1000); }
+// jeder Tipp schließt eine große Meldung (kurz nach dem Öffnen, damit der auslösende Tipp nicht gleich schließt)
+function celTapClose(w, close) { setTimeout(() => { if (w.isConnected) w.addEventListener("click", close); }, 280); }
+// „Außerdem“: weitere Ereignisse, die gleichzeitig passiert sind
+function celLine(e) {
+  const lab = { prog: "Fortschritt", pr: e.a?.[4] === "PLATZ" ? "Eingestuft" : "Neuer Bestwert", ach: "Neuer Erfolg", rank: e.from < 0 ? "Einstufung" : "Rangaufstieg" }[e.k] || "";
+  const n = e.k === "ach" ? e.c?.n : e.k === "rank" ? "" : e.name, v = e.k === "prog" ? e.txt : e.k === "pr" ? e.a?.[2] : e.k === "ach" ? RANKS[Math.min(10, e.ti)]?.n : RANKS[e.to]?.n;
+  return `<div class="${e._new ? "new" : ""}">${rkDot(e.k === "rank" ? e.to : e.t ?? -1)}<b>${esc(lab)}${n ? ` · ${esc(n)}` : ""}</b><span>${esc(v || "")}</span></div>`; }
+const celMore = (rest, max = 3) => !rest?.length ? "" : `<div class="cel-more"><small>Außerdem</small>${rest.slice(-max).map(celLine).join("")}${rest.length > max ? `<div class="cel-more-n">und ${rest.length - max} weitere</div>` : ""}</div>`;
+function celMoreAdd(host, before, list, ev) { if (!host || !before) return; ev._new = true; list.push(ev);
+  const t = document.createElement("div"); t.innerHTML = celMore(list); const n = t.firstElementChild, m = host.querySelector(".cel-more"); delete ev._new; if (!n) return; m ? m.replaceWith(n) : before.before(n); }
+// Warteschlange: sammelt kurz, nimmt das größte Ereignis als Hauptmeldung, der Rest steht darunter
+const CEL = { q: [], tm: 0, open: null };
+const CEL_W = { prog: 1, pr: 2, ach: 3, rank: 4 };
+function celLive() { if (CEL.open && CEL.open.el && !CEL.open.el.isConnected) CEL.open = null; return CEL.open; }
+function celPush(ev) {
+  const o = celLive(); if (o) { if (o.add && o.add(ev)) return; CEL.q.push(ev); o.hurry && o.hurry(); return; }
+  CEL.q.push(ev); clearTimeout(CEL.tm); CEL.tm = setTimeout(celFlush, 300);
+}
+function celFlush() {
+  CEL.tm = 0; if (celLive()) return; let q = CEL.q.splice(0); if (!q.length) return;
+  const prN = new Set(q.filter(e => e.k === "pr").map(e => e.name)), seen = new Set();
+  q = q.filter(e => !(e.k === "prog" && prN.has(e.name))).filter(e => { const id = e.k + "|" + (e.k === "ach" ? e.c?.icon : e.k === "rank" ? e.to : e.name + "|" + (e.txt || "")); if (seen.has(id)) return false; seen.add(id); return true; });
+  const big = q.filter(e => e.k !== "prog"), small = q.filter(e => e.k === "prog");
+  if (!big.length) return celProg(small);
+  if (CELP.el && CELP.el.isConnected) { small.unshift(...CELP.items.filter(e => !prN.has(e.name) && !small.includes(e))); celProgOut(true); }
+  big.sort((a, b) => CEL_W[b.k] - CEL_W[a.k] || (b.w || 0) - (a.w || 0) || (b.to ?? b.t ?? 0) - (a.to ?? a.t ?? 0));
+  const top = big[0], rest = [...big.slice(1), ...small];
+  try { if (top.k === "rank") celRank(top, rest); else if (top.k === "ach") celAch(top, rest); else pr3Show(...top.a, rest); } catch (e) { console.log(e); CEL.open = null; }
+}
+function celDone() { CEL.open = null; if (CEL.q.length) { clearTimeout(CEL.tm); CEL.tm = setTimeout(celFlush, 260); } }
+function celKill() { const o = celLive(); if (o && o.kill) o.kill(); CEL.open = null; $("#pr4")?.remove(); }
+// Stufe 1 – kleiner Fortschritt: Pille oben, kurz und dezent, fängt keine Tipps ab
+const CELP = { el: null, items: [], tm: 0 };
+const CEL_UP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5l5.5-5.5 4 4 7-7.5"/><path d="M14.5 7.5H20v5.5"/></svg>`;
+function celProgOut(now) { const el = CELP.el; clearTimeout(CELP.tm); CELP.el = null; CELP.items = []; if (!el) return; if (now) return el.remove(); el.classList.add("out"); setTimeout(() => el.remove(), 340); }
+function celProg(list) {
+  if (!list?.length) return;
+  const fresh = !(CELP.el && CELP.el.isConnected && !CELP.el.classList.contains("out"));
+  if (fresh) celProgOut(true);
+  CELP.items.push(...list);
+  const all = CELP.items, top = all.reduce((a, b) => (b.g || 0) > (a.g || 0) ? b : a), g = Math.max(1, ...all.map(e => e.lv || 1)), t = top.t ?? -1, RM = celRM();
+  const el = fresh ? document.createElement("div") : CELP.el, n = RM ? 0 : [6, 10, 14][g - 1], rr = [30, 38, 46][g - 1];
+  el.className = `celp g${g} ${t >= 10 ? "god" : ""} ${fresh ? "" : "in"}`; el.style.setProperty("--c", celCol(t)); el.setAttribute("role", "status");
+  const sub = all.length > 1 ? `${esc(top.name)} und ${all.length - 1} ${all.length === 2 ? "weiterer Fortschritt" : "weitere Fortschritte"}` : `${esc(top.name)} · ${esc(top.sub || "mehr als letztes Mal")}`;
+  el.innerHTML = `<i class="celp-sh"></i><span class="celp-ic">${CEL_UP}</span><span class="celp-t"><b>${esc(top.txt)}</b><small>${sub}</small></span><span class="celp-sp">${[...Array(n)].map((_, i) => { const a = (i / n) * 6.283 + (i % 2) * .3, r = rr * (.75 + (i % 3) * .18);
+    return `<i style="--x:${(Math.cos(a) * r).toFixed(1)}px;--y:${(Math.sin(a) * r * .8).toFixed(1)}px;--dl:${(.08 + (i % 4) * .03).toFixed(2)}s;--du:${(.6 + g * .08 + (i % 3) * .06).toFixed(2)}s"></i>`; }).join("")}</span>`;
+  if (fresh) { document.body.appendChild(el); CELP.el = el; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); }
+  else { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+  if (sndOn()) prTick(Math.max(0, t), g < 3); if (navigator.vibrate) try { navigator.vibrate(g > 2 ? [14, 30, 18] : 12); } catch {}
+  clearTimeout(CELP.tm); CELP.tm = setTimeout(() => celProgOut(false), [1500, 1900, 2400][g - 1] + (all.length > 1 ? 400 : 0));
+}
+// kleiner Fortschritt: frisch eingetragener Satz gegen denselben Satz beim letzten Mal (mehr Gewicht, mehr Wiederholungen, länger, weiter, schneller)
+const CEL_SEEN = new Set();
+function progCheck(e, j) {
+  if (!e || !S.allWo || j == null || isNaN(j) || !(S.trainDate >= keyOf(addDays(new Date(), -1)))) return;
+  const m = exMode(e), st = e.sets?.[j]; if (!st || !setFilled(st)) return;
+  let L = null; for (const w of S.allWo) { if (w.date >= S.trainDate || (L && w.date <= L.date)) continue; const x = (w.exercises || []).find(x => x.name === e.name && exMode(x) === m && (x.sets || []).some(setFilled)); if (x) L = { date: w.date, e: x }; }
+  const ls = L?.e.sets?.[j]; if (!ls || !setFilled(ls)) return;
+  const kg = numv(st.kg), lkg = numv(ls.kg), r = numv(st.reps), lr = numv(ls.reps), d2 = v => { const x = Math.round(v * 100) / 100; return fmtN(x, Math.abs(x - Math.round(x)) < 1e-6 ? 0 : Math.abs(x * 10 - Math.round(x * 10)) < 1e-6 ? 1 : 2); };
+  let txt = "", g = 0;
+  if (m === "weight") { if (!(r > 0) || !(lr > 0)) return;
+    if (kg > lkg + 1e-9 && r >= lr) txt = `+${d2(kg - lkg)} kg`; else if (kg >= lkg - 1e-9 && r > lr) txt = `+${r - lr} Wdh.`; else return;
+    const a = setScore(st, e), b = setScore(ls, L.e); g = b > 0 ? (a - b) / b : .03; }
+  else if (m === "reps") { if (!(lr > 0) || !(r > lr)) return; txt = `+${r - lr} Wdh.`; g = (r - lr) / lr * .3; }
+  else if (m === "band") { const BD = ["Sehr stark", "Stark", "Mittel", "Leicht", "Sehr leicht"], bi = BD.indexOf(st.band), lbi = BD.indexOf(ls.band);
+    if (lbi >= 0 && bi > lbi && r >= lr) { txt = "leichteres Band"; g = .06; } else if (bi === lbi && lr > 0 && r > lr) { txt = `+${r - lr} Wdh.`; g = (r - lr) / lr * .3; } else return; }
+  else if (m === "time") { const s = numv(st.sec), s0 = numv(ls.sec); if (!(s0 > 0) || !(s > s0)) return; txt = `+${fmtSec(s - s0)}`; g = (s - s0) / s0 * .5; }
+  else if (m === "cardio") { const k = numv(st.km), lk = numv(ls.km), p = k > 0 ? parseDur(st.min) / k : 0, lp = lk > 0 ? parseDur(ls.min) / lk : 0;
+    if (lk > 0 && k > lk + 1e-9) { txt = `+${d2(k - lk)} km`; g = (k - lk) / lk * .5; } else if (p > 0 && lp > 0 && p < lp - 1e-6 && k >= lk * .9) { txt = `${Math.max(1, Math.round((lp - p) * 60))} s/km schneller`; g = (lp - p) / lp; } else return; }
+  else return;
+  const key = `${S.trainDate}|${e.name}|${m}|${j}`; if (CEL_SEEN.has(key)) return; CEL_SEEN.add(key);
+  let t = -1; try { const d = exrDef(e.name, e.group, m, exWeighted(e)); if (d) t = exrInfo(d, exrVal(d, Math.max(prValue(e), bestBefore(e.name, m, S.trainDate)))).t; } catch {}
+  celPush({ k: "prog", name: e.name, txt, sub: `Satz ${j + 1} · mehr als letztes Mal`, t: t >= 0 ? t : celMyTier(), g, lv: g >= .09 ? 3 : g >= .04 ? 2 : 1 });
+}
+// Stufe 4 – Rangaufstieg: die große Aufstiegs-Animation, weitere Ereignisse stehen unter dem Text
+function celRank(top, rest) { const more = rest.slice(); let W = null;
+  CEL.open = { k: "rank", add: ev => { if (ev.k === "rank") return false; if (W && W._more) W._more(ev); else more.push(ev); return true; },
+    kill: () => { W?.remove(); document.documentElement.classList.remove("ra-on"); CEL.open = null; } };
+  W = rkAsc(top.from, top.to, { ...(top.opt || {}), more, onClose: celDone }); CEL.open.el = W; }
+// Stufe 3 – neuer Erfolg: Karte im Stil der Rang-Karte, Ring füllt sich auf die neue Stufe, Abzeichen schlägt mit Licht ein
+function celAch(top, rest) {
+  celKill(); const c = top.c || {}, ti = Math.min(10, Math.max(0, top.ti ?? 0)), god = ti >= 10, col = celCol(ti), RM = celRM(), more = rest.slice();
+  const n = c.goals?.length || 11, lv = Math.max(1, Math.min(n, c.lvl || ti + 1)), p0 = (lv - 1) / n * 100, p1 = lv / n * 100, C = 2 * Math.PI * 46;
+  const nx = lv < n ? (c.fmt ? c.goals[lv] : lv) : null;
+  const nextTxt = nx == null ? "Alle Stufen geschafft" : c.fmt ? `Nächste Stufe: ${rkDot(nx)}${RANKS[nx].n}` : `Nächste Stufe: ${rkDot(nx)}${TIER[nx]}${c.goals?.[lv] != null ? ` ab ${fmtN(c.goals[lv], 0)}${esc(c.u || "")}` : ""}`;
+  const w = document.createElement("div"); w.id = "pr4"; w.classList.toggle("god", god); w.style.setProperty("--rc", col);
+  w.innerHTML = `<div class="cel-tint"></div><div class="pr10 card rank-card rk3c cel-a ${god ? "god rk3god" : ""}" style="--rc:${col};--tc:${col}">
+    <div class="pr10-top"><div class="rk3-ringw pr10-rw"><svg class="rk3-pr" viewBox="0 0 100 100"><defs><linearGradient id="celacos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc pr10-arc" cx="50" cy="50" r="46" fill="none" stroke="${god ? "url(#celacos)" : col}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p0 / 100)).toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="pr10-sym">${zAchBadge(c, ti, 100)}</div><i class="pr10-burst"></i></div></div>
+    <div class="pr10-k">Neuer Erfolg</div><div class="pr10-n">${esc(c.n || "")}</div>
+    <div class="pr10-v cel-av"><b class="${god ? "god-text" : ""}">${rkDot(ti)}${RANKS[ti].n}</b></div><div class="pr10-p">Stufe ${lv} von ${n}</div>
+    <div class="pr10-r"><span>${nextTxt}</span></div>
+    ${celMore(more)}<button class="btn block pr10-ok" data-pr3="ok">Weiter</button></div>`;
+  document.body.appendChild(w); const fx = RM ? null : celFx(w, col, god); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("on")));
+  const card = w.querySelector(".pr10"), arc = w.querySelector(".pr10-arc"), sym = w.querySelector(".pr10-sym"); let alive = true, tm = 0, fin0 = false, hurried = false;
+  const close = () => { if (!alive) return; alive = false; clearTimeout(tm); w.classList.remove("on"); w.classList.add("out"); setTimeout(() => { fx?.stop(); w.remove(); }, 320); celDone(); };
+  const arm = ms => { clearTimeout(tm); tm = setTimeout(close, ms); }, fin = ms => { fin0 = true; card.classList.add("done"); arm(hurried ? 1000 : ms); };
+  CEL.open = { k: "ach", el: w, add: ev => { if (ev.k === "rank") return false; celMoreAdd(card, card.querySelector(".pr10-ok"), more, ev); if (fin0) arm(3200); return true; },
+    hurry: () => { hurried = true; if (fin0) arm(1000); }, kill: () => { alive = false; clearTimeout(tm); fx?.stop(); w.remove(); CEL.open = null; } };
+  celTapClose(w, close);
+  const setP = v => arc.setAttribute("stroke-dashoffset", (C * (1 - v / 100)).toFixed(2));
+  const ctr = () => { const r = w.querySelector(".pr10-rw").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  if (navigator.vibrate) try { navigator.vibrate([20, 40, 30]); } catch {}
+  if (RM) { setP(p1); card.classList.add("lvl"); if (sndOn()) prChime(true); return fin(4600); }
+  sym.style.opacity = "0";
+  setTimeout(() => { if (!alive) return; const [x, y] = ctr(); fx.charge(x, y, 760, .75); card.classList.add("chg");
+    const t1 = performance.now(), st = now => { if (!alive) return; const q = Math.min(1, (now - t1) / 700), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; setP(p0 + (p1 - p0) * e); if (q < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }, 380);
+  setTimeout(() => { if (!alive) return; const [x, y] = ctr(); card.classList.remove("chg"); sym.style.opacity = ""; sym.firstElementChild?.classList.add("pr10-in"); card.classList.add("lvl");
+    fx.burst(x, y, god ? 1.25 : .9); fx.sweep(y, .85); if (god || ti >= 8) fx.column(x, y, .8); fx.embers(x, y, 2600, 10); celFlash(w, y);
+    if (sndOn()) prChime(true); if (navigator.vibrate) try { navigator.vibrate([25, 40, 70]); } catch {} fin(4200); }, 1180);
+}
+// Erfolge: neue Stufe erkennen (gleicher Speicher wie bisher, nur lokal auf dem Gerät) und als Feier melden
+function zAchCheck() { if (!isV2() || !S.allWo || !S.daysFull) return; let seen = null; try { seen = JSON.parse(localStorage.getItem("tracker-achlvl") || "null") || null; } catch { seen = null; }
   const cats = achievements(S.allWo).cats.filter(c => !c.fromFriend), now = {}; cats.forEach(c => now[c.icon] = c.lvl);
-  if (seen && !$("#pr4")) cats.forEach(c => { const was = seen[c.icon] ?? 0; if (c.lvl > was) { const ti = c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1; zAchQ.push([c, ti]); } });
-  try { localStorage.setItem("tracker-achlvl", JSON.stringify(now)); } catch {}
-  const next = () => { if (!zAchQ.length) { zAchBusy = false; return; } zAchBusy = true; const [c, ti] = zAchQ.shift(); zAchToast(c, ti); setTimeout(next, 4100); }; if (!zAchBusy && zAchQ.length) setTimeout(next, $("#rkasc") ? 9000 : $("#pr4") ? 5400 : 600); }
+  if (seen) cats.forEach(c => { const was = seen[c.icon] ?? 0; if (c.lvl > was) { const ti = Math.min(10, c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1); celPush({ k: "ach", c, ti, t: ti, name: c.n }); } });
+  try { localStorage.setItem("tracker-achlvl", JSON.stringify(now)); } catch {} }
+// Test aus dem Admin-Bereich: spielt die gewählte Variante, nichts wird gespeichert
+let CEL_TN = 0;
+function celTest(v) {
+  try { raUnlock(); } catch {} const my = celMyTier(), kd = exrDef("Bankdrücken", "Brust", "weight", true), pr = { k: "pr", name: "Bankdrücken", a: ["Bankdrücken", "weight", "77,5 kg × 8", "75 kg × 8", "REKORD", { d: kd, v0: 95, v1: 98 }], t: exrInfo(kd, 98).t };
+  const cs = achievements(S.allWo || []).cats.filter(c => c.lvl && !c.fromFriend), c = cs[Math.floor(Math.random() * cs.length)] || { n: "Längste Haltezeit", icon: "hold", lvl: 7, goals: [...Array(11)].map((_, i) => (i + 1) * 30), u: " s" };
+  const ach = { k: "ach", c, ti: Math.min(10, c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1), name: c.n }; ach.t = ach.ti;
+  const progs = [{ txt: "+1 Wdh.", sub: "Satz 2 · mehr als letztes Mal", g: .025, lv: 1 }, { txt: "+2,5 kg", sub: "Satz 1 · mehr als letztes Mal", g: .05, lv: 2 }, { txt: "+5 kg", sub: "Satz 1 · mehr als letztes Mal", g: .1, lv: 3 }];
+  if (v === "prog") { celProgOut(true); return celPush({ k: "prog", name: "Bankdrücken", t: pr.t, ...progs[CEL_TN++ % 3] }); }
+  if (v === "pr") return celPush(pr);
+  if (v === "ach") return celPush(ach);
+  if (v === "rank") { const to = Math.min(10, Math.max(1, my + 1)); return celPush({ k: "rank", from: to - 1, to, t: to }); }
+  celPush({ k: "prog", name: "Kniebeugen", txt: "+1 Wdh.", sub: "Satz 3 · mehr als letztes Mal", t: my, g: .03, lv: 1 }); celPush(pr); celPush(ach);
+}
 
 function rankLab() {
   const st = rankState(), r = RANKS[st.tier], nx = st.next, t = st.today, f1 = v => fmtN(v, 1), f0 = v => fmtN(v, 0);
@@ -9771,31 +9766,6 @@ function openRankLab() { if (!APP.admin) return;
   $("#sheetInner").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:16px">🧪 Rang-Entwürfe</b><button class="mini" data-action="closesheet">${ICON.x}</button></div>${rankLab()}`;
   showSheet(true); $("#sheetInner").scrollTop = 0; }
 document.addEventListener("click", e => { if (e.target.closest?.("[data-rklab]")) { e.stopImmediatePropagation(); openRankLab(); } }, true);
-// Animation: Pokal-Banner + Konfetti
-function celebrate(title, text) {
-  document.querySelectorAll(".pr-banner, .confetti").forEach(x => x.remove());
-  const b = document.createElement("div");
-  b.className = "pr-banner";
-  b.innerHTML = `<div class="trophy">🏆</div><div><b>${esc(title)}</b><div>${esc(text)}</div></div>`;
-  document.body.appendChild(b);
-  const box = document.createElement("div"); box.className = "confetti";
-  const cols = ["var(--accent)", "#FF5E57", "#3A86FF", "#2EE59D", "#FF4FA3", "#FFD84D", "#9B5DE5"];
-  for (let k = 0; k < 90; k++) {
-    const c = document.createElement("i");
-    c.style.left = Math.random() * 100 + "vw";
-    c.style.background = cols[k % cols.length];
-    c.style.animationDelay = Math.random() * .5 + "s";
-    c.style.animationDuration = 1.8 + Math.random() * 1.4 + "s";
-    c.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
-    c.style.setProperty("--rot", (Math.random() * 900 - 450) + "deg");
-    if (k % 3 === 0) c.style.borderRadius = "50%";
-    box.appendChild(c);
-  }
-  document.body.appendChild(box);
-  try { navigator.vibrate?.([60, 40, 120]); } catch {}
-  setTimeout(() => b.classList.add("out"), 3800);
-  setTimeout(() => { b.remove(); box.remove(); }, 4400);
-}
 // Pokale: Meilensteine, die man freischaltet
 // Gezeichnete Symbole für die Erfolgs-Abzeichen (24×24, Linie)
 const AICON = {
@@ -9986,24 +9956,18 @@ function awardsHTML(a) {
       const pct = c.lvl && !c.next ? 100 : c.pct * 100, ti = c.lvl ? (c.fmt ? c.goals[c.lvl - 1] : c.lvl - 1) : -1, god = ti >= 10, col = ti >= 0 ? RK_FX[Math.min(10, ti)] : "#8a8a93";
       const C = 2 * Math.PI * 21, off = C * (1 - Math.max(0, Math.min(100, pct)) / 100);
       const ring = `<span class="exc-ring ach-r"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>${pct > 0 ? `<circle cx="24" cy="24" r="21" fill="none" stroke="${god ? "url(#excgod)" : "var(--c)"}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 24 24)"/>` : ""}</svg><span class="rkg"><svg viewBox="0 0 24 24" aria-hidden="true">${ZAG[zAchKey(c)] || ZAG.medal}</svg></span></span>`;
-      const lvlTxt = c.lvl ? `<em class="${god ? "god-text" : ""}">${c.fmt ? RANKS[ti].n : TIER[c.lvl - 1]}</em> · Stufe ${c.lvl}/${c.goals.length}` : "Noch keine Stufe";
-      const nextTxt = c.next ? (c.fmt ? `Ziel: ${c.fmt(c.next)}` : `${TIER[c.lvl]} bei ${fmtN(c.next, 0)}${c.u}`) : "Alle Stufen geschafft";
-      const rows = c.goals.map((g, i) => { const tt = c.fmt ? g : i, ok = i < c.lvl; return `<div class="${ok ? "ok" : ""} ${i === c.lvl - 1 ? "cur" : ""}" style="--c:${RK_FX[Math.min(10, tt)]}">${rkGl(tt)}<b class="${tt >= 10 ? "god-text" : ""}">${c.fmt ? RANKS[g].n : TIER[i]}</b><span>${c.fmt ? "einmal erreichen" : "ab " + fmtN(g, 0) + c.u}</span><i>${ok ? CHECK : ""}</i></div>`; }).reverse().join("");
+      const lvlTxt = c.lvl ? `<em class="${god ? "god-text" : ""}">${rkDot(ti)}${c.fmt ? RANKS[ti].n : TIER[c.lvl - 1]}</em> · Stufe ${c.lvl}/${c.goals.length}` : "Noch keine Stufe";
+      const nextTxt = c.next ? (c.fmt ? `Ziel: ${rkDot(c.next)}${esc(c.fmt(c.next))}` : `${rkDot(c.lvl)}${TIER[c.lvl]} bei ${fmtN(c.next, 0)}${esc(c.u || "")}`) : "Alle Stufen geschafft";
+      const rows = c.goals.map((g, i) => { const tt = c.fmt ? g : i, ok = i < c.lvl; return `<div class="${ok ? "ok" : ""} ${i === c.lvl - 1 ? "cur" : ""}" style="--c:${RK_FX[Math.min(10, tt)]}">${rkGl(tt)}<b class="${tt >= 10 ? "god-text" : ""}">${rkDot(tt)}${c.fmt ? RANKS[g].n : TIER[i]}</b><span>${c.fmt ? "einmal erreichen" : "ab " + fmtN(g, 0) + c.u}</span><i>${ok ? CHECK : ""}</i></div>`; }).reverse().join("");
       return `<div class="exc ach2 ${god ? "god" : ""} ${c.lvl ? "" : "none"}" style="--c:${col}">
         <div class="exc-row">${ring}
           <div class="exc-m"><b>${esc(c.n)}</b><span>${lvlTxt}</span></div>
-          <div class="exc-v"><strong class="${c.fmt && c.v === 10 ? "god-text" : ""}">${c.fmt ? c.fmt(c.v) : `${fmtN(c.v, c.dec ? 1 : 0)}<small>${esc(c.u || "")}</small>`}</strong></div></div>${friendLine(c)}
-        <div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">${li("chev", 14)}</span>So steigst du auf<small>${esc(nextTxt)}</small></div>
+          <div class="exc-v"><strong class="${c.fmt && c.v === 10 ? "god-text" : ""}">${c.fmt ? rkDot(c.v) + esc(c.fmt(c.v)) : `${fmtN(c.v, c.dec ? 1 : 0)}<small>${esc(c.u || "")}</small>`}</strong></div></div>${friendLine(c)}
+        <div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">${li("chev", 14)}</span>So steigst du auf<small>${nextTxt}</small></div>
         <div class="exr-tab"><p class="ach2-info">${c.info || AINFO[c.icon] || ""}</p>${rows}</div></div>`; }).join("")}</div>
 `;
   return html;
 }
-// Ein Rang-Block (Bestwerte-Liste und Bestwert-Animation)
-function exqHTML(o) { const t = o.t ?? -2, cls = t >= 0 ? "t" + t : "t-";
-  return `<div class="exq ${cls} ${o.cls || ""}" style="--c:${exrCol(Math.max(0, t))};--k:${t >= 0 ? (.55 + t * .045).toFixed(2) : 0}" ${o.attr || ""}>
-      <div class="exq-m">${o.name != null ? `<b class="exq-n">${esc(o.name)}</b>` : ""}<div class="exq-r">${t > -2 ? `<em class="${t >= 10 ? "god-text" : ""}">${exrName(t)}</em>` : ""}<span class="exq-rest">${esc(o.rest || "")}</span></div></div>
-      <div class="exq-v">${o.v != null ? `<b>${esc(o.v)}</b>` : ""}${o.sub ? `<span>${esc(o.sub)}</span>` : ""}</div>
-      ${o.pct != null ? `<i class="exq-bar"><i style="width:${o.pct}%"></i></i>` : ""}</div>`; }
 function renderAwards(all, part) {
   const a = withFriendCats(achievements(all));
   if (part === "awards") return awardsHTML(a);
@@ -10022,24 +9986,24 @@ function renderAwards(all, part) {
   const ranked = rl.filter(r => r.t >= 0), avg = ranked.length ? Math.round(ranked.reduce((a, r) => a + r.t, 0) / ranked.length) : -1, mx = Math.max(1, ...cnt);
   const SH = ["B", "S", "G", "P", "D", "M", "GM", "C", "L", "My", "GOD"];
   let html = `<div class="exq-top perf-card" style="--c:${top ? exrCol(top.t) : "var(--muted)"}">
-      <div class="exq-hd"><div class="exq-hx"><small>Bester Übungsrang</small><b class="${top?.t >= 10 ? "god-text" : ""}">${top ? exrName(top.t) : "Noch keiner"}</b><span>${top ? `${esc(top.name)} · ${esc(top.txt)}` : "Trag Übungen mit Gewicht ein"}</span></div></div>
-      <div class="exq-kp"><div><b>${rl.length}</b><span>Übungen</span></div><div><b class="${avg >= 10 ? "god-text" : ""}">${avg >= 0 ? RANKS[avg].n : "–"}</b><span>im Schnitt</span></div><div><b>${prCount}</b><span>Bestleistungen</span></div></div>
+      <div class="exq-hd"><div class="exq-hx"><small>Bester Übungsrang</small><b class="${top?.t >= 10 ? "god-text" : ""}">${top ? rkDot(top.t) + exrName(top.t) : "Noch keiner"}</b><span>${top ? `${esc(top.name)} · ${esc(top.txt)}` : "Trag Übungen mit Gewicht ein"}</span></div></div>
+      <div class="exq-kp"><div><b>${rl.length}</b><span>Übungen</span></div><div><b class="${avg >= 10 ? "god-text" : ""}">${avg >= 0 ? rkDot(avg) + RANKS[avg].n : "–"}</b><span>im Schnitt</span></div><div><b>${prCount}</b><span>Bestleistungen</span></div></div>
       <div class="exq-ch"><div class="exq-cht"><small>Verteilung</small><span>${ranked.length} von ${rl.length} eingestuft</span></div>
         <div class="exq-cols">${RANKS.map((r, i) => `<div class="${cnt[i] ? "on" : ""} ${top && i === top.t ? "top" : ""}" title="${r.n}: ${cnt[i]}"><b>${cnt[i] || ""}</b><i><em style="--h:${cnt[i] ? Math.max(.08, cnt[i] / mx) : 0};--dl:${(i * .04).toFixed(2)}s"></em></i><span>${SH[i]}</span></div>`).join("")}</div></div>
       <details class="exr-how"><summary>So funktionieren Übungs-Ränge</summary><p>Jede Übung hat eigene Stufen von <b>Bronze</b> bis <b>GOD-LEVEL</b>. Gezählt wird dein bester Satz als geschätztes Maximalgewicht (1 Wiederholung) – bei Klimmzügen und Dips im Verhältnis zu deinem Körpergewicht, sonst Wiederholungen, Zeit oder Tempo. Einbeinige und einarmige Maschinen (ISO-Lateral) haben eigene, niedrigere Grenzen. Tippe eine Übung an, um alle Stufen zu sehen.</p>
         <div class="exr-ex">${[["Bankdrücken", "150 kg Max"], ["Kniebeugen", "190 kg Max"], ["Kreuzheben", "220 kg Max"], ["Beinstrecker", "140 kg Max"], ["Klimmzüge", "30 Wdh."], ["Laufen & Laufband", "3:25 /km"], ["Plank", "6 min"]].map(([n, v]) => `<div><span>${n}</span><b>${v}</b></div>`).join("")}</div><p class="muted">GOD-LEVEL ist bewusst ambitioniert – Platin bis Meister sind starke, realistische Ziele.</p></details></div>
     ${APP.admin ? `<div class="exq-test"><small>Animation testen (nur du)</small><div>${[["same", "Bestwert"], ["up", "Aufstieg"], ["multi", "2 Stufen"], ["place", "Einranken"], ["god", "GOD"]].map(([v, l]) => `<button data-action="exrtest" data-v="${v}">${l}</button>`).join("")}</div></div>` : ""}
     <div style="margin-top:12px"></div>`;
-  const tab = r => !r.d ? "" : `<div class="exr-tab">${RANKS.map((x, i) => [x, i]).reverse().map(([x, i]) => { const v = exrNeed(r.d, i), ok = i <= r.t; return `<div class="${ok ? "ok" : ""} ${i === r.t ? "cur" : ""}" style="--c:${exrCol(i)}">${rkGl(i)}<b class="${i >= 10 ? "god-text" : ""}">${x.n}</b><span>ab ${exrShort(r.d, v)}</span><i>${ok ? CHECK : ""}</i></div>`; }).join("")}</div>`;
+  const tab = r => !r.d ? "" : `<div class="exr-tab">${RANKS.map((x, i) => [x, i]).reverse().map(([x, i]) => { const v = exrNeed(r.d, i), ok = i <= r.t; return `<div class="${ok ? "ok" : ""} ${i === r.t ? "cur" : ""}" style="--c:${exrCol(i)}">${rkGl(i)}<b class="${i >= 10 ? "god-text" : ""}">${rkDot(i)}${x.n}</b><span>ab ${exrShort(r.d, v)}</span><i>${ok ? CHECK : ""}</i></div>`; }).join("")}</div>`;
   const val = r => r.mode === "weight" && r.kg ? `≈ ${fmtN(r.v, 0)} kg Max` : r.u ? r.u : r.mode === "time" ? "Zeit" : r.mode === "cardio" ? "Tempo" : "Wdh.";
   const mring = (tt, pct) => { const C = 2 * Math.PI * 21, off = C * (1 - Math.max(0, Math.min(100, pct ?? 0)) / 100);
     return `<span class="exc-ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>${tt >= 0 ? `<circle cx="24" cy="24" r="21" fill="none" stroke="${tt >= 10 ? "url(#excgod)" : "var(--c)"}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 24 24)"/>` : ""}</svg>${tt >= 0 ? rkGl(tt) : `<b>?</b>`}</span>`; };
   html += rl.length ? `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="excgod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".5" stop-color="#7A5CFF"/><stop offset="1" stop-color="#3FD8FF"/></linearGradient></defs></svg><div class="recs exc-list">${rl.map(r => { const tt = r.t, pct = tt > -2 ? (r.nx != null ? r.pct : 100) : null;
       return `<div class="exc ${tt >= 10 ? "god" : ""} ${tt < 0 ? "none" : ""}" style="--c:${exrCol(Math.max(0, tt))}">
         <div class="exc-row">${mring(tt, pct)}
-          <div class="exc-m"><b>${esc(r.name)}</b><span>${tt > -2 ? `<em class="${tt >= 10 ? "god-text" : ""}">${exrName(tt)}</em> · ` : ""}${esc(val(r))}</span></div>
+          <div class="exc-m"><b>${esc(r.name)}</b><span>${tt > -2 ? `<em class="${tt >= 10 ? "god-text" : ""}">${rkDot(tt)}${exrName(tt)}</em> · ` : ""}${esc(val(r))}</span></div>
           <div class="exc-v"><strong>${esc(r.txt)}</strong><span>${dShort(r.date)}</span></div></div>${recFriends(r)}
-        ${r.d ? `<div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">${li("chev", 14)}</span>Alle Stufen<small>${tt > -2 ? esc(r.nx != null ? `${r.rest} bis ${RANKS[r.nx].n}` : "Höchste Stufe erreicht") : ""}</small></div>${tab(r)}` : ""}</div>`; }).join("")}</div>`
+        ${r.d ? `<div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">${li("chev", 14)}</span>Alle Stufen<small>${tt > -2 ? (r.nx != null ? `${esc(r.rest)} bis ${rkDot(r.nx)}${RANKS[r.nx].n}` : "Höchste Stufe erreicht") : ""}</small></div>${tab(r)}` : ""}</div>`; }).join("")}</div>`
     : `<div class="card empty">Sobald du Übungen einträgst, erscheinen hier deine Bestwerte – jede Übung mit eigenem Rang.</div>`;
   return html;
 }
@@ -11856,12 +11820,12 @@ function celebrateShow({ trophy, color, title, titleCls = "", sub, emo = "", btn
   return wrap;
 }
 function rankUpShow(tier) {
-  const r = RANKS[tier]; if (!r) return; if (rkNew()) return rkAsc(tier - 1, tier); const col = r.god ? "#FF8A00" : r.c;
+  const r = RANKS[tier]; if (!r) return; if (rkNew()) return celPush({ k: "rank", from: tier - 1, to: tier, t: tier }); const col = r.god ? "#FF8A00" : r.c;
   celebrateShow({ trophy: trophySVG(tier), color: col, title: `${r.n}-Liga erreicht!`, titleCls: r.god ? "god-text" : "", tier,
     sub: (r.god ? "Ganz oben angekommen. Jetzt heißt es: halten!" : `Stark! Du bist aufgestiegen. Ab jetzt kostet dein Rang ${String(r.cost).replace(".", ",")} RP pro Tag – bleib dran.`) + `<br><small style="opacity:.7">Erreicht am ${tDate()}</small>` });
 }
 function prShow(name, mode, txt, prevTxt, label = "REKORD", rk = null) {
-  if (isV2()) return pr3Show(name, mode, txt, prevTxt, label, rk);
+  if (isV2()) { let t = -1, w = 0; try { if (rk?.d) { const B = exrInfo(rk.d, rk.v1), A = rk.place ? { t: -1 } : exrInfo(rk.d, rk.v0); t = B.t; w = B.t > A.t ? 1 : 0; } } catch {} return celPush({ k: "pr", name, a: [name, mode, txt, prevTxt, label, rk], t: t >= 0 ? t : celMyTier(), w }); }
   const tier = Math.max(2, typeof rankState === "function" && S.allWo && S.daysFull ? rankState().tier : 2);
   celebrateShow({ trophy: trophySVG(tier, { sym: PR_SYM[mode] || "star", label, gem: getComputedStyle(document.documentElement).getPropertyValue("--accent-base").trim() || "#ffc400" }), color: "var(--accent)",
     title: "Neuer Rekord!", sub: `<b style="color:var(--text);font-size:16px">${esc(name)}</b><br>${esc(txt)}${prevTxt ? `<br><span style="opacity:.75">vorher: ${esc(prevTxt)}</span>` : ""}`, action: "ruclose", btn: "Weiter so!" });
@@ -14067,7 +14031,8 @@ document.addEventListener("click", async e => {
   else if (["worlduse", "wbg", "wstrip", "wdeco", "worldoff"].includes(a)) { a === "worlduse" ? worldUse(el.dataset.k) : a === "worldoff" ? setCosm({ world: null }) : worldToggle(el.dataset.k, a); reopenPrefs(); }
   else if (a === "godpre") { setCosm({ godColors: [...GOD_PRESETS[+el.dataset.v]] }); reopenPrefs(); }
   else if (a === "sideprop") { pickSide(el.dataset.w, el.dataset.side, el.dataset.k); reopenPrefs(); }
-  else if (a === "achtest") { closeSheet(); const cs = achievements(S.allWo || []).cats.filter(c => c.lvl); const c = cs[Math.floor(Math.random() * cs.length)] || { n: "Längste Haltezeit", icon: "hold" }; setTimeout(() => zAchToast(c, Math.floor(Math.random() * 11)), 300); }
+  else if (a === "celv") el.parentElement.querySelectorAll("[data-celv]").forEach(b => b.classList.toggle("on", b === el));
+  else if (a === "celtest") celTest(el.closest(".rk-sec")?.querySelector("[data-celv].on")?.dataset.celv || "prog");
   else if (a === "ratest") { const [f, t] = el.dataset.ft.split(":").map(Number); raUnlock(); closeSheet(); setTimeout(() => rkAsc(f, t), 120); }
   else if (a === "rutest") { closeSheet(); setTimeout(() => rankUpShow(+el.dataset.t), 300); }
   else if (a === "power") { setPower(el.dataset.v); reopenPrefs(); }
@@ -14146,7 +14111,7 @@ document.addEventListener("click", async e => {
   else if (a === "calnext") keepScroll(() => changeMonth(1));
   else if (a === "dckt") { const b = el.closest(".dck"), o = !b.classList.contains("open"); b.classList.toggle("open", o); if (el.closest("#view-cal")) S.dckOpen = o; else if (!o) { S.wkSel = null; keepScroll(renderStart); } }
   else if (a === "exrtest") { raUnlock(); closeSheet(); const v = el.dataset.v, kd = exrDef("Bankdrücken", "Brust", "weight", true);
-    setTimeout(() => { if (v === "same") pr3Show("Bankdrücken", "weight", "80 kg × 8", "", "REKORD", { d: kd, v0: 94, v1: 101 });
+    setTimeout(() => { if (v === "same") pr3Show("Bankdrücken", "weight", "77,5 kg × 8", "75 kg × 8", "REKORD", { d: kd, v0: 95, v1: 98 });
       else if (v === "up") pr3Show("Bankdrücken", "weight", "82,5 kg × 8", "", "REKORD", { d: kd, v0: 96, v1: 104 });
       else if (v === "multi") pr3Show("Klimmzüge", "weight", "14 Wdh.", "9 Wdh.", "REKORD", { d: exrDef("Klimmzüge", "Rücken", "weight", true), v0: 1.3, v1: 1.6 });
       else if (v === "god") pr3Show("Bankdrücken", "weight", "130 kg × 6", "125 kg × 6", "REKORD", { d: kd, v0: 141, v1: 152 });
@@ -14207,7 +14172,7 @@ document.addEventListener("change", e => {
   if (e.target.dataset.dur !== undefined && /^\d{1,2}$/.test(e.target.value)) {   // „25“ → „25:00“
     e.target.value += ":00"; const ev = new Event("input", { bubbles: true }); ev.isNormalise = true; e.target.dispatchEvent(ev);
   }
-  if (e.target.dataset.set) checkPR(+e.target.dataset.set.split(".")[0]);
+  if (e.target.dataset.set) { const p = e.target.dataset.set.split("."); checkPR(+p[0], +p[1]); }
   if (e.target.dataset.in === "run.km" || e.target.dataset.in === "run.minutes") checkRunPR();
   if (e.target.dataset.weight) setWeight(e.target.dataset.day, e.target.dataset.key, e.target.dataset.weight, e.target.value);
 });
