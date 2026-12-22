@@ -24,7 +24,7 @@
     t = t || {};
     var mode = t.mode || "dark", accent = t.accent || "#FFC400", r = document.documentElement;
     // ===== Version 2 („Minimal“): eigene Paletten, Schrift, Wallpaper – alle Daten bleiben gleich =====
-    var V3 = t.ui !== "v1", V2 = V3, PAL2 = { graphit: ["dark", "#f5f5f2", "#111111"], papier: ["light", "#111111", "#f5f5f2"], rose: ["dark", "#ead7dd", "#0f0e10"], creme: ["light", "#E8532A", "#efe9df"], tiefsee: ["dark", "#5ad1ff", "#0a1220"], sand: ["light", "#29241f", "#eee8df"], salbei: ["dark", "#bcd6c3", "#0f1311"], nacht: ["dark", "#aab8ff", "#0b0d14"], weiss: ["light", "#121215", "#f4f4f6"] };
+    var V3 = t.ui !== "v1", V2 = V3, PAL2 = { graphit: ["dark", "#f5f5f2", "#111111"], papier: ["light", "#111111", "#f5f5f2"], rose: ["dark", "#ead7dd", "#0f0e10"], creme: ["light", "#E8532A", "#efe9df"], tiefsee: ["dark", "#5ad1ff", "#0a1220"], sand: ["light", "#29241f", "#eee8df"], salbei: ["dark", "#bcd6c3", "#0f1311"], nacht: ["dark", "#aab8ff", "#0b0d14"], nachtweiss: ["dark", "#ffffff", "#0c0c0d"] };
     // Eigene Farbwelt: aus Hintergrund, Kästchen und Schrift die übrigen Töne ableiten
     window.__palC = function (r, pc) {
       function hx(c) { c = (c || "#000000").replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16) || 0; }); }
@@ -1478,7 +1478,7 @@
   :root[data-ui=v2][data-pal=salbei] { --bg: #0f1311; --surface: #171e1a; --surface-2: #202923; --border: #2b3530; --text: #e9f0ea; --muted: #88968d; }
   :root[data-ui=v2][data-pal=creme] { --bg: #efe9df; --surface: #fbf8f3; --surface-2: #e9e2d6; --border: #ddd3c4; --text: #1d1a17; --muted: #857a6c; }
   :root[data-ui=v2][data-pal=tiefsee] { --bg: #0a1220; --surface: #121d30; --surface-2: #1a2840; --border: #243450; --text: #ecf4ff; --muted: #8698b5; }
-  :root[data-ui=v2][data-pal=weiss] { --bg: #f4f4f6; --surface: #ffffff; --surface-2: #f0f0f3; --border: #e3e3e8; --text: #121215; --muted: #6b6b74; --shade: rgba(18,18,24,.28); }
+  :root[data-ui=v2][data-pal=nachtweiss] { --bg: #0c0c0d; --surface: #161617; --surface-2: #1f1f21; --border: #2a2a2d; --text: #f7f7f8; --muted: #8d8d95; }
   :root[data-ui=v2][data-pal=nacht] { --bg: #0b0d14; --surface: #141826; --surface-2: #1d2233; --border: #272d42; --text: #eef1f8; --muted: #8b92a9; }
   /* Schriften */
   :root[data-ui=v2] { --fb: Poppins, Inter, system-ui, sans-serif; --fh: var(--fb); --radius: 18px; }
@@ -3603,21 +3603,96 @@ html #pr4 .pr10.god .pr10-ok { color: #fff !important; background: linear-gradie
   :root.ui3 h1 { font-size: 36px; }
 }
 
-/* ================= Farbwelt „Weiß“ ================= */
-/* Klarer Hintergrund ohne Korn, weiße Karten mit weichem Schatten statt Rand */
-:root.ui3[data-pal=weiss] { --w-shadow: 0 1px 2px rgba(18, 18, 28, .05), 0 8px 24px -12px rgba(18, 18, 28, .14); --w-line: rgba(18, 18, 28, .07); }
-:root.ui3[data-pal=weiss]:is([data-wall=korn], [data-wall=fels], [data-wall=nebel]) body::before { background: var(--bg) !important; }
-:root.ui3[data-pal=weiss] #app :is(.t3card, .t3food, .card, .task, .todo, .kpi, .rec2, .switch, .t3note) {
-  background-color: var(--surface) !important; border-color: var(--w-line) !important; box-shadow: var(--w-shadow); -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-:root.ui3[data-pal=weiss] #app :is(.t3card, .card, .task, .todo, .kpi, .rec2, .switch) :is(.card, .task, .todo, .kpi, .rec2, .switch, .t3note) { box-shadow: none; background-color: var(--surface-2) !important; }
-:root.ui3[data-pal=weiss] .t3note { border-style: solid !important; }
-:root.ui3[data-pal=weiss] .task.done { box-shadow: none; background-color: color-mix(in srgb, var(--surface) 70%, var(--bg)) !important; }
-:root.ui3[data-pal=weiss] nav.bottom { background: color-mix(in srgb, #fff 90%, transparent) !important; border-color: var(--w-line) !important; box-shadow: 0 10px 34px -10px rgba(18, 18, 28, .22) !important; }
-:root.ui3[data-pal=weiss] .sheet { background: #fff; border-color: var(--w-line); box-shadow: 0 -10px 40px -12px rgba(18, 18, 28, .18); }
-:root.ui3[data-pal=weiss] :is(.num-in, .text-in, input[type=text], input[type=number], textarea) { background-color: var(--surface-2); border-color: transparent; }
-:root.ui3[data-pal=weiss] :is(.num-in, .text-in, input[type=text], input[type=number], textarea):focus { background-color: #fff; border-color: var(--text); }
-:root.ui3[data-pal=weiss] h2::after { background: var(--w-line); }
+/* ================= Rang, Erfolge, Bestwerte: ruhig und aus einem Guss =================
+   Alle drei Bereiche in den Farben der gewählten Farbwelt: schlichte Karten, Akzentfarbe nur für Fortschritt
+   und Stufe, Linien-Symbole statt bunter Abzeichen, keine Farbanimationen. Nur Darstellung. */
+:root.ui3 #view-perf { --calm-track: color-mix(in srgb, var(--text) 10%, transparent); }
+.li { display: inline-block; vertical-align: -.2em; flex: none; }
+/* Einheitliche Symbole in der ganzen App: gleiche Strichstärke (fette Haken in Kästchen bleiben kräftig) */
+:root.ui3 svg[viewBox="0 0 24 24"][stroke="currentColor"]:not([stroke-width="3.2"]):not([stroke-width="3"]) { stroke-width: 1.75; }
+:root.ui3 .tiw { vertical-align: -.16em; } :root.ui3 .tiw .ti { width: 1.05em; height: 1.05em; }
+:root.ui3 .rkg.ln { color: var(--accent); filter: none; }
+/* Rang-Karte */
+html.ui3 #view-perf .rk3c.rank-card { --text: inherit !important; --muted: inherit !important; --border: inherit !important; --surface: inherit !important; --surface-2: inherit !important;
+  --accent: inherit !important; --accent-ink: inherit !important; --accent-text: inherit !important; --accent-edge: inherit !important;
+  background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; box-shadow: none !important; color: var(--text) !important; }
+html.ui3 #view-perf .rk3c.rank-card::after, html.ui3 #view-perf .rk3c :is(.rk3-glow, .rk3-stars, .rk3-shoot) { display: none !important; }
+html.ui3 #view-perf .rk3c .rk3-ringw { filter: none !important; }
+html.ui3 #view-perf .rk3c .rk3-prc { filter: none !important; stroke: var(--accent); }
+html.ui3 #view-perf .rk3c .rk3-pr circle:nth-child(3) { fill: var(--surface); stroke: var(--accent); }
+.rk5-em { position: relative; z-index: 1; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); color: var(--accent); }
+.rk5-em svg { width: 44%; height: 44%; overflow: visible; }
+html.ui3 #view-perf .rk3c .rk3-info .rank-n { color: var(--text); }
+html.ui3 #view-perf .rk3c .rk3-top-p { background: transparent !important; border: 1px solid var(--border) !important; color: var(--muted); }
+html.ui3 #view-perf .rk3c .rk3-top-p b { color: var(--accent) !important; background: none !important; -webkit-text-fill-color: currentColor; }
+html.ui3 #view-perf .rk3c .rank-today > div { background: var(--surface-2) !important; border: 0 !important; color: var(--text) !important; }
+html.ui3 #view-perf .rk3c .rank-today b.neg { color: var(--muted); }
+html.ui3 #view-perf .rk3c .btn { background: var(--surface-2) !important; color: var(--text) !important; border: 1px solid var(--border) !important; }
+html.ui3 #view-perf .rk3c summary { color: var(--accent) !important; }
+html.ui3 #view-perf .rank-warn { display: flex; align-items: flex-start; gap: 8px; }
+html.ui3 #view-perf .rank-warn .li { margin-top: 1px; }
+/* Rang-Leiter und Stufenlisten: Linien-Zeichen, nur die aktuelle Stufe hervorgehoben */
+html.ui3 #view-perf .rkg { filter: none !important; }
+html.ui3 #view-perf .rkg.disc { background: var(--surface-2) !important; box-shadow: inset 0 0 0 1px var(--border) !important; color: var(--accent) !important; }
+html.ui3 #view-perf .rl.rk3l { --rc: var(--accent) !important; }
+html.ui3 #view-perf .rl.rk3l.lock .rkg.disc { color: var(--muted) !important; filter: none !important; }
+html.ui3 #view-perf .rl.rk3l.on { background: color-mix(in srgb, var(--accent) 10%, transparent) !important; border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; }
+html.ui3 #view-perf .rl.rk3l b { color: var(--text) !important; }
+/* Erfolge und Bestwerte: schlichte Karten, Ring in der Akzentfarbe, Symbol in Schriftfarbe */
+html.ui3 #view-perf :is(.exc, .exq-top, .exr-tab > div, .exq) { --c: var(--accent) !important; }
+html.ui3 #view-perf .exc, html.ui3 #view-perf .exc.god { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
+html.ui3 #view-perf .exc::before { display: none !important; }
+html.ui3 #view-perf .exc-ring { background: none; }
+html.ui3 #view-perf .exc-ring svg circle:first-child { stroke: var(--calm-track); }
+html.ui3 #view-perf .exc-ring svg circle + circle { stroke: var(--accent) !important; filter: none !important; }
+html.ui3 #view-perf .exc-ring .rkg, html.ui3 #view-perf .exc.god .exc-ring .rkg { width: 22px; height: 22px; color: var(--text) !important; filter: none !important; }
+html.ui3 #view-perf .exc.none .exc-ring .rkg { color: var(--muted) !important; }
+html.ui3 #view-perf .exc-ring > b { color: var(--muted); }
+html.ui3 #view-perf .ach-r .rkg svg { stroke-width: 1.75; } html.ui3 #view-perf .ach-r .rkg svg .f { fill: none; }
+html.ui3 #view-perf .exc-m b, html.ui3 #view-perf .exc.none .exc-m b { color: var(--text); }
+html.ui3 #view-perf .exc-m span, html.ui3 #view-perf .exc.god .exc-m span { color: var(--muted); }
+html.ui3 #view-perf .exc-m em { color: var(--accent); }
+html.ui3 #view-perf .exc-v strong { color: var(--text); } html.ui3 #view-perf :is(.exc-v span, .exc-v strong small, .exc.god .exc-v span) { color: var(--muted); }
+html.ui3 #view-perf .exc-more, html.ui3 #view-perf .exc.god .exc-more { border-top-color: var(--border); color: var(--text); }
+html.ui3 #view-perf .exc-more small { color: var(--muted); }
+html.ui3 #view-perf .exc-ar { display: inline-grid; color: var(--muted); margin-right: 2px; }
+html.ui3 #view-perf .ach2-info { color: var(--muted); }
+html.ui3 #view-perf .exr-tab { background: var(--surface-2); }
+html.ui3 #view-perf .exr-tab .rkg { color: var(--accent); } html.ui3 #view-perf .exr-tab > div:not(.ok) .rkg { color: var(--muted); }
+html.ui3 #view-perf .exr-tab > div.cur { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+html.ui3 #view-perf :is(.ach-fr-pos, .rec-fr) { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+/* Bestwerte oben: Verteilung als ruhige Balken in der Akzentfarbe */
+html.ui3 #view-perf .exq-top { background: var(--surface) !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
+html.ui3 #view-perf .exq-cols em { background: color-mix(in srgb, var(--text) 24%, transparent) !important; }
+html.ui3 #view-perf .exq-cols .top em { background: var(--accent) !important; }
+html.ui3 #view-perf .exq-cols :is(.top b, .top span) { color: var(--accent); }
+/* Höchste Stufe: kein Farbverlauf, keine Animation – einfach in der Akzentfarbe */
+html.ui3 #view-perf :is(.god-text, .rl.godrow b, .rank-card.god .rank-n, .exq-r em.god-text, .exq-hx b.god-text) { background: none !important; background-image: none !important; -webkit-text-fill-color: currentColor !important; color: var(--accent) !important; animation: none !important; text-shadow: none !important; filter: none !important; }
+/* Keine Farbanimationen in den drei Bereichen (der Fortschrittsring darf sich einmal füllen, Stufenlisten klappen weich auf) */
+html.ui3 #view-perf :is(.exc, .exq-top, .rk3c, .kpis) :is(*, *::before, *::after):not(.rk3-prc):not(.exr-tab) { animation: none !important; }
+html.ui3 #view-perf :is(.exc, .exq-top, .rk3c) { animation: none !important; }
+
+/* ================= Training tauschen (nur diese Woche) ================= */
+.sw3-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; }
+.sw3-open { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.sw3-open svg { color: var(--accent); }
+.sw3-info { flex: 1; color: var(--muted); font-size: 12.5px; }
+.sw3-undo { padding: 7px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); background: transparent; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.sw3-list { display: flex; flex-direction: column; gap: 6px; }
+.sw3-row { display: flex; align-items: center; gap: 8px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); padding-right: 8px; transition: border-color .2s ease, background-color .2s ease; }
+.sw3-row.today { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.sw3-row.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface-2)); }
+.sw3-row.off { opacity: .5; }
+.sw3-pick { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 12px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.sw3-pick:disabled { cursor: default; }
+.sw3-d { width: 38px; display: flex; flex-direction: column; align-items: center; flex: none; } .sw3-d b { font-size: 14px; } .sw3-d small { color: var(--muted); font-size: 11px; }
+.sw3-i { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); flex: none; }
+.sw3-i svg { width: 20px; height: 20px; }
+.sw3-t { flex: 1; min-width: 0; display: flex; flex-direction: column; } .sw3-t b { font-size: 14.5px; } .sw3-t small { color: var(--muted); font-size: 12px; }
+.sw3-row.moved .sw3-t small { color: var(--accent); }
+.sw3-today { flex: none; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+:root.ui3 :is(.sw3-open, .sw3-undo, .sw3-today, .sw3-pick):active:not(:disabled) { transform: scale(.97); }
+
 </style>
 </head>
 <body>
@@ -3714,6 +3789,8 @@ let WEEK = { ...DEFAULT_WEEK };
 const KIND_LABEL = { gym: "Krafttraining", session: "Einheit (Dauer)", run: "Laufen", rest: "Pause" };
 const planByName = n => TYPES.find(p => p.name === n);
 const planFor = wd => (typeof pmPlanFor === "function" && pmPlanFor(wd)) || planByName(WEEK[wd]) || { name: WEEK[wd] || "Frei", type: "rest" };
+// Plan für ein bestimmtes Datum: getauschte Tage (nur diese Woche, users/{uid}.planSwaps { "2026-12-21": "Pull" }) gehen vor, der Wochenplan bleibt unverändert
+const planForDate = date => { const s = S.planSwaps && pmMode() === "week" ? S.planSwaps[keyOf(date)] : null; return (s && planByName(s)) || planFor(date.getDay()); };
 
 // Übungen pro Muskelgruppe (eigene Übungen kann man in der App ergänzen)
 const LIB = {
@@ -3820,7 +3897,7 @@ const DEFAULT_TASKS = [
   { key: "training", training: true },   // Name kommt aus dem Wochenplan
 ];
 function tasksFor(date) {
-  const wd = date.getDay(), p = (typeof pmPlanForDate === "function" && pmPlanForDate(date)) || planFor(wd);
+  const wd = date.getDay(), p = (typeof pmPlanForDate === "function" && pmPlanForDate(date)) || planForDate(date);
   return (S.taskCfg || DEFAULT_TASKS)
     .filter(t => !t.days || t.days.includes(wd))
     .filter(t => !t.training || p.type !== "rest")
@@ -3903,6 +3980,7 @@ onAuthStateChanged(auth, async user => {
     if (Array.isArray(ud.remindTimes)) REMIND_TIMES = ud.remindTimes;
     else if (ud.remindAt && /^\d\d:\d\d$/.test(ud.remindAt)) REMIND_TIMES = [ud.remindAt];
     PUSH_STYLE = ud.pushStyle === "each" ? "each" : "one";
+    S.planSwaps = ud.planSwaps && typeof ud.planSwaps === "object" ? ud.planSwaps : {};
     S.pushTest = ud.push?.test || null;
     // Gewicht-Aufgaben einmalig bei bestehender eigener Liste ergänzen
     if (S.taskCfg && !ud.weightAdded && !S.taskCfg.some(t => t.kind === "weight")) {
@@ -4025,7 +4103,7 @@ function renderStartV1() {
   const cnt = tasks.filter(t => done[t.key]).length;
   const pct = tasks.length ? cnt / tasks.length : 0;
   const C = 2 * Math.PI * 44;
-  const plan = planFor(now.getDay());
+  const plan = planForDate(now);
   const monday = addDays(now, -((now.getDay() + 6) % 7));
   const week = [...Array(7)].map((_, i) => {
     const d = addDays(monday, i), dk = keyOf(d), inf = dayInfo(dk);
@@ -4317,7 +4395,7 @@ async function changeMonth(delta) {
 /* ===================== TRAINING ===================== */
 async function loadWorkout(k) {
   S.trainDate = k;
-  const plan = planFor(fromKey(k).getDay());
+  const plan = planForDate(fromKey(k));
   S.workout = { date: k, plan: plan.name, exercises: [], session: {}, run: {}, extra: {} };
   S.prevSame = null;
   renderTrain();
@@ -4391,7 +4469,7 @@ async function loadLastFor(names) {
 function renderTrainV1() {
   if (!S.workout) return;
   const w = S.workout, date = fromKey(S.trainDate);
-  const plan = planByName(w.plan) || ((w.exercises || []).length ? { name: w.plan, type: "gym", groups: [] } : planFor(date.getDay()));
+  const plan = planByName(w.plan) || ((w.exercises || []).length ? { name: w.plan, type: "gym", groups: [] } : planForDate(date));
   const isToday = S.trainDate === todayKey();
   let body = "";
   const p = S.prevSame;
@@ -4406,7 +4484,7 @@ function renderTrainV1() {
       : `<li>${esc(p.session?.minutes || "–")} Minuten</li>`;
     body += `<div class="card repeat" style="margin-bottom:12px">
       <div class="top-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.2L3 16M3 21v-5h5"/></svg></span>
-        <div><b>Wie letzten ${WD_LONG[pd.getDay()]}?</b><div class="muted" style="font-size:13px">${esc(p.plan)} vom ${pd.getDate()}.${pd.getMonth() + 1}.</div></div></div>
+        <div><b>Wie beim letzten Mal?</b><div class="muted" style="font-size:13px">${esc(p.plan)} vom ${WD_LONG[pd.getDay()]}, ${pd.getDate()}.${pd.getMonth() + 1}.${plan.type === "gym" ? " – Übungen, Gewichte und Wiederholungen werden übernommen, du kannst alles anpassen." : ""}</div></div></div>
       <ul>${items}</ul>
       <button class="btn primary block" data-action="repeat">${CHECK.replace('<svg', '<svg width="18" height="18"')} Bestätigen &amp; übernehmen</button>
     </div>`;
@@ -4436,7 +4514,7 @@ function renderTrainV1() {
     <header class="top"><div><div class="eyebrow">Training</div><h1>${esc(plan.name)}</h1></div></header>
     <div class="card datebar">
       <button class="icon-btn" data-action="tprev">${ICON.left}</button>
-      <div class="mid"><b>${isToday ? "Heute" : fmtDate(date)}</b><div class="muted" style="font-size:12px">${isToday ? fmtDate(date) : "Plan: " + planFor(date.getDay()).name}</div></div>
+      <div class="mid"><b>${isToday ? "Heute" : fmtDate(date)}</b><div class="muted" style="font-size:12px">${isToday ? fmtDate(date) : "Plan: " + planForDate(date).name}</div></div>
       <button class="icon-btn" data-action="tnext">${ICON.right}</button>
     </div>
     ${isV2() ? `<button class="tsel" data-tsel="1"><span class="tsel-i">${peIco(actIcon(w.plan, plan.type))}</span><span class="tsel-t"><small>Training ${S.trainDate === todayKey() ? "heute" : "an diesem Tag"}</small><b>${esc(w.plan)}</b></span><em>Ändern</em><i>▾</i></button>` : ""}
@@ -5260,7 +5338,7 @@ const rankOf = rp => { let t = 0; RANKS.forEach((r, i) => { if (rp >= r.min) t =
 function dayGain(k, woByDate) {
   const inf = dayInfo(k), w = woByDate[k];
   const quota = inf.total ? GAIN.quota * Math.min(1, inf.count / Math.max(inf.total, RANK_MIN_TASKS)) : 0;
-  const rest = planFor(fromKey(k).getDay()).type === "rest";
+  const rest = planForDate(fromKey(k)).type === "rest";
   const train = rest || S.days[k]?.done?.[trainKey()] || woComplete(w) ? GAIN.train : 0;   // nur vollständige Trainings zählen
   const pr = w?.prs?.length ? GAIN.pr : 0;
   return { quota, train, pr, rest, total: quota + train + pr };
@@ -5406,8 +5484,8 @@ function friendLine(c) {
   if (!rows.length) return "";
   const all = [{ me: true, name: "Du", v: c.v }, ...rows.map(x => ({ name: x.p.name, v: x.s.v, g: x.s.g }))].sort((a, b) => b.v - a.v);
   const pos = all.findIndex(x => x.me) + 1, val = v => c.fmt ? c.fmt(v) : fmtN(v, c.dec ? 1 : 0) + (c.u || "");
-  return `<div class="ach-fr"><span class="ach-fr-pos">${pos === 1 && c.v > 0 ? "🥇" : "👥"} Platz ${pos} von ${all.length}</span><span class="ach-fr-l">${all.slice(0, 4).map(x => {
-    const lv = x.me ? c.lvl : (x.g || c.goals).filter(g => x.v >= g).length, ti = c.fmt ? Math.max(0, x.v) : lv - 1, col = lv ? TIER_COL[ti] || "var(--accent)" : "var(--muted)";
+  return `<div class="ach-fr"><span class="ach-fr-pos">${li(pos === 1 && c.v > 0 ? "trophy" : "users", 14)} Platz ${pos} von ${all.length}</span><span class="ach-fr-l">${all.slice(0, 4).map(x => {
+    const lv = x.me ? c.lvl : (x.g || c.goals).filter(g => x.v >= g).length, ti = c.fmt ? Math.max(0, x.v) : lv - 1, col = lv ? "var(--accent)" : "var(--muted)";   // ruhig: Freunde in der Akzentfarbe statt Stufenfarben
     return `<span class="ach-fr-c ${x.me ? "me" : ""}">${avatar(x.name, col, 20)}${val(x.v)}</span>`; }).join("")}</span></div>`;
 }
 // ---------- Bestwerte: Vergleich mit Freunden ----------
@@ -5416,7 +5494,7 @@ function recFriends(r) {
   const rows = frFriends().map(p => ({ name: p.name, s: p.recs?.[key] })).filter(x => x.s);
   if (!rows.length) return "";
   const myV = key === "run|pace" ? -r.v : r.v, all = [{ me: 1, v: myV }, ...rows.map(x => ({ v: x.s.v }))].sort((a, b) => b.v - a.v), pos = all.findIndex(x => x.me) + 1;
-  return `<div class="rec-fr">${pos === 1 ? "🥇" : "👥"} Platz ${pos}/${all.length} · ${rows.slice(0, 3).map(x => `${esc(x.name)} ${esc(x.s.t)}`).join(" · ")}</div>`;
+  return `<div class="rec-fr">${li(pos === 1 ? "trophy" : "users", 14)} Platz ${pos}/${all.length} · ${rows.slice(0, 3).map(x => `${esc(x.name)} ${esc(x.s.t)}`).join(" · ")}</div>`;
 }
 function exFriends(name) {
   const rows = frFriends().flatMap(p => Object.values(p.recs || {}).filter(x => x.n === name).map(x => ({ name: p.name, photo: p.photo, t: x.t, v: x.v, tier: p.tier || 0 })));
@@ -5580,7 +5658,7 @@ document.addEventListener("toggle", e => { if (e.target.classList?.contains("fr-
    Gleiche Daten, Aufgaben, Ränge und Einstellungen wie Version 1 – nur die Optik ist neu.
    Umschalten unter ⚙ Einstellungen → „App-Version“. */
 const isV2 = () => document.documentElement.dataset.ui === "v2";
-const V2_PALS = [["weiss", "Weiß", ["#f4f4f6", "#ffffff", "#121215"]], ["graphit", "Graphit", ["#111111", "#2a2a2a", "#f5f5f2"]],["creme", "Creme & Orange", ["#efe9df", "#ffffff", "#E8532A"]], ["tiefsee", "Tiefsee", ["#0a1220", "#16243a", "#5ad1ff"]], ["papier", "Papier", ["#f5f5f2", "#d9d9d3", "#111111"]], ["rose", "Stein & Rosé", ["#0f0e10", "#3a3a3d", "#ead7dd"]],
+const V2_PALS = [["nachtweiss", "Nacht & Weiß", ["#0c0c0d", "#1f1f21", "#ffffff"]],["graphit", "Graphit", ["#111111", "#2a2a2a", "#f5f5f2"]],["creme", "Creme & Orange", ["#efe9df", "#ffffff", "#E8532A"]], ["tiefsee", "Tiefsee", ["#0a1220", "#16243a", "#5ad1ff"]], ["papier", "Papier", ["#f5f5f2", "#d9d9d3", "#111111"]], ["rose", "Stein & Rosé", ["#0f0e10", "#3a3a3d", "#ead7dd"]],
   ["sand", "Sand", ["#eee8df", "#c9bba6", "#29241f"]], ["salbei", "Salbei", ["#0f1311", "#2b3530", "#bcd6c3"]], ["nacht", "Mitternacht", ["#0b0d14", "#272d42", "#aab8ff"]]];
 const V2_FONTS = [["modern", "Modern", "Poppins", "Poppins"], ["klar", "Klar", "Inter", "Inter"], ["geo", "Geometrisch", "Montserrat", "Montserrat"],
   ["tech", "Technisch", "Space Grotesk", "'Space Grotesk'"], ["elegant", "Elegant", "Playfair Display", "'Playfair Display'"], ["mono", "Mono", "Space Mono", "'Space Mono'"]];
@@ -5597,7 +5675,7 @@ function renderStart() {
   if (h1) h1.innerHTML = S.name ? `Hi, <span class="hl">${esc(S.name)}</span>.` : `Dein <span class="hl">Tag</span>.`;
   const card = v.querySelector(".card .hero")?.closest(".card"); if (!card) return;
   const ring = card.querySelector(".ring")?.outerHTML || "", big = card.querySelector(".hero-text .big")?.innerHTML || "", stats = card.querySelector(".stats")?.innerHTML || "", week = card.querySelector(".week")?.outerHTML || "";
-  const plan = planFor(now.getDay());
+  const plan = planForDate(now);
   const box = document.createElement("div");
   box.innerHTML = `<div class="v2hero">
       <div class="v2glass">${ring}<div class="big">${big}</div><div class="stats">${stats}</div></div>
@@ -5702,7 +5780,9 @@ document.addEventListener("click", e => {
   if (a === "ui") { const cur = th.ui === "v1" ? "v1" : th.ui === "v3d" ? "v3d" : "v3"; if (cur === el.dataset.v) return;
     if (el.dataset.v === "v1" && !APP.admin && !APP.cfg.v1Open) { toast("🔒 Klassik ist noch gesperrt – bald verfügbar"); return; }
     setTheme({ ui: el.dataset.v }); renderAll(); if (S.tab === "perf") loadPerf(); if (S.tab === "todo") renderTodo(); v2Reprefs(); closeSheet(); if (el.dataset.v !== "v1") { S.v3intro = false; setTab("start"); } toast(el.dataset.v === "v3" ? "Version 1 aktiv ✓" : el.dataset.v === "v3d" ? "Version 2 (3D) aktiv ✓" : "Klassik aktiv ✓"); }
-  else if (a === "pal") { setTheme(el.dataset.v === "eigen" && !th.palC ? { pal: "eigen", palC: { bg: "#111111", sf: "#1a1a1a", tx: "#f5f5f2" } } : { pal: el.dataset.v }); renderStart(); v2Reprefs(); }
+  else if (a === "pal") { setTheme(el.dataset.v === "eigen" && !th.palC ? { pal: "eigen", palC: { bg: "#111111", sf: "#1a1a1a", tx: "#f5f5f2" } }
+      : el.dataset.v === "nachtweiss" ? { pal: "nachtweiss", v2acc: null }   // Weiß ist hier die Akzentfarbe; eine andere lässt sich danach wieder wählen
+      : { pal: el.dataset.v }); renderStart(); v2Reprefs(); }
   else if (a === "acc") { setTheme({ v2acc: el.dataset.v || null }); renderStart(); v2Reprefs(); }
   else if (a === "font") { setTheme({ font: el.dataset.v }); v2Reprefs(); }
   else if (a === "exb") { setTheme({ exb: el.dataset.v }); v2Reprefs(); renderAll(); }
@@ -5971,7 +6051,7 @@ async function pgPickExercise(title) {
 }
 async function pgToSet(x, repsList) {
   if (S.trainDate !== todayKey()) { await loadWorkout(todayKey()); }
-  const w = S.workout, plan = planByName(w.plan) || planFor(appNow().getDay());
+  const w = S.workout, plan = planByName(w.plan) || planForDate(appNow());
   if (plan.type !== "gym") { toast("Sätze gibt es nur bei Gym-Training."); return; }
   const i = await pgPickExercise(x.title); if (i < 0) return;
   const exr = w.exercises[i], mode = exMode(exr), last = exr.sets.filter(setFilled).slice(-1)[0] || {};
@@ -5983,7 +6063,7 @@ async function pgToSet(x, repsList) {
 }
 async function pgToTime(x) {
   if (S.trainDate !== todayKey()) { await loadWorkout(todayKey()); }
-  const w = S.workout, plan = planByName(w.plan) || planFor(appNow().getDay()), ms = swMs(x), mmss = fmtMs(ms, false);
+  const w = S.workout, plan = planByName(w.plan) || planForDate(appNow()), ms = swMs(x), mmss = fmtMs(ms, false);
   if (plan.type === "run") { w.run = { ...(w.run || {}), minutes: mmss }; saveWorkout(false); toast(`✓ Laufzeit ${mmss} eingetragen`); }
   else if (plan.type === "session") { w.session = { ...(w.session || {}), minutes: String(Math.max(1, Math.round(ms / 60000))) }; saveWorkout(false); toast(`✓ ${w.session.minutes} Minuten eingetragen`); }
   else { const i = await pgPickExercise(x.title); if (i < 0) return; const exr = w.exercises[i], mode = exMode(exr); exr.sets = exr.sets.filter(setFilled);
@@ -6033,7 +6113,7 @@ const greetTxt = h => h < 5 ? "Gute Nacht" : h < 11 ? "Guten Morgen" : h < 14 ? 
 // ---------- Startbildschirm ----------
 function v3Home() {
   const now = new Date(), k = todayKey(), tasks = tasksFor(appNow()), done = S.days[k]?.done || {}, cnt = tasks.filter(t => done[t.key]).length, pct = tasks.length ? cnt / tasks.length : 0;
-  const plan = planFor(appNow().getDay()), rk = S.allWo && S.daysFull ? RANKS[rankState().tier] : null;
+  const plan = planForDate(appNow()), rk = S.allWo && S.daysFull ? RANKS[rankState().tier] : null;
   const first = !document.querySelector("#view-start .h3home");
   { const v1 = $("#view-start").cloneNode(true); v1.querySelector("header.top")?.remove(); S.v3today = v1.innerHTML; }
   const day = WD_FULL[appNow().getDay()], fs = Math.round(Math.min(124, Math.max(44, (innerHeight - 300) * .9 / (day.length * .8))));
@@ -6048,7 +6128,7 @@ setInterval(() => { const el = $("#h3time"); if (el) el.textContent = timeWords(
 function v3Lock() {
   const now = new Date(), tasks = tasksFor(appNow()), done = S.days[todayKey()]?.done || {}, cnt = tasks.filter(t => done[t.key]).length;
   let l = $("#l3"); if (!l) { l = document.createElement("div"); l.id = "l3"; document.body.appendChild(l); }
-  l.innerHTML = `<div class="l3top"><b>${esc(planFor(appNow().getDay()).name)}</b><small>Training heute</small><div class="l3mini"><i style="width:${tasks.length ? Math.round(cnt / tasks.length * 100) : 0}%"></i></div><small>${cnt}/${tasks.length} Aufgaben</small></div>
+  l.innerHTML = `<div class="l3top"><b>${esc(planForDate(appNow()).name)}</b><small>Training heute</small><div class="l3mini"><i style="width:${tasks.length ? Math.round(cnt / tasks.length * 100) : 0}%"></i></div><small>${cnt}/${tasks.length} Aufgaben</small></div>
     <div class="l3clock"><b>${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}</b><span>${WD_FULL[appNow().getDay()].slice(0, 2)}, ${appNow().getDate()}. ${MON_SHORT[appNow().getMonth()]}</span></div>
     <div class="l3hint">Tippen zum Öffnen</div>`;
   l.className = "on"; document.documentElement.classList.add("l3on");
@@ -6060,7 +6140,7 @@ function v3Lock() {
 // ---------- Übersicht (nach oben wischen) ----------
 function v3TodayHTML() {
   const now = new Date(), k = todayKey(), tasks = tasksFor(appNow()), done = S.days[k]?.done || {}, cnt = tasks.filter(t => done[t.key]).length, left = tasks.length - cnt;
-  const pct = tasks.length ? Math.round(cnt / tasks.length * 100) : 0, plan = planFor(appNow().getDay()), rk = S.allWo && S.daysFull ? RANKS[rankState().tier] : null;
+  const pct = tasks.length ? Math.round(cnt / tasks.length * 100) : 0, plan = planForDate(appNow()), rk = S.allWo && S.daysFull ? RANKS[rankState().tier] : null;
   const monday = addDays(appNow(), -((appNow().getDay() + 6) % 7)), openTodos = todosForToday().filter(t => !t.done).length;   // appNow: zwischen 0 und 3 Uhr zählt noch der Vortag
   const week = [...Array(7)].map((_, i) => { const d = addDays(monday, i), dk = keyOf(d), inf = dayInfo(dk), fut = dk > k;
     const cls = [inf.complete ? "full" : inf.count > 0 ? "part" : "", fut ? "future" : "", dk === k ? "today sel" : ""].join(" ");
@@ -6137,7 +6217,7 @@ document.addEventListener("click", e => {
 /* ===================== TRAINING (Version 3) ===================== */
 const W3 = (() => { let st = {}; try { st = JSON.parse(localStorage.getItem("tracker-w3") || "{}"); } catch {} return { i: 0, center: st.center || {}, tabs: (st.tabs || []).filter(t => t.type === "count"), start: st.start || {}, autoRest: st.autoRest ?? 90, win: st.win || null, bar: st.bar || null, cur: {} }; })();
 const w3Save = () => { try { localStorage.setItem("tracker-w3", JSON.stringify({ center: W3.center, tabs: W3.tabs, start: W3.start, autoRest: W3.autoRest, win: W3.win, bar: W3.bar })); } catch {} };
-const w3Plan = () => { const w = S.workout; return planByName(w.plan) || ((w.exercises || []).length ? { name: w.plan, type: "gym" } : planFor(fromKey(S.trainDate).getDay())); };
+const w3Plan = () => { const w = S.workout; return planByName(w.plan) || ((w.exercises || []).length ? { name: w.plan, type: "gym" } : planForDate(fromKey(S.trainDate))); };
 // Liste der „Blöcke“ für den heutigen Plan
 function w3Items() {
   const w = S.workout, p = w3Plan();
@@ -7173,17 +7253,7 @@ document.addEventListener("click", async e => {
   renderStart(); if ($("#d3")?.classList.contains("on")) v3DrawerFill();
 }, true);
 
-// ---------- Glocke: überall als Linien-Symbol statt Emoji (Sheets, Toasts, Listen) ----------
-function v2BellFix(root) {
-  if (!root || !isV2()) return;
-  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes("🔔") && !n.parentElement?.closest("svg, script, style, textarea, input, #meadow, .meadow") ? 1 : 3 });
-  const hits = []; while (tw.nextNode()) hits.push(tw.currentNode);
-  hits.forEach(n => { const parts = n.nodeValue.split(/🔔\s?/), frag = document.createDocumentFragment();
-    parts.forEach((p, i) => { if (i) { const sp = document.createElement("span"); sp.className = "tiw"; sp.innerHTML = TI.bell; frag.appendChild(sp); } if (p) frag.appendChild(document.createTextNode(p)); });
-    n.replaceWith(frag); });
-}
-{ let q = false; new MutationObserver(() => { if (q || !isV2()) return; q = true; requestAnimationFrame(() => { q = false; ["#sheetInner", "#toast", "main", "#w3"].forEach(s => document.querySelectorAll(s).forEach(v2BellFix)); }); })
-    .observe(document.documentElement, { childList: true, subtree: true, characterData: true }); }
+
 
 // ---------- Erfolge: Linien-Symbole statt Emojis ----------
 const AI2 = {
@@ -8397,6 +8467,7 @@ function pmDecorate() {
   const v = $("#view-train"); if (!v || !isV2()) return; const hd = v.querySelector("header.top");
   if (hd && !hd.querySelector("[data-pmode]")) hd.insertAdjacentHTML("beforeend", `<button class="pm3-btn" data-pmode="1" title="Art des Trainingsplans"><span>${(PM_MODES.find(x => x[0] === pmMode()) || PM_MODES[0])[1]}</span>${(PM_MODES.find(x => x[0] === pmMode()) || PM_MODES[0])[2]}</button>`);
   v.querySelector(".pm3-card")?.remove(); const card = pmCard(), ts = v.querySelector(".tsel"); if (card && ts) ts.insertAdjacentHTML("afterend", card);
+  try { swDecorate(v); } catch {}
   const m = pmMode(); if (m !== "week" && (S.workout ? planByName(S.workout.plan)?.type : "rest") === "rest") {
     const rc = [...v.querySelectorAll(".card")].find(c => /Rest Day|Erholung/.test(c.textContent) && !c.classList.contains("pm3-card"));
     if (rc) rc.innerHTML = `<div style="font-size:30px">${m === "goals" ? "🎯" : m === "cycle" ? "🔁" : "🌀"}</div><b>Noch kein Training gewählt</b><p class="muted" style="margin:6px 0 0">${m === "goals" ? "Such dir oben ein offenes Ziel aus – oder gönn dir heute Pause." : "Wähle oben über „Ändern“, was du heute machst – oder gönn dir Pause."}</p>`; }
@@ -8441,6 +8512,71 @@ document.addEventListener("click", async e => {
 function pmPlanForDate(date) { if (pmMode() === "week") return null; const k = keyOf(date);
   const w = S.workout?.date === k ? S.workout : (S.allWo || []).find(x => x.date === k); return w && planByName(w.plan) || null; }
 
+/* ---------- Trainingstage tauschen: nur diese Woche, der feste Wochenplan bleibt ----------
+   users/{uid}.planSwaps = { "2026-12-21": "Pull", "2026-12-22": "Push" } (Datum → Training an diesem Tag).
+   Einträge vergangener Wochen bleiben stehen, damit Kalender, Rang und Statistik später stimmen. */
+const SW_ICO = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/></svg>`;
+function swWeekDays() { const t = appNow(), mon = addDays(t, -((t.getDay() + 6) % 7)); return [...Array(7)].map((_, i) => addDays(mon, i)); }
+function swWoAt(k) { return S.workout?.date === k ? S.workout : (S.allWo || []).find(w => w.date === k); }
+function swLocked(k) { if (k < todayKey()) return "vorbei"; const w = swWoAt(k); return w && hasContent(w) ? "schon trainiert" : ""; }
+const swBase = k => planFor(fromKey(k).getDay()).name;
+function swOpenDays() { return swWeekDays().map(keyOf).filter(k => !swLocked(k) && S.planSwaps?.[k] && S.planSwaps[k] !== swBase(k)); }
+async function swSave(next, changed) {
+  S.planSwaps = next;
+  try { await updateDoc(userRef(), { planSwaps: next }); } catch { toast("Speichern fehlgeschlagen – bist du offline?"); return false; }
+  // schon angelegte, aber leere Trainings dieser Tage auf das neue Training umstellen (eingetragene bleiben, wie sie sind)
+  for (const k of changed) {
+    const name = planForDate(fromKey(k)).name;
+    if (S.workout?.date === k && !hasContent(S.workout)) { S.workout.plan = name; findPrevSame(); }
+    try { const d = await getDoc(woRef(k)); if (d.exists() && !hasContent(d.data())) await setDoc(woRef(k), { plan: name }, { merge: true }); } catch {}
+  }
+  if (S.trainDate && changed.includes(S.trainDate) && !hasContent(S.workout || {})) await loadWorkout(S.trainDate);
+  renderAll(); saveReminderState(); return true;
+}
+async function swSwap(a, b) {
+  const pa = planForDate(fromKey(a)).name, pb = planForDate(fromKey(b)).name, next = { ...(S.planSwaps || {}) };
+  const put = (k, n) => { if (n === swBase(k)) delete next[k]; else next[k] = n; };
+  put(a, pb); put(b, pa);
+  if (await swSave(next, [a, b])) toast(pa === pb ? "Beide Tage haben dasselbe Training" : `${WD_LONG[fromKey(a).getDay()]}: ${pb} · ${WD_LONG[fromKey(b).getDay()]}: ${pa} ✓`);
+}
+async function swReset() {
+  const ks = swOpenDays(); if (!ks.length) return;
+  const next = { ...(S.planSwaps || {}) }; ks.forEach(k => delete next[k]);
+  if (await swSave(next, ks)) toast("Tausch rückgängig – wieder wie im Wochenplan ✓");
+}
+function openSwap() {
+  const tk = todayKey(), sel = S.swapSel, todayLock = swLocked(tk), open = swOpenDays();
+  const rows = swWeekDays().map(d => { const k = keyOf(d), p = planForDate(d), base = swBase(k), lock = swLocked(k), isT = k === tk, moved = p.name !== base;
+    const sub = [isT ? "Heute" : "", moved ? `statt ${esc(base)}` : "", lock && !isT ? lock : isT && lock ? lock : ""].filter(Boolean).join(" · ") || (p.type === "rest" ? "Pause" : KIND_LABEL[p.type] || "");
+    return `<div class="sw3-row ${sel === k ? "on" : ""} ${lock ? "off" : ""} ${isT ? "today" : ""} ${moved ? "moved" : ""}">
+      <button class="sw3-pick" data-swk="${k}" ${lock ? "disabled" : ""}><span class="sw3-d"><b>${WD[d.getDay()]}</b><small>${d.getDate()}.${d.getMonth() + 1}.</small></span>
+        <span class="sw3-i">${peIco(actIcon(p.name, p.type === "rest" ? "rest" : p.type))}</span><span class="sw3-t"><b>${esc(p.name)}</b><small>${sub}</small></span></button>
+      ${!lock && !isT && !todayLock && p.name !== planForDate(fromKey(tk)).name ? `<button class="sw3-today" data-swtoday="${k}">Auf heute</button>` : ""}</div>`; }).join("");
+  $("#sheetInner").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:18px">Training tauschen</b><button class="mini" data-action="closesheet">${ICON.x}</button></div>
+    <p class="muted" style="font-size:13px;margin:0 0 12px">${sel ? `<b style="color:var(--text)">${WD_LONG[fromKey(sel).getDay()]}</b> gewählt – tippe den Tag an, mit dem getauscht werden soll.` : "Tippe zwei Tage an, um ihr Training zu tauschen, oder hol eins mit „Auf heute“ nach vorn. Gilt nur für diese Woche – dein Wochenplan bleibt, wie er ist."}</p>
+    <div class="sw3-list">${rows}</div>
+    ${open.length ? `<button class="btn block" style="margin-top:12px" data-swreset="1">Tausch dieser Woche rückgängig machen</button>` : ""}`;
+  showSheet(true);
+}
+function swDecorate(v) {
+  v.querySelector(".sw3-bar")?.remove();
+  if (pmMode() !== "week" || !S.trainDate) return;
+  const days = swWeekDays().map(keyOf); if (!days.includes(S.trainDate) || S.trainDate < todayKey()) return;
+  const anchor = v.querySelector(".pm3-card") || v.querySelector(".tsel"); if (!anchor) return;
+  const open = swOpenDays().length, moved = planForDate(fromKey(S.trainDate)).name !== swBase(S.trainDate);
+  anchor.insertAdjacentHTML("afterend", `<div class="sw3-bar"><button class="sw3-open" data-swopen="1">${SW_ICO}<span>Training tauschen</span></button>
+    ${open ? `<span class="sw3-info">${moved ? `statt ${esc(swBase(S.trainDate))}` : "Woche getauscht"}</span><button class="sw3-undo" data-swreset="1">Rückgängig</button>` : `<span class="sw3-info">nur diese Woche</span>`}</div>`);
+}
+document.addEventListener("click", async e => {
+  if (e.target.closest("[data-swopen]")) { e.stopImmediatePropagation(); S.swapSel = null; openSwap(); return; }
+  if (e.target.closest("[data-swreset]")) { e.stopImmediatePropagation(); if (await askYesNo("Den Tausch dieser Woche rückgängig machen? Heute und die kommenden Tage bekommen wieder das Training aus deinem Wochenplan.", "Ja, rückgängig")) { await swReset(); if (!$("#sheet").classList.contains("hidden") && $(".sw3-list")) openSwap(); } return; }
+  const t = e.target.closest("[data-swtoday]"); if (t) { e.stopImmediatePropagation(); S.swapSel = null; await swSwap(todayKey(), t.dataset.swtoday); openSwap(); return; }
+  const p = e.target.closest("[data-swk]"); if (p) { e.stopImmediatePropagation(); const k = p.dataset.swk;
+    if (!S.swapSel) { S.swapSel = k; openSwap(); return; }
+    if (S.swapSel === k) { S.swapSel = null; openSwap(); return; }
+    const a = S.swapSel; S.swapSel = null; await swSwap(a, k); openSwap(); return; }
+}, true);
+
 function rankCard() {
   if (rkNew()) return rankCard3();
   const st = rankState(), r = RANKS[st.tier], nx = st.next;
@@ -8456,8 +8592,8 @@ function rankCard() {
     </div>
     <div class="ach-bar" style="margin-top:14px"><i class="rank-bar" style="width:${pct}%;background:${r.god ? "linear-gradient(90deg,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D,#FF8A00,#FF4FA3,#FF8A00,#FFD84D) 0 0 / 200% 100%;animation:godshine 3s linear infinite" : `linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #fff))`}"></i></div>
     <div class="ach-f"><span>${nx ? `Noch <b>${fmtN(nx.min - st.rp, 0)} RP</b> bis ${rIco(nx)} <span class="${nx.god ? "god-text" : ""}" style="font-weight:700">${nx.n}</span>` : `⚡ <span class="god-text" style="font-weight:800">Höchster Rang. Halte ihn!</span>`}</span><span>${nx ? fmtN(nx.min, 0) : ""}</span></div>
-    ${inBuf ? `<div class="rank-warn">🛡️ <b>Puffer aktiv:</b> Du bist noch ${r.n}. Erst unter ${fmtN(st.floor, 0)} RP steigst du ab – noch ${fmtN(st.rp - st.floor, 0)} RP Luft.</div>` : ""}
-    ${danger ? `<div class="rank-warn danger">⚠️ <b>Gefahr: Abstieg!</b> Hol heute noch ${fmtN(need, 0)} RP, sonst bist du morgen ${rIco(RANKS[st.tier - 1])} ${RANKS[st.tier - 1].n}.</div>` : ""}
+    ${inBuf ? `<div class="rank-warn">${li("shield", 16)} <b>Puffer aktiv:</b> Du bist noch ${r.n}. Erst unter ${fmtN(st.floor, 0)} RP steigst du ab – noch ${fmtN(st.rp - st.floor, 0)} RP Luft.</div>` : ""}
+    ${danger ? `<div class="rank-warn danger">${li("alert", 16)} <b>Gefahr: Abstieg!</b> Hol heute noch ${fmtN(need, 0)} RP, sonst bist du morgen ${rIco(RANKS[st.tier - 1])} ${RANKS[st.tier - 1].n}.</div>` : ""}
     <div class="rank-today">
       <div><span>Heute</span><b>+${f1(t.total)}</b></div>
       <div><span>Quote</span><b>+${f1(t.quota)}</b></div>
@@ -8466,7 +8602,7 @@ function rankCard() {
       <div><span>Kosten</span><b class="neg">−${f1(st.cost)}</b></div>
     </div>
     ${chartPts.length > 1 ? lineChart([{ color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#FFC400", label: false, pts: chartPts.map(p => ({ ...p, tip: `${dShort(p.x)}: ${fmtN(p.y, 0)} RP · ${RANKS[p.t ?? rankOf(p.y)].n}` })) }], { dec: 0, height: 130 }) : ""}
-    ${APP.admin ? `<button class="btn block" data-rklab="1" style="margin:10px 0 4px">🧪 Rang-Entwürfe ansehen (nur Admin)</button>` : ""}
+    ${APP.admin ? `<button class="btn block" data-rklab="1" style="margin:10px 0 4px">${li("flask", 16)} Rang-Entwürfe ansehen (nur Admin)</button>` : ""}
     <details class="rank-ladder"><summary>Alle Ränge & Regeln</summary>
       <div class="note" style="margin:6px 0 10px">Pro Tag: bis zu ${GAIN.quota} RP für deine Tagesquote (für alle gleich – volle Punkte ab ${RANK_MIN_TASKS} Aufgaben, mehr Aufgaben bringen nicht mehr Punkte), ${GAIN.train} RP für ein vollständig eingetragenes Training (an Ruhetagen automatisch), ${GAIN.pr} RP bei einer Bestleistung. Jeder Rang kostet täglich RP – je höher, desto mehr. Bist du nicht konstant dabei, rutschst du Stufe für Stufe ab. Nach einem Aufstieg hast du einen Puffer in Höhe der Tageskosten – erst wenn du darunter fällst, steigst du ab. Die Abstände werden nach oben immer größer.</div>
       ${RANKS.map((x, i) => `<div class="rl ${i === st.tier ? "on" : ""} ${x.god ? "godrow" : ""}"><span>${rIco(x)}</span><b>${x.n}</b><small>ab ${fmtN(x.min, 0)} RP</small><small>−${String(x.cost).replace(".", ",")}/Tag</small></div>`).slice().reverse().join("")}
@@ -8830,7 +8966,130 @@ const rkNew = () => isV2();
 const rkLet = t => t >= 10 ? "#A9E8FF" : FR3_LET[t];
 // Rang-Zeichen allein (ohne Rahmen) – für Texte, Listen und Chips
 function rkGl(t, disc = false) { t = Math.max(0, Math.min(10, t));
-  return `<span class="rkg${disc ? " disc" : ""}" style="--c:${rkLet(t)}"><svg viewBox="0 0 24 24" aria-hidden="true">${RKS_GLYPH[t]}</svg></span>`; }
+  return `<span class="rkg ln${disc ? " disc" : ""}" style="--c:${rkLet(t)}"><svg viewBox="0 0 24 24" aria-hidden="true">${rkLine(t)}</svg></span>`; }
+/* Einheitliche Linien-Symbole (24 × 24, Strich 1,75, runde Enden) – gleicher Stil wie die Leiste unten.
+   Rang-Zeichen in Linienform: Flamme, Funke, Sonne, Kristall, Diamant, Wirbel, Lotus, Lorbeer, Nova, Auge, Krone */
+const LEAF_L = `<path d="M11 20.6c-4.4-.9-7.4-4.6-7.4-9.1 0-1.9.5-3.6 1.5-5.1"/><path d="M6.3 17.6c-1.7.6-3.3.2-4.4-1 1.6-.7 3.3-.4 4.4 1z"/><path d="M4.3 13.9C2.7 13.7 1.5 12.6 1.1 11c1.6.1 2.8 1.2 3.2 2.9z"/><path d="M4.3 9.9c-1.3-.9-1.9-2.4-1.6-4 1.4.7 2 2.3 1.6 4z"/><path d="M8.3 19.4c-.4-1.6.2-3.1 1.6-3.9.4 1.6-.2 3.1-1.6 3.9z"/>`;
+const RKS_LINE = [
+  `<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>`,
+  `<path d="M12 3l1.9 5.6c.2.6.7 1.1 1.3 1.3L21 12l-5.8 2.1c-.6.2-1.1.7-1.3 1.3L12 21l-2.1-5.6c-.2-.6-.7-1.1-1.3-1.3L3 12l5.6-2.1c.6-.2 1.1-.7 1.3-1.3z"/>`,
+  `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>`,
+  `<path d="M12 2l5 5-1.5 11L12 22l-3.5-4L7 7z"/><path d="M12 2v20M7 7l5 3 5-3"/>`,
+  `<path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6M2 9h20"/>`,
+  `<path d="M10.5 12.75a1.5 1.5 0 0 1 3 0 3 3 0 0 1-6 0 4.5 4.5 0 0 1 9 0 6 6 0 0 1-12 0 7.5 7.5 0 0 1 15 0"/>`,
+  `<path d="M12 4c2 2.2 3 5 3 8s-1 5.5-3 8c-2-2.5-3-5-3-8s1-5.8 3-8z"/><path d="M12 20c-3.5 0-7-1.8-9-5.5 3.6-.4 6.6 1.6 9 5.5zM12 20c3.5 0 7-1.8 9-5.5-3.6-.4-6.6 1.6-9 5.5z"/>`,
+  `${LEAF_L}<g transform="matrix(-1 0 0 1 24 0)">${LEAF_L}</g><path d="M12 6.5l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.4z"/>`,
+  `<path d="M12 2l1.8 5.2L19 5l-2.2 5.2L22 12l-5.2 1.8L19 19l-5.2-2.2L12 22l-1.8-5.2L5 19l2.2-5.2L2 12l5.2-1.8L5 5l5.2 2.2z"/>`,
+  `<path d="M2.1 12.3a1 1 0 0 1 0-.7 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .7 10.8 10.8 0 0 1-19.8 0"/><circle cx="12" cy="12" r="3"/>`,
+  `<path d="M11.6 3.3a.5.5 0 0 1 .9 0l2.9 5.6a1 1 0 0 0 1.5.3l4.3-3.9a.5.5 0 0 1 .8.5l-2.8 10.3a1 1 0 0 1-1 .7H5.8a1 1 0 0 1-1-.7L2 5.8a.5.5 0 0 1 .8-.5l4.3 3.9a1 1 0 0 0 1.5-.3z"/><path d="M5 21h14"/>`];
+const LN_G = `fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"`;
+const rkLine = t => `<g ${LN_G}>${RKS_LINE[Math.max(0, Math.min(10, t))]}</g>`;
+// Kleine Linien-Symbole für Hinweise (statt Emojis)
+const LIC = {
+  shield: `<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>`,
+  alert: `<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>`,
+  flask: `<path d="M10 2v7.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V2M8.5 2h7M7 16h10"/>`,
+  chev: `<path d="m9 18 6-6-6-6"/>`,
+  trophy: `<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.5 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>`,
+  lock: `<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+  moon: `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>`,
+  cal: `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>`,
+  target: `<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>`,
+  cycle: `<path d="M21 12a9 9 0 0 0-9-9 9.8 9.8 0 0 0-6.7 2.7L3 8M3 3v5h5M3 12a9 9 0 0 0 9 9 9.8 9.8 0 0 0 6.7-2.7L21 16M16 16h5v5"/>`,
+  shuffle: `<path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h1.9a4 4 0 0 0 3.3-1.7l5.6-8.6A4 4 0 0 1 16.1 6H22M2 6h1.9a4 4 0 0 1 3.4 1.9M22 18h-5.9a4 4 0 0 1-3.4-2.1"/>`,
+  bell: `<path d="M10.3 21a1.9 1.9 0 0 0 3.4 0M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.4 6-2.7 7.3"/>`,
+  users: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>`,
+  party: `<path d="M5.8 11.3 2 22l10.7-3.8M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.2.8a3 3 0 0 0-2 3c.1.9-.6 1.8-1.6 1.8h-.4c-.9 0-1.6.6-1.8 1.4L13.6 10M22 13l-.8-.3c-.9-.3-1.8.1-2.2 1-.3.6-.9 1-1.5 1-.9 0-1.6-.8-1.5-1.7l.1-.5c.2-1.1-.8-2-1.8-1.6l-.3.1"/><path d="M11 13c1.9 1.9 2.8 4.1 2 4.9s-3-.1-4.9-2-2.8-4.1-2-4.9 3 .1 4.9 2z"/>`,
+};
+const li = (n, s = 18) => `<svg class="li" viewBox="0 0 24 24" width="${s}" height="${s}" ${LN_G} aria-hidden="true">${LIC[n] || ""}</svg>`;
+// Ruhiges Rang-Zeichen: Linien-Symbol in der Akzentfarbe auf einer schlichten Scheibe
+const rk5Em = (t, sz = 96) => `<span class="rk5-em" style="--s:${sz}px"><svg viewBox="0 0 24 24" aria-hidden="true">${rkLine(t)}</svg></span>`;
+// ---------- Einheitliche Symbole: Emojis der Oberfläche werden überall zu Linien-Symbolen (gleicher Strich, gleiche Größe) ----------
+// Nur die Anzeige ändert sich – gespeicherte Texte bleiben, wie sie sind. Eingabefelder werden nie angefasst.
+const EMO_LI = { "🔔": "bell", "📅": "cal", "📆": "cal", "🗓": "cal", "📝": "note", "🔒": "lock", "🔐": "lock", "🔁": "cycle", "🔄": "cycle", "🎯": "target", "🔥": "flame",
+  "🏆": "trophy", "🥇": "trophy", "🏅": "medal", "🥈": "medal", "🥉": "medal", "🎖": "medal", "🏵": "medal", "❄": "snow", "✓": "check", "✔": "check", "✅": "check", "☑": "check",
+  "✕": "x", "✖": "x", "❌": "x", "✎": "pencil", "✏": "pencil", "⚙": "sliders", "📖": "book", "📚": "book", "📈": "chart", "📊": "chart", "🤝": "users", "👥": "users", "👤": "user",
+  "📋": "copy", "📤": "share", "📷": "camera", "📸": "camera", "🎤": "mic", "⏱": "timer", "⏲": "timer", "⏳": "hourglass", "⌛": "hourglass", "👆": "pointer", "😴": "moon", "🌙": "moon",
+  "🌀": "shuffle", "🏋": "dumbbell", "💪": "arm", "🦾": "arm", "🏁": "flag", "📌": "pin", "⚠": "alert", "❗": "alert", "‼": "alert", "⚡": "zap", "✨": "sparkles", "🌟": "star", "⭐": "star",
+  "🎉": "party", "🥳": "party", "🚀": "rocket", "👋": "hand", "📥": "inbox", "🔑": "key", "⛶": "max", "💬": "chat", "🔋": "battery", "🎨": "palette", "📱": "phone", "🔤": "type",
+  "🖼": "image", "🏔": "mountain", "⛰": "mountain", "🪨": "mountain", "⭕": "circle", "🛠": "wrench", "🔧": "wrench", "☰": "list", "ℹ": "info", "🧪": "flask", "🎵": "music", "🎶": "music",
+  "🧭": "compass", "💎": "gem", "💠": "gem", "🔮": "sparkles", "🌈": "sparkles", "🥊": "glove", "🎾": "ball", "⚽": "ball", "🧘": "lotus", "🧲": "magnet", "👟": "shoe", "🏃": "shoe",
+  "⚖": "scale", "📍": "pin", "👀": "eye", "☐": "square", "🛡": "shield", "🔍": "search", "🔎": "search", "➕": "plus", "🗑": "trash", "💡": "bulb", "🎁": "gift", "🍽": "food", "📣": "chat" };
+Object.assign(LIC, {
+  check: `<path d="M20 6 9 17l-5-5"/>`, x: `<path d="M18 6 6 18M6 6l12 12"/>`,
+  pencil: `<path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5zM15 5l4 4"/>`,
+  note: `<path d="M12 20h9M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>`,
+  sliders: `<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>`,
+  book: `<path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>`,
+  chart: `<path d="M3 3v16a2 2 0 0 0 2 2h16M7 16l4-4 4 4 6-6"/>`,
+  user: `<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>`,
+  copy: `<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,
+  share: `<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>`,
+  camera: `<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>`,
+  mic: `<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>`,
+  timer: `<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>`,
+  hourglass: `<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>`,
+  pointer: `<path d="M22 14a8 8 0 0 1-8 8M18 11v-1a2 2 0 0 0-4 0M14 10V9a2 2 0 0 0-4 0v1M10 9.5V4a2 2 0 0 0-4 0v10M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>`,
+  dumbbell: `<path d="M2.5 10v4M21.5 10v4M5 8h2.5v8H5zM16.5 8H19v8h-2.5zM7.5 12h9"/>`,
+  arm: `<path d="M4 18c0-6 2-10 5-12l2 2-1.5 3c2.5-.5 6.5 0 8.5 3s0 6-3 6H4z"/>`,
+  flag: `<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>`,
+  pin: `<path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>`,
+  zap: `<path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"/>`,
+  sparkles: `<path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0zM20 3v4M22 5h-4"/>`,
+  star: `<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>`,
+  rocket: `<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>`,
+  hand: `<path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>`,
+  inbox: `<path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>`,
+  key: `<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>`,
+  max: `<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>`,
+  chat: `<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>`, battery: `<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2"/>`,
+  palette: `<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.7h2c3 0 5.6-2.5 5.6-5.6C22 6 17.5 2 12 2z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/>`,
+  phone: `<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>`, type: `<path d="M4 7V4h16v3M9 20h6M12 4v16"/>`,
+  image: `<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>`,
+  mountain: `<path d="m8 3 4 8 5-5 5 15H2z"/>`, circle: `<circle cx="12" cy="12" r="9"/>`,
+  wrench: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>`,
+  list: `<path d="M3 12h18M3 6h18M3 18h18"/>`, info: `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>`,
+  music: `<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>`,
+  compass: `<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.4-6.4 2.1 2.1-6.4z"/>`, gem: `<path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6M2 9h20"/>`,
+  glove: `<path d="M6 10.5C6 6.5 8.5 4 12 4h2.5c3 0 5 2.2 5 5.5v3.5c0 2.6-1.4 4.6-3.5 5.5V21H8v-3.5c-1.3-1-2-2.6-2-4.5zM6 11h5.5a2 2 0 0 1 0 4H9M8 18h8"/>`,
+  ball: `<circle cx="12" cy="12" r="10"/><path d="M6 5.3a9 9 0 0 1 0 13.4M18 5.3a9 9 0 0 0 0 13.4"/>`,
+  lotus: `<path d="M12 4c2 2.2 3 5 3 8s-1 5.5-3 8c-2-2.5-3-5-3-8s1-5.8 3-8z"/><path d="M12 20c-3.5 0-7-1.8-9-5.5 3.6-.4 6.6 1.6 9 5.5zM12 20c3.5 0 7-1.8 9-5.5-3.6-.4-6.6 1.6-9 5.5z"/>`,
+  magnet: `<path d="m6 15-4-4 6.8-6.8a5.7 5.7 0 0 1 8 8L10 19l-4-4M5 8l4 4M12 15l4 4"/>`,
+  shoe: `<path d="M3 17.5V9l4 1.5L10 7l2.5 3.5c3.5 1 8.5 2 8.5 5.5v1.5zM3 20.5h18"/>`,
+  scale: `<path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>`,
+  eye: `<path d="M2.1 12.3a1 1 0 0 1 0-.7 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .7 10.8 10.8 0 0 1-19.8 0"/><circle cx="12" cy="12" r="3"/>`,
+  square: `<rect x="4" y="4" width="16" height="16" rx="3"/>`, search: `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`, plus: `<path d="M5 12h14M12 5v14"/>`,
+  trash: `<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>`,
+  bulb: `<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>`,
+  gift: `<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>`,
+  food: `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>`,
+  flame: RKS_LINE[0], snow: `<path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>`,
+  medal: `<path d="M8 2.5l2.5 6M16 2.5l-2.5 6"/><circle cx="12" cy="15" r="6.5"/>`,
+});
+const EMO_KEYS = Object.keys(EMO_LI).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const EMO_RE = new RegExp(`(${EMO_KEYS.join("|")})\\uFE0F?\\u200D?`, "u"), EMO_RE_G = new RegExp(`(${EMO_KEYS.join("|")})\\uFE0F?\\u200D?(\\s?)`, "gu");
+const EMO_SKIP = "svg, script, style, textarea, input, select, option, [contenteditable], #meadow, .meadow, .no-li";
+function liSpan(name) { const sp = document.createElement("span"); sp.className = "tiw"; sp.innerHTML = `<svg class="ti" viewBox="0 0 24 24" ${LN_G}>${LIC[name] || ""}</svg>`; return sp; }
+function v2BellFix(root) {
+  if (!root || !isV2()) return;
+  if (root.nodeType === 3) root = root.parentNode;
+  if (!root || root.nodeType !== 1 || root.closest?.(EMO_SKIP)) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => EMO_RE.test(n.nodeValue) && !n.parentElement?.closest(EMO_SKIP) ? 1 : 3 });
+  const hits = []; while (tw.nextNode()) hits.push(tw.currentNode);
+  hits.forEach(n => { const frag = document.createDocumentFragment(), s = n.nodeValue; let last = 0;
+    s.replace(EMO_RE_G, (m, emo, sp, idx) => { if (idx > last) frag.appendChild(document.createTextNode(s.slice(last, idx)));
+      const k = EMO_LI[emo]; if (k) frag.appendChild(liSpan(k)); last = idx + m.length; return m; });
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    n.replaceWith(frag); });
+}
+// Nur geänderte Stellen prüfen (nicht jedes Mal die ganze Seite) – bleibt auch bei laufenden Timern leicht
+{ const pend = new Set(); let q = false;
+  new MutationObserver(recs => { if (!isV2()) return;
+    for (const r of recs) { if (r.type === "characterData") pend.add(r.target); else r.addedNodes.forEach(n => pend.add(n)); }
+    if (q || !pend.size) return; q = true;
+    requestAnimationFrame(() => { q = false; const list = [...pend]; pend.clear(); list.forEach(n => { if (n.isConnected) v2BellFix(n); }); }); })
+    .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  setTimeout(() => v2BellFix(document.body), 0); }
 // Pokal je Rang: eigene Form passend zum Rahmen-Motiv, kantig gebaut wie die Rahmen (Lichtkante – dunkler Spalt – Innenrand – zweifarbige Fläche mit Grat)
 function rkTrophy(t, w = 170) {
   t = Math.max(0, Math.min(10, t)); const id = "tr" + (++FR2N), god = t >= 10, [lt, md, dk] = god ? ["#D6CCFF", "#6E5CFF", "#1C145E"] : t === 9 ? ["#F4E6FF", "#B983FF", "#5B2DBE"] : FR2_PAL[t], K = "#000000", W = "#ffffff";
@@ -9090,24 +9349,24 @@ function rankCard3() {
     <details class="rank-ladder"><summary>Alle Ränge & Regeln</summary>${RANKS.map((x, i) => `<div class="rl rk3l lock ${x.god ? "godrow" : ""}" style="--rc:${rkLet(i)}">${rkGl(i, true)}<b>${x.n}</b><small>ab ${fmtN(x.min, 0)} RP</small><small>−${String(x.cost).replace(".", ",")}/Tag</small></div>`).slice().reverse().join("")}</details></div>`;
   const pct = nx ? Math.max(0, Math.min(100, (st.rp - r.min) / (nx.min - r.min) * 100)) : 100;
   const danger = tier > 0 && st.rp - r.cost < st.floor, need = Math.ceil(st.floor - (st.rp - r.cost)), inBuf = tier > 0 && st.rp < r.min && !danger;
-  const t = st.today, f1 = v => fmtN(v, 1), chartPts = st.hist.slice(-90), ac = RK_FX[tier];
+  const t = st.today, f1 = v => fmtN(v, 1), chartPts = st.hist.slice(-90), ac = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#FFC400";   // ruhig: alles in der Akzentfarbe der Farbwelt
   const me = typeof myProfile === "function" ? myProfile() : { name: "?" };
   return `<div class="card rank-card rk3c ${r.god ? "god rk3god" : ""}" style="--rc:${ac};--tc:${ac}">${r.god ? `<div class="rk3-stars"></div><div class="rk3-shoot"></div>` : ""}
     <div class="rk3-top"><div class="rk3-ringw">${(() => { const C = 2 * Math.PI * 46, off = C * (1 - pct / 100), ang = (pct / 100 * 360 - 90) * Math.PI / 180;
-        if (r.god) return `<svg class="rk3-pr" viewBox="0 0 100 100"><defs><linearGradient id="rk3cos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#7A5CFF" stroke-opacity=".35" stroke-width="7" class="rk3-cosb"/><g class="rk3-spin"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#rk3cos)" stroke-width="3.8"/>${[0, 90, 180, 270].map(a => `<circle cx="${(50 + Math.cos(a * Math.PI / 180) * 46).toFixed(1)}" cy="${(50 + Math.sin(a * Math.PI / 180) * 46).toFixed(1)}" r="2.2" fill="#fff"/>`).join("")}</g><g class="rk3-spin r">${[...Array(14)].map((_, i) => { const a = i * 25.7 * Math.PI / 180, q = 50 + (i % 2 ? 4 : 1); return `<circle cx="${(50 + Math.cos(a) * q).toFixed(1)}" cy="${(50 + Math.sin(a) * q).toFixed(1)}" r="${i % 3 ? .6 : 1.1}" fill="${["#fff", "#FFB8EE", "#9FE9FF"][i % 3]}"/>`; }).join("")}</g></svg>`;
-        return `<svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc" cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct > 1 ? `<circle cx="${(50 + Math.cos(ang) * 46).toFixed(1)}" cy="${(50 + Math.sin(ang) * 46).toFixed(1)}" r="3.4" fill="#fff" stroke="${ac}" stroke-width="1.6"/>` : ""}</svg>`; })()}${rkSym(tier, 126)}</div>
+        if (r.god && false) return `<svg class="rk3-pr" viewBox="0 0 100 100"><defs><linearGradient id="rk3cos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#7A5CFF" stroke-opacity=".35" stroke-width="7" class="rk3-cosb"/><g class="rk3-spin"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#rk3cos)" stroke-width="3.8"/>${[0, 90, 180, 270].map(a => `<circle cx="${(50 + Math.cos(a * Math.PI / 180) * 46).toFixed(1)}" cy="${(50 + Math.sin(a * Math.PI / 180) * 46).toFixed(1)}" r="2.2" fill="#fff"/>`).join("")}</g><g class="rk3-spin r">${[...Array(14)].map((_, i) => { const a = i * 25.7 * Math.PI / 180, q = 50 + (i % 2 ? 4 : 1); return `<circle cx="${(50 + Math.cos(a) * q).toFixed(1)}" cy="${(50 + Math.sin(a) * q).toFixed(1)}" r="${i % 3 ? .6 : 1.1}" fill="${["#fff", "#FFB8EE", "#9FE9FF"][i % 3]}"/>`; }).join("")}</g></svg>`;
+        return `<svg class="rk3-pr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc" cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct > 1 ? `<circle cx="${(50 + Math.cos(ang) * 46).toFixed(1)}" cy="${(50 + Math.sin(ang) * 46).toFixed(1)}" r="3.4" fill="#fff" stroke="${ac}" stroke-width="1.6"/>` : ""}</svg>`; })()}${rk5Em(tier)}</div>
       <div class="rk3-info"><div class="k">Dein Rang</div><div class="rank-n ${r.god ? "god-text" : ""}">${r.n}</div><div class="d"><b>${fmtN(st.rp, 0)} RP</b>${nx ? ` · ${Math.floor(pct)} %` : ""}</div>
         <div class="d2">${nx ? `Noch <b>${fmtN(nx.min - st.rp, 0)} RP</b> bis <b class="${nx.god ? "god-text" : ""}">${nx.n}</b>` : `<span class="god-text" style="font-weight:800">Höchster Rang. Halte ihn!</span>`}</div>
         ${APP.top?.pct ? `<div class="rk3-top-p"><b>Top ${APP.top.pct} %</b><span>${APP.top.fr ? "deiner Freunde" : "aller Spieler"}</span></div>` : ""}${(setTimeout(rkTopPct, 0), "")}
         ${st.peak > tier ? `<div class="d3">Bestwert: ${rkGl(st.peak)} ${RANKS[st.peak].n}</div>` : ""}</div></div>
-    ${inBuf ? `<div class="rank-warn">🛡️ <b>Puffer aktiv:</b> Du bist noch ${r.n}. Erst unter ${fmtN(st.floor, 0)} RP steigst du ab – noch ${fmtN(st.rp - st.floor, 0)} RP Luft.</div>` : ""}
-    ${danger ? `<div class="rank-warn danger">⚠️ <b>Gefahr: Abstieg!</b> Hol heute noch ${fmtN(need, 0)} RP, sonst bist du morgen ${rkGl(tier - 1)} ${RANKS[tier - 1].n}.</div>` : ""}
+    ${inBuf ? `<div class="rank-warn">${li("shield", 16)} <b>Puffer aktiv:</b> Du bist noch ${r.n}. Erst unter ${fmtN(st.floor, 0)} RP steigst du ab – noch ${fmtN(st.rp - st.floor, 0)} RP Luft.</div>` : ""}
+    ${danger ? `<div class="rank-warn danger">${li("alert", 16)} <b>Gefahr: Abstieg!</b> Hol heute noch ${fmtN(need, 0)} RP, sonst bist du morgen ${rkGl(tier - 1)} ${RANKS[tier - 1].n}.</div>` : ""}
     <div class="rank-today">
       <div><span>Heute</span><b>+${f1(t.total)}</b></div><div><span>Quote</span><b>+${f1(t.quota)}</b></div>
       <div><span>${t.rest ? "Ruhetag" : "Training"}</span><b>+${f1(t.train)}</b></div><div><span>Rekord</span><b>+${f1(t.pr)}</b></div>
       <div><span>Kosten</span><b class="neg">−${f1(st.cost)}</b></div></div>
-    ${chartPts.length > 1 ? lineChart([{ color: ac, label: false, pts: chartPts.map(p => ({ ...p, tip: `${dShort(p.x)}: ${fmtN(p.y, 0)} RP · ${RANKS[p.t ?? rankOf(p.y)].n}` })) }], { dec: 0, height: 170, rankAxis: RANKS.map((x, i) => ({ y: x.min, glyph: RKS_GLYPH[i], i, top: i === Math.min(10, tier + 1) })).filter(o => o.i <= Math.min(10, tier + 1)) }) : ""}
-    ${APP.admin ? `<button class="btn block" data-rklab="1" style="margin:10px 0 4px">🧪 Rang-Entwürfe ansehen (nur Admin)</button>` : ""}
+    ${chartPts.length > 1 ? lineChart([{ color: ac, label: false, pts: chartPts.map(p => ({ ...p, tip: `${dShort(p.x)}: ${fmtN(p.y, 0)} RP · ${RANKS[p.t ?? rankOf(p.y)].n}` })) }], { dec: 0, height: 170, rankAxis: RANKS.map((x, i) => ({ y: x.min, glyph: rkLine(i), i, top: i === Math.min(10, tier + 1) })).filter(o => o.i <= Math.min(10, tier + 1)) }) : ""}
+    ${APP.admin ? `<button class="btn block" data-rklab="1" style="margin:10px 0 4px">${li("flask", 16)} Rang-Entwürfe ansehen (nur Admin)</button>` : ""}
     <details class="rank-ladder"><summary>Alle Ränge & Regeln</summary>
       <div class="note" style="margin:6px 0 10px">Pro Tag: bis zu ${GAIN.quota} RP für deine Tagesquote (volle Punkte ab ${RANK_MIN_TASKS} Aufgaben), ${GAIN.train} RP für ein vollständig eingetragenes Training (an Ruhetagen automatisch), ${GAIN.pr} RP bei einer Bestleistung. Jeder Rang kostet täglich RP – je höher, desto mehr. Nach einem Aufstieg hast du einen Puffer in Höhe der Tageskosten.</div>
       ${RANKS.map((x, i) => `<div class="rl rk3l ${i === tier ? "on" : ""} ${i > tier ? "lock" : ""} ${x.god ? "godrow" : ""}" style="--rc:${rkLet(i)}">${rkGl(i, true)}<b>${x.n}</b><small>ab ${fmtN(x.min, 0)} RP</small><small>−${String(x.cost).replace(".", ",")}/Tag</small></div>`).slice().reverse().join("")}
@@ -9698,7 +9957,7 @@ function awardsHTML(a) {
         <div class="exc-row">${ring}
           <div class="exc-m"><b>${esc(c.n)}</b><span>${lvlTxt}</span></div>
           <div class="exc-v"><strong class="${c.fmt && c.v === 10 ? "god-text" : ""}">${c.fmt ? c.fmt(c.v) : `${fmtN(c.v, c.dec ? 1 : 0)}<small>${esc(c.u || "")}</small>`}</strong></div></div>${friendLine(c)}
-        <div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">▶</span>So steigst du auf<small>${esc(nextTxt)}</small></div>
+        <div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">${li("chev", 14)}</span>So steigst du auf<small>${esc(nextTxt)}</small></div>
         <div class="exr-tab"><p class="ach2-info">${c.info || AINFO[c.icon] || ""}</p>${rows}</div></div>`; }).join("")}</div>
 `;
   return html;
@@ -9744,7 +10003,7 @@ function renderAwards(all, part) {
         <div class="exc-row">${mring(tt, pct)}
           <div class="exc-m"><b>${esc(r.name)}</b><span>${tt > -2 ? `<em class="${tt >= 10 ? "god-text" : ""}">${exrName(tt)}</em> · ` : ""}${esc(val(r))}</span></div>
           <div class="exc-v"><strong>${esc(r.txt)}</strong><span>${dShort(r.date)}</span></div></div>${recFriends(r)}
-        ${r.d ? `<div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">▶</span>Alle Stufen<small>${tt > -2 ? esc(r.nx != null ? `${r.rest} bis ${RANKS[r.nx].n}` : "Höchste Stufe erreicht") : ""}</small></div>${tab(r)}` : ""}</div>`; }).join("")}</div>`
+        ${r.d ? `<div class="exc-more" data-action="exrtab" role="button"><span class="exc-ar">${li("chev", 14)}</span>Alle Stufen<small>${tt > -2 ? esc(r.nx != null ? `${r.rest} bis ${RANKS[r.nx].n}` : "Höchste Stufe erreicht") : ""}</small></div>${tab(r)}` : ""}</div>`; }).join("")}</div>`
     : `<div class="card empty">Sobald du Übungen einträgst, erscheinen hier deine Bestwerte – jede Übung mit eigenem Rang.</div>`;
   return html;
 }
@@ -14053,13 +14312,17 @@ function writePushCfg() {
   pushCfgT = setTimeout(() => {
     const weekNames = {}, restDays = [];
     for (let d = 0; d < 7; d++) { const p = planFor(d); weekNames[d] = p.name; if (p.type === "rest") restDays.push(d); }
+    // die nächsten 8 Tage mit dem tatsächlichen Training (getauschte Tage berücksichtigt) – der Server nimmt das vor dem Wochenplan
+    const dayPlans = {};
+    for (let i = 0; i < 8; i++) { const d = addDays(appNow(), i), p = planForDate(d); dayPlans[keyOf(d)] = { n: p.name, rest: p.type === "rest" }; }
     const cfg = {
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
-      general: REMIND_TIMES, weekNames, restDays, style: PUSH_STYLE,
+      general: REMIND_TIMES, weekNames, restDays, dayPlans, style: PUSH_STYLE,
       tasks: (S.taskCfg || DEFAULT_TASKS).map(t => ({ key: t.key, t: t.t || "Training", days: t.days || null, remind: remindsOf(t)[0] || null, reminds: remindsOf(t), training: !!t.training, kind: t.kind || null })),
       todoRem: (S.todos || []).filter(t => !t.done && t.remind).slice(0, 40).map(t => ({ id: t.id, remind: t.remind, due: t.due || null })),
     };
-    setDoc(userRef(), { push: { enabled: true, cfg } }, { merge: true }).catch(() => {});
+    // cfg komplett ersetzen (nicht zusammenführen), damit keine alten Tage darin liegen bleiben
+    updateDoc(userRef(), { "push.enabled": true, "push.cfg": cfg }).catch(() => setDoc(userRef(), { push: { enabled: true, cfg } }, { merge: true }).catch(() => {}));
   }, 800);
 }
 // Verständliche Fehlermeldungen für Push (Codes aus Firebase und vom Server)
@@ -14147,7 +14410,7 @@ async function runPushTest() {
     if (Notification.permission !== "granted") throw { code: "denied" };
     const reg = swReg || await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 6000))]);
     if (!reg) throw { code: "no-sw" };
-    await reg.showNotification("🐐 Test auf diesem Gerät", { body: "So sehen deine Erinnerungen aus. Die Server-Nachricht kommt gleich hinterher.", tag: "local-test", badge: "./badge-96.png", data: {} });
+    await reg.showNotification("Test auf diesem Gerät", { body: "So sehen deine Erinnerungen aus. Die Server-Nachricht kommt gleich hinterher.", tag: "local-test", badge: "./badge-96.png", data: {} });
     S.pushTestLocal.shown = true; pushTestPaint();
     // Schritt 2: Gerät anmelden
     await getPushToken(false);

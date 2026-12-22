@@ -17,10 +17,14 @@ const okTime = t => /^\d\d:\d\d$/.test(String(t || ""));
 // Welche Erinnerungen sind jetzt fällig? Reine Rechnung ohne Datenbank (wird auch im Test benutzt).
 // Gibt die Nachrichten zurück und die IDs, die als „erledigt“ gelten (auch verpasste, damit nichts verspätet nachkommt).
 export function planReminders({ cfg, now, done, dueTodos, fired }) {
+  // getauschte Trainingstage: die App schickt das tatsächliche Training der nächsten Tage mit (dayPlans), sonst gilt der Wochenplan
+  const dp = cfg.dayPlans?.[now.date];
+  const rest = dp ? !!dp.rest : (cfg.restDays || []).includes(now.wd);
+  const trainName = dp ? dp.n : cfg.weekNames?.[now.wd];
   const tasks = (cfg.tasks || [])
     .filter(t => !t.days || t.days.includes(now.wd))
-    .filter(t => !t.training || !(cfg.restDays || []).includes(now.wd))
-    .map(t => t.training ? { ...t, t: `Training: ${cfg.weekNames?.[now.wd] || ""}`.trim() } : t);
+    .filter(t => !t.training || !rest)
+    .map(t => t.training ? { ...t, t: `Training: ${trainName || ""}`.trim() } : t);
   const openTasks = tasks.filter(t => !done[t.key])
     .map(t => ({ id: "task-" + t.key, key: t.key, t: t.t, kind: t.kind === "weight" ? "weight" : t.kind === "steps" ? "steps" : "task" }));
   const openTodos = dueTodos.map(t => ({ id: "todo-" + t.id, todoId: t.id, t: t.text, kind: "todo" }));

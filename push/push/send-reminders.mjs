@@ -47,7 +47,7 @@ async function handleTest(userDoc) {
   });
   if (!mine) return;
   if (!tokens.length) { await ref.update({ "push.test.result": "keine-geraete" }); return; }
-  const payload = JSON.stringify({ msg: { title: "🐐 Gotti sagt Hallo", body: "Test erfolgreich – Push-Nachrichten kommen auf diesem Gerät an.", tag: "push-test" } });
+  const payload = JSON.stringify({ msg: { title: "Test erfolgreich", body: "Push-Nachrichten kommen auf diesem Gerät an.", tag: "push-test" } });
   const r = await sendAll(ref, tokens, payload, 3600);
   await ref.update({ "push.test.result": r.ok ? "ok" : "fehler", "push.test.ok": r.ok, "push.test.fail": r.fail, "push.test.errors": r.errors, "push.test.removed": r.removed });
   console.log(`${userDoc.id}: Test an ${r.ok} von ${tokens.length} Gerät(en)`);
@@ -109,12 +109,12 @@ async function handleFeedback() {
     if (mailer) {
       try {
         await mailer.sendMail({ from: `"Tracker-App" <${process.env.GMAIL_USER}>`, to: process.env.FEEDBACK_TO || process.env.GMAIL_USER,
-          subject: `💡 Neuer Wunsch (${cat}) von ${who}`,
+          subject: `Neuer Wunsch (${cat}) von ${who}`,
           text: `${who} hat über die Tracker-App geschrieben:\n\nKategorie: ${cat}\n\n${f.text}\n\n—\nGesendet: ${new Date(f.at || Date.now()).toLocaleString("de-DE", { timeZone: "Europe/Berlin" })}\nAlle Nachrichten: App → Einstellungen → Support → Postfach` });
         mailed = true;
       } catch (e) { console.log("E-Mail fehlgeschlagen:", e.message); }
     }
-    const payload = JSON.stringify({ msg: { title: `💡 Neuer Wunsch von ${who}`, body: `${cat}: ${String(f.text || "").slice(0, 140)}`, tag: "fb-" + d.id, open: "inbox" } });
+    const payload = JSON.stringify({ msg: { title: `Neuer Wunsch von ${who}`, body: `${cat}: ${String(f.text || "").slice(0, 140)}`, tag: "fb-" + d.id, open: "inbox" } });
     if (!f.pushed) for (const token of tokens) { try { await messaging.send({ token, data: { payload }, webpush: { headers: { Urgency: "high", TTL: "86400" } } }); } catch (e) { console.log("Push an Admin fehlgeschlagen:", e.code); } }
     await d.ref.update({ pushed: true, ...(mailed ? { mailed: true } : {}) });
   }

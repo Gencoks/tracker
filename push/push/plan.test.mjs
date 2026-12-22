@@ -58,6 +58,19 @@ test("Ruhetag: Training fehlt in der Liste", () => {
   const p = planReminders({ cfg, now: sat, done: {}, dueTodos: [], fired: [] });
   assert.ok(!p.summary.some(i => i.key === "training"));
 });
+test("Getauschter Tag: Training aus dayPlans statt Wochenplan", () => {
+  const now = at("2026-12-21", "19:30");   // Montag, laut Wochenplan „Push“
+  const p = planReminders({ cfg: { ...cfg, dayPlans: { "2026-12-21": { n: "Pull", rest: false } } }, now, done: {}, dueTodos: [], fired: [] });
+  assert.equal(p.summary.find(i => i.key === "training").t, "Training: Pull");
+});
+test("Ruhetag auf einen Trainingstag getauscht: Training erscheint, getauschter Ruhetag ohne Training", () => {
+  const sat = at("2026-12-26", "19:30");   // Samstag ist eigentlich Ruhetag
+  const a = planReminders({ cfg: { ...cfg, dayPlans: { "2026-12-26": { n: "Push", rest: false } } }, now: sat, done: {}, dueTodos: [], fired: [] });
+  assert.ok(a.summary.some(i => i.key === "training"));
+  const mon = at("2026-12-21", "19:30");
+  const b = planReminders({ cfg: { ...cfg, dayPlans: { "2026-12-21": { n: "Rest Day", rest: true } } }, now: mon, done: {}, dueTodos: [], fired: [] });
+  assert.ok(!b.summary.some(i => i.key === "training"));
+});
 test("Eigene Uhrzeit pro Aufgabe kommt einzeln und nur einmal", () => {
   const a = planReminders({ cfg, now: at("2026-12-21", "12:05"), done: {}, dueTodos: [], fired: [] });
   assert.deepEqual(a.single.map(i => i.id), ["task-lesen"]);

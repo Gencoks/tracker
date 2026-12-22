@@ -1,5 +1,5 @@
 // Service Worker: macht die App installierbar, offline nutzbar und kümmert sich um Benachrichtigungen
-const CACHE = "tracker-v13";
+const CACHE = "tracker-v14";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./badge-96.png"];
 const PROJECT = "fir-8213f";
 
@@ -76,7 +76,7 @@ async function cardImage(p, cur, accent) {
     x.fillStyle = hi ? "#232327" : "transparent"; if (hi) { rr(x, lx - 12, y - 4, W - lx - 22, 54, 14); x.fill(); x.strokeStyle = accent; x.lineWidth = 2; x.stroke(); }
     x.strokeStyle = hi ? accent : "#55555c"; x.lineWidth = 3; rr(x, lx, y + 9, 28, 28, 8); x.stroke();
     x.fillStyle = hi ? "#fff" : "#c9c9cf"; x.font = `${hi ? 700 : 500} ${hi ? 26 : 23}px sans-serif`;
-    let t = (it.kind === "todo" ? "📝 " : "") + (it.t || ""); while (x.measureText(t).width > W - lx - 90 && t.length > 4) t = t.slice(0, -2) + "…";
+    let t = (it.kind === "todo" ? "To-Do: " : "") + (it.t || ""); while (x.measureText(t).width > W - lx - 90 && t.length > 4) t = t.slice(0, -2) + "…";
     x.fillText(t, lx + 44, y + 33);
   });
   const blob = await c.convertToBlob({ type: "image/png" });
@@ -86,7 +86,8 @@ async function cardImage(p, cur, accent) {
 }
 
 // ---------- Eine Sammelnachricht: alle offenen Punkte in einer Benachrichtigung ----------
-const label = it => (it.kind === "todo" ? "📝 " : it.kind === "steps" ? "👟 " : it.kind === "weight" ? "⚖️ " : "☐ ") + (it.t || "");
+// Reiner Text (Benachrichtigungen können keine Symbole zeigen): einheitlich mit Aufzählungspunkt, To-Dos gekennzeichnet
+const label = it => "• " + (it.kind === "todo" ? "To-Do: " : "") + (it.t || "");
 async function showSummary(p) {
   const all = p.items || [], n = all.length;
   let accent = "#FFC400";
@@ -96,7 +97,7 @@ async function showSummary(p) {
   const lines = all.slice(0, 6).map(label);
   if (n > 6) lines.push(`… und ${n - 6} weitere`);
   // gleicher tag pro Tag: eine neuere Sammelnachricht ersetzt die ältere, statt sich zu stapeln
-  await self.registration.showNotification(n === 1 ? "🐐 Noch 1 Punkt offen" : `🐐 Noch ${n} Punkte offen`, {
+  await self.registration.showNotification(n === 1 ? "Noch 1 Punkt offen" : `Noch ${n} Punkte offen`, {
     body: lines.join("\n"), tag: "summary-" + (p.date || todayKey()), renotify: true, badge: "./badge-96.png", ...(image ? { image } : {}),
     data: { open: "", date: p.date, total: p.total },
     actions: [{ action: "open", title: "Öffnen" }],
@@ -115,11 +116,11 @@ async function showItems(p) {
     let image = null;
     try { image = await cardImage(p, it, accent); } catch (e) { image = null; }
     const progress = total ? ` · ${Math.max(0, total - open)}/${total} erledigt` : "";
-    await self.registration.showNotification((it.kind === "todo" ? "📝 " : steps ? "👟 " : weight ? "⚖️ " : "☐ ") + it.t, {
+    await self.registration.showNotification((it.kind === "todo" ? "To-Do: " : "") + it.t, {
       body: (it.kind === "todo" ? "To-Do – noch offen" : steps ? "Wie viele Schritte waren es heute? Eintragen geht bis 3 Uhr nachts." : weight ? "Noch nicht eingetragen" : "Noch offen") + progress,
       tag: it.id, renotify: true, badge: "./badge-96.png", ...(image ? { image } : {}),
       data: { ...it, date: p.date, total: p.total },
-      actions: weight ? [{ action: "open", title: "Eintragen" }] : [{ action: "done", title: "✓ Erledigt" }],
+      actions: weight ? [{ action: "open", title: "Eintragen" }] : [{ action: "done", title: "Erledigt" }],
     });
   }
   const rest = (p.items || []).length - items.length;
