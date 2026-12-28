@@ -1,0 +1,30 @@
+name: Erinnerungen senden (Reserve)
+
+# Nur Reserve, falls cron-job.org ausfällt. GitHub startet diesen Zeitplan oft viel zu spät.
+# Eigene Datei, damit eine Abschaltung durch GitHub (60 Tage ohne Änderung) nicht den Hauptweg reminders.yml trifft.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+
+# Nie zwei Läufe gleichzeitig: der nächste wartet, bis der vorige fertig ist (zusätzlich zur Sperre im Skript)
+concurrency:
+  group: erinnerungen
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    # Ein Lauf wartet bis zu 6 Minuten, um genau zur eingestellten Uhrzeit zu senden
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund firebase-admin@12
+      - run: node push/push/send-reminders.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

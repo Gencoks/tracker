@@ -338,6 +338,7 @@
   .pt-row.ok i { background: var(--accent); color: var(--accent-ink); }
   .pt-row.bad i { background: var(--danger, #e5484d); color: #fff; }
   .pt-row.bad span { color: var(--text, inherit); }
+  .pt-row b { color: var(--text); font-weight: 600; } .pl-h { font-size: 13px; margin-top: 4px; } #pushLogOut .pt-row { animation: none; }
   .pt-row.wait i { animation: ptPulse 1.4s ease-in-out infinite; }
   @keyframes ptIn { from { opacity: 0; transform: translateY(4px); } }
   @keyframes ptPulse { 50% { opacity: .4; } }
@@ -3838,7 +3839,9 @@ onAuthStateChanged(auth, async user => {
     if (u.exists() && u.data().theme) setTheme(u.data().theme, false);
     if (u.exists() && u.data().plan) { const pl = u.data().plan; if (Array.isArray(pl.types)) TYPES = pl.types; if (pl.week) WEEK = { ...DEFAULT_WEEK, ...pl.week }; }
     const ud = u.exists() ? u.data() : {};
-    S.pushOn = !!ud.push?.enabled && (ud.push?.tokens || []).length > 0;
+    S.pushWant = !!ud.push?.enabled;   // vom Nutzer eingeschaltet – auch wenn gerade kein Gerät gespeichert ist (dann meldet sich dieses neu an)
+    S.pushOn = S.pushWant && (ud.push?.tokens || []).length > 0;
+    S.pushLog = ud.push?.log || [];
     S.rankSeen = typeof ud.rankSeen === "number" ? ud.rankSeen : null; S.rankPlaced = !!ud.rankPlaced; S.rankBest = typeof ud.rankBest === "number" ? ud.rankBest : null;
     S.dispName = ud.dispName || S.name; S.share = ud.shareStats === true; S.photo = ud.photo || ""; S.frame = typeof ud.frame === "number" ? ud.frame : 0;
     COSM_TEST_UNLOCK = false;
@@ -13827,7 +13830,12 @@ function openSettings() {
         ${VAPID_KEY ? `<button class="btn ${S.pushOn ? "" : "primary"}" style="padding:8px 12px;flex:none" data-action="${S.pushOn ? "pushoff" : "pushon"}">${S.pushOn ? "Aus" : "Aktivieren"}</button>` : ""}
       </div>
       <button class="btn block" style="margin-top:12px" data-action="pushtest" ${S.pushTesting ? "disabled" : ""}>${S.pushTesting ? "Teste …" : "🔔 Test-Benachrichtigung senden"}</button>
-      <div id="pushTestOut" class="pushtest-out" aria-live="polite">${pushTestHtml()}</div></div>
+      <button class="btn block" style="margin-top:8px" data-action="pushplan">${S.pushPlan ? "Abbrechen" : "Test zu einer Uhrzeit planen"}</button>
+      ${S.pushPlan ? `<div style="margin-top:12px">${timeWheel("testIn", S.pushPlan)}
+        <p class="muted" style="font-size:13px;margin:8px 0 0">Am besten mindestens 6 Minuten im Voraus. Danach die App ganz schließen.</p>
+        <button class="btn primary block" style="margin-top:10px" data-action="pushplango">Test planen</button></div>` : ""}
+      <div id="pushTestOut" class="pushtest-out" aria-live="polite">${pushTestHtml()}</div>
+      <div id="pushLogOut" class="pushtest-out">${pushLogHtml()}</div></div>
     <h2 style="margin-top:16px">Allgemein</h2>
     <p class="muted" style="margin:0 0 10px;font-size:14px">Zu diesen Uhrzeiten bekommst du alles, was noch offen ist. Ist schon alles erledigt, kommt nichts.</p>
     <div class="switch" style="margin-bottom:10px">
@@ -13846,7 +13854,7 @@ function openSettings() {
         <button class="mini" data-action="taskbell" data-key="${t.key}">${ICON.bell.replace("<svg", '<svg width="17" height="17"')}</button></div>`).join("")}</div>` : ""}
     ${permHint()}`;
   showSheet(true);
-  watchPushTest();
+  watchPushTest(); loadPushLog();
 }
 async function saveGeneralTimes() {
   REMIND_TIMES = [...new Set(REMIND_TIMES)].sort();
@@ -13998,7 +14006,9 @@ document.addEventListener("click", async e => {
   else if (a === "delgen") { REMIND_TIMES = REMIND_TIMES.filter(x => x !== el.dataset.v); saveGeneralTimes(); }
   else if (a === "taskbell") openTaskBell(el.dataset.key);
   else if (a === "pushon") enablePush();
-  else if (a === "pushtest") runPushTest();
+  else if (a === "pushtest") { S.pushPlan = null; runPushTest(); }
+  else if (a === "pushplan") { const d = new Date(Date.now() + 10 * 60000); S.pushPlan = S.pushPlan ? null : `${pad(d.getHours())}:${pad(d.getMinutes())}`; openSettings(); }
+  else if (a === "pushplango") { const v = twVal("testIn"); if (v) { S.pushPlan = null; runPushTest(nextAt(v)); } }
   else if (a === "pushstyle") { PUSH_STYLE = el.dataset.v === "each" ? "each" : "one"; setDoc(userRef(), { pushStyle: PUSH_STYLE }, { merge: true }).catch(() => {}); saveReminderState(); openSettings(); }
   else if (a === "pushoff") disablePush();
   else if (a === "belladd") { const v = twVal("taskTime"); changeTaskReminds(el.dataset.key, l => [...l, v], `Erinnerung um ${v} Uhr hinzugefügt`); if ("Notification" in window && Notification.permission === "default") enableNotifications(); }
@@ -14217,7 +14227,7 @@ document.addEventListener("input", e => {
 const VAPID_KEY = "BObITakMKFitnb_6SsNda__5RGrPi7jsYIiowIHo4o4rJVMvDCtWg6J2WQPVUnyQ9qUr9xtXhyxnP4ktBWmn5DY";
 let swReg = null;
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").then(r => { swReg = r; registerPeriodic(); applyPending(); }).catch(() => {});
+  navigator.serviceWorker.register("./sw.js").then(r => { swReg = r; if (!localStorage.getItem("tracker-push-since")) localStorage.setItem("tracker-push-since", Date.now()); registerPeriodic(); applyPending(); }).catch(() => {});
   navigator.serviceWorker.addEventListener("message", e => { if (e.data?.type === "refresh") applyPending(); });
 }
 async function enableNotifications() {
@@ -14257,8 +14267,7 @@ async function readState() {
   return { c, st: await c.match("state").then(r => r ? r.json() : {}).catch(() => ({})) };
 }
 async function saveReminderState() {
-  try { const { c, st } = await readState(); const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || st.accent;
-    await c.put("state", new Response(JSON.stringify({ ...st, plan: reminderPlan(), accent }))); } catch {}
+  try { const { c, st } = await readState(); await c.put("state", new Response(JSON.stringify({ ...st, plan: reminderPlan() }))); } catch {}
   writePushCfg();
 }
 // Fällige Erinnerungen → Pakete mit Einträgen (höchstens 90 Minuten alt)
@@ -14348,13 +14357,16 @@ async function getPushToken(ask) {
   if (Notification.permission === "denied") throw { code: "denied" };
   if (Notification.permission !== "granted") { if (!ask || (await Notification.requestPermission()) !== "granted") throw { code: "denied" }; }
   if (!navigator.onLine) throw { code: "offline" };
-  const { getMessaging, getToken, isSupported } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js");
+  const { getMessaging, getToken, deleteToken, isSupported } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js");
   if (!(await isSupported())) throw { code: "no-support" };
   const reg = swReg || await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 6000))]);
   if (!reg) throw { code: "no-sw" };
-  const token = await getToken(getMessaging(fbApp), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+  const ms = getMessaging(fbApp), opt = { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg };
+  let token = await getToken(ms, opt);
+  const pd = (await getDoc(userRef())).data()?.push || {}, old = pd.tokens || [];
+  // Firebase gibt das gemerkte Token bis zu 7 Tage ungeprüft zurück. Hat der Server es als abgelaufen gemeldet, wirklich ein neues holen.
+  if (token && (pd.gone || []).includes(token)) { await deleteToken(ms).catch(() => {}); token = await getToken(ms, opt); }
   if (!token) throw { code: "token-subscribe-failed" };
-  const u = await getDoc(userRef()), old = u.data()?.push?.tokens || [];
   if (!old.includes(token)) {
     const prev = localStorage.getItem("tracker-pushtoken");   // altes Token dieses Geräts ersetzen statt doppelt zu behalten
     const tokens = [...old.filter(t => t !== prev), token].slice(-5);
@@ -14364,16 +14376,20 @@ async function getPushToken(ask) {
   return token;
 }
 // Beim Start still erneuern: Tokens laufen ab oder ändern sich, sonst wäre Push irgendwann unbemerkt aus
+// – auch dann, wenn der Server das Gerät ausgetragen hat (früher blieb Push danach für immer aus, ohne dass man es merkte).
 async function refreshPushToken() {
-  if (!S.uid || !VAPID_KEY || !S.pushOn || !("Notification" in window) || Notification.permission !== "granted") return;
-  try { await getPushToken(false); } catch (e) { console.warn("Push-Token:", e.code || e.message || e); }
+  if (!S.uid || !VAPID_KEY || !S.pushWant || !("Notification" in window) || Notification.permission !== "granted") return;
+  S.pushTokAt = Date.now();
+  try { await getPushToken(false); if (S.pushWant && !S.pushOn) { S.pushOn = true; saveReminderState(); } } catch (e) { console.warn("Push-Token:", e.code || e.message || e); }
 }
+// bleibt die App tagelang offen im Hintergrund, beim Zurückkommen ebenfalls prüfen (höchstens alle 6 Stunden)
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.pushTokAt && Date.now() - S.pushTokAt > 6 * 3600e3) refreshPushToken(); });
 async function enablePush() {
   if (!VAPID_KEY) { toast("Push ist noch nicht eingerichtet (Schlüssel fehlt)"); return; }
   try {
     await getPushToken(true);
     await setDoc(userRef(), { push: { enabled: true } }, { merge: true });
-    S.pushOn = true; writePushCfg(); saveReminderState();
+    S.pushWant = S.pushOn = true; writePushCfg(); saveReminderState();
     toast("Push ist an – auch bei geschlossener App 🔔");
     openSettings();
   } catch (e) { toast("Push konnte nicht aktiviert werden: " + pushErrText(e.code || e.message)); if (!$("#sheet").classList.contains("hidden")) openSettings(); }
@@ -14390,8 +14406,10 @@ function pushTestHtml() {
   if (l?.token) h += row(true, "Gerät ist bei Firebase angemeldet.");
   if (!t?.at) return h;
   const ago = m => m < 1 ? "gerade eben" : m < 60 ? `vor ${m} Min.` : `vor ${Math.round(m / 60)} Std.`;
-  const age = Math.floor((Date.now() - t.at) / 60000);
-  if (!t.doneAt || t.result === "läuft") h += row(null, age >= 12
+  const age = Math.floor((Date.now() - (t.due || t.at)) / 60000), hm = ms => new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }), hms = ms => new Date(ms).toLocaleTimeString("de-DE");
+  if (t.due && age < 12 && (!t.doneAt || t.result === "läuft")) h += row(null, `Geplant für ${hm(t.due)} Uhr. Du kannst die App jetzt ganz schließen.`);
+  else if (t.due && t.result === "ok") h += row(true, `Geplanter Test für ${hm(t.due)} Uhr: um ${hms(t.sentAt || t.doneAt)} Uhr geschickt.`);
+  else if (!t.doneAt || t.result === "läuft") h += row(null, age >= 12
     ? "Der Server hat noch nicht reagiert. Wahrscheinlich läuft der Zeitplan (cron-job.org) noch nicht – siehe Anleitung."
     : `Server-Nachricht angefordert (${ago(age)}). Sie kommt beim nächsten Server-Lauf, meist innerhalb von 5 Minuten – auch bei geschlossener App.`);
   else if (t.result === "ok") h += row(true, `Server-Nachricht an ${t.ok} Gerät${t.ok === 1 ? "" : "e"} geschickt (${ago(Math.floor((Date.now() - t.doneAt) / 60000))}).${t.fail ? ` ${t.fail} altes Gerät wurde aussortiert.` : ""}`);
@@ -14400,7 +14418,8 @@ function pushTestHtml() {
 }
 function pushTestPaint() { const o = $("#pushTestOut"); if (o) o.innerHTML = pushTestHtml(); }
 let pushTestPoll = null;
-async function runPushTest() {
+// due: Zeitpunkt (ms) für einen geplanten Test, sonst so schnell wie möglich
+async function runPushTest(due) {
   if (S.pushTesting) return;
   S.pushTesting = true; S.pushTestLocal = {}; openSettings();
   try {
@@ -14411,13 +14430,16 @@ async function runPushTest() {
     if (Notification.permission !== "granted") throw { code: "denied" };
     const reg = swReg || await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 6000))]);
     if (!reg) throw { code: "no-sw" };
-    await reg.showNotification("Test auf diesem Gerät", { body: "So sehen deine Erinnerungen aus. Die Server-Nachricht kommt gleich hinterher.", tag: "local-test", badge: "./badge-96.png", data: {} });
-    S.pushTestLocal.shown = true; pushTestPaint();
+    if (!due) {   // gleiche Darstellung wie die echte Erinnerung, mit den Aufgaben von heute (sonst mit Beispielen)
+      const items = openItemsToday(), ex = ["Wasser trinken", "Lesen", "Dehnen"].map((t, i) => ({ id: "ex" + i, t }));
+      (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: "show", payload: { date: "test", total: 0, items: items.length ? items : ex, style: "one" } });
+      S.pushTestLocal.shown = true; pushTestPaint();
+    }
     // Schritt 2: Gerät anmelden
     await getPushToken(false);
     S.pushTestLocal.token = true; pushTestPaint();
     // Schritt 3: Server bitten (ersetzt eine alte Anfrage komplett)
-    const test = { at: Date.now(), pending: true };
+    const test = { at: Date.now(), pending: true, ...(due ? { due } : {}) };
     await updateDoc(userRef(), { "push.test": test });
     S.pushTest = test;
   } catch (e) {
@@ -14431,14 +14453,31 @@ function watchPushTest() {
   clearInterval(pushTestPoll);
   if (!S.pushTest?.at || (S.pushTest.doneAt && S.pushTest.result !== "läuft")) return;
   pushTestPoll = setInterval(async () => {
-    if (!$("#pushTestOut") || Date.now() - S.pushTest.at > 20 * 60000) { clearInterval(pushTestPoll); return; }
-    try { const u = await getDoc(userRef()); S.pushTest = u.data()?.push?.test || S.pushTest; } catch {}
-    pushTestPaint();
+    if (!$("#pushTestOut") || Date.now() - (S.pushTest.due || S.pushTest.at) > 20 * 60000) { clearInterval(pushTestPoll); return; }
+    try { const u = await getDoc(userRef()); S.pushTest = u.data()?.push?.test || S.pushTest; S.pushLog = u.data()?.push?.log || S.pushLog; S.pushLogAt = Date.now(); } catch {}
+    pushTestPaint(); loadPushLog();
     if (S.pushTest.doneAt && S.pushTest.result !== "läuft") clearInterval(pushTestPoll);
   }, 15000);
 }
+// Nächster Zeitpunkt mit dieser Uhrzeit (heute oder morgen)
+function nextAt(hm) { const d = new Date(); d.setHours(+hm.slice(0, 2), +hm.slice(3), 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1); return d.getTime(); }
+// ---------- Letzte Nachrichten: wann hat der Server geschickt, wann kam es auf diesem Gerät an? ----------
+function pushLogHtml() {
+  const list = [...(S.pushLog || [])].slice(-5).reverse(); if (!list.length) return "";
+  const got = new Map((S.pushGot || []).map(g => [g.s, g.got])), since = +(localStorage.getItem("tracker-push-since") || Infinity), t = ms => new Date(ms).toLocaleTimeString("de-DE");
+  const day = ms => { const k = keyOf(new Date(ms)), n = new Date(); return k === keyOf(n) ? "Heute" : k === keyOf(addDays(n, -1)) ? "Gestern" : new Date(ms).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }); };
+  return `<b class="pl-h">Letzte Nachrichten</b>` + list.map(e => { const g = got.get(e.s), what = e.kind === "test" ? "Test" : e.n === 1 ? "1 Aufgabe" : `${e.n} Aufgaben`;
+    const [c, x] = !e.ok ? ["bad", "Nicht verschickt: " + esc(pushErrText(e.errors?.[0]))] : g ? ["ok", `geschickt ${t(e.s)}, angekommen ${t(g)}`]
+      : e.s > since && Date.now() - e.s > 60000 ? ["bad", `geschickt ${t(e.s)}, auf diesem Gerät nicht angekommen. Meist bremst der Akku-Sparmodus des Handys.`] : ["", `geschickt ${t(e.s)}`];
+    return `<div class="pt-row ${c}"><i>${c === "ok" ? "✓" : c === "bad" ? "!" : "·"}</i><span><b>${day(e.s)} · ${what}</b><br>${x}</span></div>`; }).join("");
+}
+async function loadPushLog() {
+  try { const r = await (await caches.open("tracker-state")).match("push-log"); S.pushGot = r ? await r.json() : []; } catch { S.pushGot = []; }
+  if (S.uid && Date.now() - (S.pushLogAt || 0) > 20000) { S.pushLogAt = Date.now(); try { S.pushLog = (await getDoc(userRef())).data()?.push?.log || []; } catch {} }
+  const o = $("#pushLogOut"); if (o) o.innerHTML = pushLogHtml();
+}
 async function disablePush() {
-  S.pushOn = false;
+  S.pushWant = S.pushOn = false;
   try { await setDoc(userRef(), { push: { enabled: false } }, { merge: true }); } catch {}
   saveReminderState(); openSettings(); toast("Push ist aus");
 }

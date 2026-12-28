@@ -2,10 +2,9 @@ name: Erinnerungen senden
 
 on:
   # Hauptauslöser: cron-job.org ruft alle 5 Minuten die GitHub-Schnittstelle auf (workflow_dispatch).
-  # Der GitHub-eigene Zeitplan unten ist nur Reserve – GitHub startet ihn oft Stunden zu spät.
+  # Hier absichtlich KEIN "schedule": GitHub schaltet Workflows mit Zeitplan ab, wenn 60 Tage nichts am Repo geändert wurde.
+  # Der Reserve-Zeitplan steht deshalb in einer eigenen Datei (reminders-reserve.yml).
   workflow_dispatch:
-  schedule:
-    - cron: "*/30 * * * *"
 
 # Nie zwei Läufe gleichzeitig: der nächste wartet, bis der vorige fertig ist (zusätzlich zur Sperre im Skript)
 concurrency:
@@ -18,7 +17,8 @@ permissions:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Ein Lauf wartet bis zu 6 Minuten, um genau zur eingestellten Uhrzeit zu senden
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -1,7 +1,7 @@
 // Test der Erinnerungs-Rechnung (ohne Firebase): node --test push/push/plan.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { localNow, planReminders } from "./plan.mjs";
+import { localNow, planReminders, upcoming, maybeDue, packPayload, errorKind, MAX_BYTES } from "./plan.mjs";
 
 const cfg = {
   tz: "Europe/Berlin", general: ["19:30"], restDays: [6], weekNames: { 1: "Push" },
@@ -80,4 +80,30 @@ test("Eigene Uhrzeit pro Aufgabe kommt einzeln und nur einmal", () => {
 test("Kaputte Uhrzeiten werden ignoriert statt abzustürzen", () => {
   const p = planReminders({ cfg: { ...cfg, general: ["", null, "7:5", "19:30"] }, now: at("2026-12-21", "19:30"), done: {}, dueTodos: [{ id: "y", text: "A", remind: "xx" }], fired: [] });
   assert.ok(p.summary.length > 0);
+});
+test("Voraus schauen: um 19:26:10 ist 19:30 in 230 Sekunden fällig", () => {
+  const now = localNow("Europe/Berlin", new Date("2026-12-22T18:26:10Z"));
+  assert.deepEqual(upcoming({ ...cfg, todoRem: [{ id: "x", remind: "19:28" }] }, now, 360), [110, 230]);
+  assert.deepEqual(upcoming(cfg, now, 60), []);
+});
+test("Kurz nach Mitternacht zählt noch der alte Tag (wie in der App bis 3 Uhr)", () => {
+  const n = localNow("Europe/Berlin", new Date("2026-12-31T23:01:00Z"));   // 1. Januar, 0:01 Uhr
+  assert.equal(n.date, "2026-12-31"); assert.equal(n.min, 1441); assert.equal(n.wd, 4);
+  const p = planReminders({ cfg: { ...cfg, general: ["23:58"] }, now: n, done: {}, dueTodos: [], fired: [] });
+  assert.ok(p.summary.length > 0); assert.deepEqual(p.summaryIds, ["g23:58"]);
+});
+test("maybeDue: nur im Zeitfenster nachsehen, alte App-Stände immer", () => {
+  const c = { ...cfg, todoRem: [] };
+  assert.equal(maybeDue(c, at("2026-12-21", "15:00")), false); assert.equal(maybeDue(c, at("2026-12-21", "19:45")), true); assert.equal(maybeDue(cfg, at("2026-12-21", "15:00")), true);
+});
+test("Nachricht bleibt unter der Firebase-Grenze, die echte Anzahl steht in n", () => {
+  const items = [...Array(60)].map((_, i) => ({ id: "todo-" + i, todoId: "" + i, t: "Ä".repeat(300), kind: "todo" }));
+  const s = packPayload({ date: "2026-12-21", total: 60, items, style: "one" }, 1);
+  assert.ok(new TextEncoder().encode(s).length <= MAX_BYTES); assert.equal(JSON.parse(s).n, 60);
+});
+test("Fehler einordnen: nur wirklich tote Geräte austragen", () => {
+  assert.equal(errorKind({ code: "messaging/registration-token-not-registered" }), "gone");
+  assert.equal(errorKind({ code: "messaging/invalid-argument", message: "The registration token is not a valid FCM registration token" }), "gone");
+  assert.equal(errorKind({ code: "messaging/invalid-argument", message: "Message too big" }), "other");
+  assert.equal(errorKind({ code: "messaging/server-unavailable" }), "retry");
 });
