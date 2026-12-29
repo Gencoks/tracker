@@ -3839,6 +3839,9 @@ onAuthStateChanged(auth, async user => {
     if (u.exists() && u.data().theme) setTheme(u.data().theme, false);
     if (u.exists() && u.data().plan) { const pl = u.data().plan; if (Array.isArray(pl.types)) TYPES = pl.types; if (pl.week) WEEK = { ...DEFAULT_WEEK, ...pl.week }; }
     const ud = u.exists() ? u.data() : {};
+    S.userFresh = !u.metadata.fromCache;
+    S.rankRest = ud.rankRest?.from && typeof ud.rankRest.v === "string" ? ud.rankRest : null; S.rankAdj = ud.rankAdj || [];
+    PM.uid = S.uid; PM.mode = ud.planMode || "week"; PM.goals = ud.weekGoals || []; PM.cycle = ud.cycle || []; pmSaveLocal();   // Plan-Art sofort kennen, sonst zählt der Rang kurz nach dem Wochenplan
     S.pushWant = !!ud.push?.enabled;   // vom Nutzer eingeschaltet – auch wenn gerade kein Gerät gespeichert ist (dann meldet sich dieses neu an)
     S.pushOn = S.pushWant && (ud.push?.tokens || []).length > 0;
     S.pushLog = ud.push?.log || [];
@@ -3876,6 +3879,7 @@ onAuthStateChanged(auth, async user => {
 async function loadRange(fromK, toK) {
   const q = query(collection(db, "users", S.uid, "days"), where("date", ">=", fromK), where("date", "<=", toK));
   const snap = await getDocs(q);
+  if (fromK === "2000-01-01") S.daysFresh = !snap.metadata.fromCache;
   snap.forEach(d => { S.days[d.id] = d.data(); });
 }
 function watchToday() {
@@ -4547,7 +4551,8 @@ function cardioEntries(all) {
 async function loadAllWo() {
   try {
     const q = query(collection(db, "users", S.uid, "workouts"), orderBy("date", "desc"), limit(3000));
-    S.allWo = (await getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() })).filter(w => w.date).sort((a, b) => a.date.localeCompare(b.date));
+    const snap = await getDocs(q); S.woFresh = !snap.metadata.fromCache;
+    S.allWo = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(w => w.date).sort((a, b) => a.date.localeCompare(b.date));
   } catch { S.allWo = S.allWo || []; }
   if (S.tab === "start") renderStart();
   publishProfile();
@@ -5205,11 +5210,29 @@ const RANKS = [
 ];
 const GAIN = { quota: 12, train: 5, pr: 3 }, RANK_MIN_TASKS = 4;   // max. 20 RP pro Tag
 const rankOf = rp => { let t = 0; RANKS.forEach((r, i) => { if (rp >= r.min) t = i; }); return t; };
+// Vergangene Tage sind festgeschrieben: users/{uid}.rankRest = { from: "2026-11-07", v: "r0t…" } – ein Zeichen pro Tag ab `from`:
+//   r = war Ruhetag · t = Training gezählt · 0 = weder noch. So ändert ein neuer Wochenplan alte Rangpunkte nie mehr.
+// Es wird nur hinten angehängt, nie etwas Vorhandenes geändert. Noch nicht festgeschriebene Tage rechnen wie bisher nach dem Plan.
+const dayNr = k => Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 864e5);
+const rankFixed = k => { const f = S.rankRest; return f?.from && k >= f.from ? (f.v || "")[dayNr(k) - dayNr(f.from)] || "" : ""; };
+// Gutschriften: users/{uid}.rankAdj = [{ d: "2026-12-29", rp: 100, why: "…" }] – zählen an ihrem Tag einmalig dazu
+const rankBonus = k => (Array.isArray(S.rankAdj) ? S.rankAdj : []).reduce((a, x) => a + (x?.d === k && Number.isFinite(x.rp) ? x.rp : 0), 0);
+// Sind Konto, Tage und Trainings wirklich vom Server gekommen? Offline kann der Zwischenspeicher unvollständig sein – dann nichts speichern.
+const rankSolid = () => !!(S.uid && S.userFresh && S.daysFresh && S.woFresh && S.daysFull && S.allWo);
+function rankFreeze() {
+  if (!rankSolid()) return;
+  const first = rankState().hist[0]?.x, f = S.rankRest?.from ? S.rankRest : { from: first, v: "" }; if (!f.from) return;
+  const tk = todayKey(), wo = Object.fromEntries(S.allWo.map(w => [w.date, w])); let v = f.v || "", d = addDays(fromKey(f.from), v.length);
+  for (; keyOf(d) < tk; d = addDays(d, 1)) { const g = dayGain(keyOf(d), wo); v += g.rest ? "r" : g.train ? "t" : "0"; }
+  if (v.length === (f.v || "").length) return;
+  S.rankRest = { from: f.from, v }; setDoc(userRef(), { rankRest: S.rankRest }, { merge: true }).catch(() => {});
+}
 function dayGain(k, woByDate) {
-  const inf = dayInfo(k), w = woByDate[k];
+  const inf = dayInfo(k), w = woByDate[k], fx = rankFixed(k);
   const quota = inf.total ? GAIN.quota * Math.min(1, inf.count / Math.max(inf.total, RANK_MIN_TASKS)) : 0;
-  const rest = planForDate(fromKey(k)).type === "rest";
-  const train = rest || S.days[k]?.done?.[trainKey()] || woComplete(w) ? GAIN.train : 0;   // nur vollständige Trainings zählen
+  // ohne festen Wochenplan (Wochenziele, Reihenfolge, ohne Plan) ist ein vergangener Tag ohne Training ein Ruhetag
+  const rest = fx ? fx === "r" : k < todayKey() && pmMode() !== "week" ? true : planForDate(fromKey(k)).type === "rest";
+  const train = rest || fx === "t" || S.days[k]?.done?.[trainKey()] || woComplete(w) ? GAIN.train : 0;   // nur vollständige Trainings zählen
   const pr = w?.prs?.length ? GAIN.pr : 0;
   return { quota, train, pr, rest, total: quota + train + pr };
 }
@@ -5221,7 +5244,7 @@ function rankState() {
   if (firsts.length) {
     for (let d = fromKey(firsts[0]); keyOf(d) <= tk; d = addDays(d, 1)) {
       const k = keyOf(d), tier = cur, g = dayGain(k, woByDate);
-      rp += g.total;
+      rp += g.total + rankBonus(k);
       if (k < tk) rp = Math.max(0, rp - RANKS[tier].cost);   // heutige Kosten erst um Mitternacht
       while (RANKS[cur + 1] && rp >= RANKS[cur + 1].min) cur++;                                  // Aufstieg sofort
       while (cur > 0 && rp < RANKS[cur].min - RANKS[cur].cost) cur--;                             // Abstieg erst unterhalb des Puffers
@@ -5236,6 +5259,8 @@ function rankState() {
 function checkRank() {
   if (!S.uid || !S.daysFull) return;
   if (!S.allWo) return;
+  if (!rankSolid()) return;   // unvollständig geladen (offline): keinen falschen Rang melden oder speichern
+  rankFreeze();
   const st = rankState(); setTimeout(zAchCheck, 50);
   if (isV2()) setTimeout(() => raPrewarm(st.placed ? (st.next ? [[st.tier + 1, false]] : []) : [[0, true]]), 4000);
   if (!S.rankPlaced && st.placed) { S.rankPlaced = true; setDoc(userRef(), { rankPlaced: true }, { merge: true }).catch(() => {}); if (isV2() && st.hist.length <= 2 && st.tier === 0) setTimeout(() => celPush({ k: "rank", from: -1, to: 0, opt: { pct: 0 }, t: 0 }), 400); }
@@ -5274,7 +5299,7 @@ async function ensureFriendCode(ud) {
 let pubT = null;
 function publishProfile() { clearTimeout(pubT); pubT = setTimeout(doPublish, 2500); }
 async function doPublish() {
-  if (!S.uid || !S.code || !S.allWo || !S.daysFull) return;
+  if (!S.uid || !S.code || !rankSolid()) return;   // Freunden nie einen Rang aus unvollständigen Daten zeigen
   try {
     const st = rankState(), a = achievements(S.allWo), stats = {};
     a.cats.forEach(c => { if (c.fromFriend) return; stats[c.icon] = { n: c.n, v: Math.round(c.v * 100) / 100, u: c.u || "", e: c.emo || AEMO[c.icon] || "🏅", g: c.goals, f: c.fmt ? 1 : 0 }; });
