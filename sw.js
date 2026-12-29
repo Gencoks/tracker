@@ -1,6 +1,9 @@
 // Service Worker: macht die App installierbar, offline nutzbar und kümmert sich um Benachrichtigungen
-const CACHE = "tracker-v15";
-const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./badge-96.png"];
+const CACHE = "tracker-v16";
+const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./badge-2.png"];
+// Aussehen jeder Benachrichtigung: badge = weiße Form auf durchsichtigem Grund (Statusleiste), icon = App-Symbol.
+// Ohne icon malt Chrome selbst eine graue Fläche. Kein großes Bild (image).
+const LOOK = { badge: "./badge-2.png", icon: "./icon-192.png" };
 const PROJECT = "fir-8213f";
 
 // Firebase-Anmeldung auch im Hintergrund nutzen (für „✓ Erledigt“ direkt aus der Benachrichtigung)
@@ -62,16 +65,17 @@ const logPush = sent => logQ = logQ.then(async () => {
 }).catch(() => {});
 
 // ---------- Eine Sammelnachricht: alle offenen Punkte in einer Benachrichtigung ----------
-// Nur Text, kein Bild: Titel „3 Aufgaben offen“, darunter die Aufgaben als kurze Liste
+// Nur Text, kein Bild: Titel „3 Aufgaben offen“, darunter ALLE offenen Aufgaben.
+// Bis 10 eine pro Zeile; bei mehr als Fließtext, weil Android lange Listen sonst unten abschneidet.
 const short = t => { const a = [...String(t || "").trim()]; return a.length > 40 ? a.slice(0, 39).join("").trimEnd() + "…" : a.join(""); };
 const countTitle = n => n === 1 ? "1 Aufgabe offen" : `${n} Aufgaben offen`;
 async function showSummary(p) {
-  const all = p.items || [], n = Math.max(p.n || 0, all.length), max = n > 6 ? 5 : 6;   // n = echte Anzahl, der Server schickt höchstens 8 Punkte mit
-  const lines = all.slice(0, max).map(it => "• " + short(it.t));
-  if (n > lines.length) lines.push(`… und ${n - lines.length} weitere`);
+  const all = p.items || [], n = Math.max(p.n || 0, all.length), names = all.map(it => short(it.t));   // n = echte Anzahl (sehr lange Listen kürzt der Server)
+  const more = n > all.length ? `… und ${n - all.length} weitere` : "";
+  const body = n <= 10 ? [...names.map(t => "• " + t), more].filter(Boolean).join("\n") : names.join(" · ") + (more ? " " + more : "");
   // gleicher tag pro Tag: eine neuere Sammelnachricht ersetzt die ältere, statt sich zu stapeln
   await self.registration.showNotification(countTitle(n), {
-    body: lines.join("\n"), tag: "summary-" + (p.date || todayKey()), renotify: true, badge: "./badge-96.png",
+    body, tag: "summary-" + (p.date || todayKey()), renotify: true, ...LOOK,
     data: { open: "", date: p.date, total: p.total },
   });
 }
@@ -84,13 +88,13 @@ async function showItems(p) {
     const steps = it.kind === "steps", weight = it.kind === "weight" || steps;
     await self.registration.showNotification(short(it.t), {
       body: steps ? "Wie viele Schritte waren es heute?" : weight ? "Noch nicht eingetragen" : "Noch offen",
-      tag: it.id, renotify: true, badge: "./badge-96.png",
+      tag: it.id, renotify: true, ...LOOK,
       data: { ...it, date: p.date, total: p.total },
       actions: weight ? [{ action: "open", title: "Eintragen" }] : [{ action: "done", title: "Erledigt" }],
     });
   }
   const rest = Math.max(p.n || 0, (p.items || []).length) - items.length;
-  if (rest > 0) await self.registration.showNotification(`… und ${rest} weitere offen`, { tag: "more", badge: "./badge-96.png", data: {} });
+  if (rest > 0) await self.registration.showNotification(`… und ${rest} weitere offen`, { tag: "more", ...LOOK, data: {} });
 }
 
 // Push vom Server (kommt auch, wenn die App geschlossen ist)
@@ -103,9 +107,9 @@ self.addEventListener("push", e => {
   } catch (err) { p = {}; }
   e.waitUntil(logPush(p.s));
   // Nachricht an den Admin (z. B. neuer Wunsch über „Support“)
-  if (p.msg) { e.waitUntil(self.registration.showNotification(p.msg.title || "Tracker", { body: p.msg.body || "", badge: "./badge-96.png", tag: p.msg.tag || "msg", data: { open: p.msg.open || "" } })); return; }
+  if (p.msg) { e.waitUntil(self.registration.showNotification(p.msg.title || "Tracker", { body: p.msg.body || "", ...LOOK, tag: p.msg.tag || "msg", data: { open: p.msg.open || "" } })); return; }
   e.waitUntil((p.items && p.items.length) ? showItems(p)
-    : self.registration.showNotification("Tracker", { body: "Schau mal in deine Aufgaben.", badge: "./badge-96.png", tag: "tracker" }));
+    : self.registration.showNotification("Tracker", { body: "Schau mal in deine Aufgaben.", ...LOOK, tag: "tracker" }));
 });
 
 // Lokale Erinnerung aus der geöffneten App

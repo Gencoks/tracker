@@ -101,6 +101,11 @@ test("Nachricht bleibt unter der Firebase-Grenze, die echte Anzahl steht in n", 
   const s = packPayload({ date: "2026-12-21", total: 60, items, style: "one" }, 1);
   assert.ok(new TextEncoder().encode(s).length <= MAX_BYTES); assert.equal(JSON.parse(s).n, 60);
 });
+test("Sammelnachricht enthält alle offenen Aufgaben, einzelne Nachrichten behalten ihre Kennung", () => {
+  const items = Array.from({ length: 25 }, (_, i) => ({ id: "task-a" + i, key: "a" + i, t: `Tägliche Aufgabe mit Namen ${i}`, kind: "task" }));
+  const one = JSON.parse(packPayload({ date: "2026-12-29", total: 25, items, style: "one" }, 1)); assert.equal(one.items.length, 25); assert.equal(one.items[24].t, items[24].t);
+  const each = JSON.parse(packPayload({ date: "2026-12-29", total: 25, items, style: "each" }, 1)); assert.equal(each.items.length, 8); assert.equal(each.items[0].key, "a0");
+});
 test("Fehler einordnen: nur wirklich tote Geräte austragen", () => {
   assert.equal(errorKind({ code: "messaging/registration-token-not-registered" }), "gone");
   assert.equal(errorKind({ code: "messaging/invalid-argument", message: "The registration token is not a valid FCM registration token" }), "gone");

@@ -35,11 +35,12 @@ export function maybeDue(cfg, now) {
 }
 
 // ---------- Inhalt der Push-Nachricht ----------
-// Firebase erlaubt höchstens 4096 Byte. Darum nur die ersten Punkte mitschicken (n = echte Anzahl) und lange Texte kürzen.
+// Firebase erlaubt höchstens 4096 Byte. Die Sammelnachricht braucht nur die Namen, so passen alle offenen Aufgaben hinein (n = echte Anzahl).
+// Einzelne Nachrichten brauchen auch die Kennung für „Erledigt“, davon höchstens 8.
 export const MAX_BYTES = 2600;
 const cut = (t, n) => { const a = [...String(t || "").replace(/\s+/g, " ").trim()]; return a.length > n ? a.slice(0, n - 1).join("").trimEnd() + "…" : a.join(""); };
 export function packPayload({ date, total, items, style }, sentAt = Date.now()) {
-  let list = items.slice(0, 8).map(it => ({ ...it, t: cut(it.t, 60) }));
+  let list = style === "one" ? items.slice(0, 40).map(it => ({ t: cut(it.t, 40) })) : items.slice(0, 8).map(it => ({ ...it, t: cut(it.t, 60) }));
   for (;;) {
     const p = JSON.stringify({ date, total, n: items.length, items: list, style, s: sentAt });
     if (new TextEncoder().encode(p).length <= MAX_BYTES || list.length <= 1) return p;
