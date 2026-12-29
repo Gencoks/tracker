@@ -1,5 +1,5 @@
 // Service Worker: macht die App installierbar, offline nutzbar und kümmert sich um Benachrichtigungen
-const CACHE = "tracker-v16";
+const CACHE = "tracker-v17";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./badge-2.png"];
 // Aussehen jeder Benachrichtigung: badge = weiße Form auf durchsichtigem Grund (Statusleiste), icon = App-Symbol.
 // Ohne icon malt Chrome selbst eine graue Fläche. Kein großes Bild (image).
