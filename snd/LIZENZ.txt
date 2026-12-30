@@ -1,0 +1,59 @@
+Klänge der App (Ordner "snd")
+
+Quelle:  VSCO 2 Community Edition, Versilian Studios LLC (Sam Gossner)
+         https://github.com/sgossner/VSCO-2-CE
+Lizenz:  CC0 1.0 Universal (gemeinfrei, keine Namensnennung nötig)
+         https://creativecommons.org/publicdomain/zero/1.0/
+
+Es sind echte Aufnahmen von Orchester-Instrumenten. Für die App wurden sie
+geschnitten, gestimmt, gemischt und als MP3 gespeichert:
+
+  fortschritt.mp3  sanftes Aufladen (Harfe, leises Becken)
+  bestwert.mp3     Glanz-Ding (Glockenspiel, Harfe, Triangel)
+  stufe.mp3        neue Stufe (Pauke, Große Trommel, Streicher, Hörner, Harfe, Glockenspiel)
+  god.mp3          GOD-LEVEL (Beckenwirbel, Harfe, Pauken, Streicher, Hörner, Trompeten, Gong)
+
+Ausgangsaufnahmen (aus diesen wurde ausgewählt):
+  Percussion/Glock/glock_medium_C6.wav
+  Percussion/Glock/glock_medium_C7.wav
+  Percussion/Glock/glock_medium_G5.wav
+  Percussion/Glock/glock_medium_G6.wav
+  Percussion/Glock/glock_medium_C5.wav
+  Strings/Harp/KSHarp_C3_mf.wav
+  Strings/Harp/KSHarp_E3_mf.wav
+  Strings/Harp/KSHarp_G3_mf.wav
+  Strings/Harp/KSHarp_D4_mf.wav
+  Strings/Harp/KSHarp_F4_mf.wav
+  Strings/Harp/KSHarp_A4_mf.wav
+  Strings/Harp/KSHarp_C5_mf.wav
+  Strings/Harp/KSHarp_E5_mf.wav
+  Strings/Harp/KSHarp_G5_mf.wav
+  Strings/Harp/KSHarp_B5_mf.wav
+  Strings/Harp/KSHarp_D6_mf.wav
+  Strings/Harp/KSHarp_F6_mf.wav
+  Percussion/Triangle6-Hit_v1_rr2_Sum.wav
+  Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav
+  Percussion/Timpani/Timpani3_Hit_v3_rr2_Sum.wav
+  Percussion/Timpani/Timpani4_Hit_v3_rr1_Sum.wav
+  Percussion/BDrumNewhit_v4_rr1_Sum.wav
+  Percussion/cymbal-crash1_pp_rr1.wav
+  Percussion/cymbal-crash1_mp_rr1.wav
+  Percussion/BellTree_Stroke2_v1_Sum.wav
+  VSCO 1 Percussion/varMetal/various/windchimes_asc1.wav
+  VSCO 1 Percussion/varMetal/Cymbals/susp/susp_hit_softmall_roll2_cresc.wav
+  VSCO 1 Percussion/varMetal/Gong/gong_hit_mf_3.wav
+  Strings/Cello Section/susvib/susvib_C1_v3_1.wav
+  Strings/Cello Section/susvib/susvib_G1_v3_1.wav
+  Strings/Cello Section/susvib/susvib_C3_v3_1.wav
+  Strings/Viola Section/susvib/ViolaEns_susvib_E2_v2_1.wav
+  Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav
+  Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav
+  Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav
+  Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav
+  Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav
+  Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav
+  Brass/F Horn/sus/MOHorn_sus_G1_v3_1.wav
+  Brass/F Horn/sus/MOHorn_sus_D2_v4_1.wav
+  Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav
+  Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav
+  Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav

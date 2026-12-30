@@ -674,7 +674,7 @@
   .tc-d .dots { display: flex; gap: 2px; height: 6px; align-items: center; }
   .tc-d .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .tc-d .dots i.dn { background: var(--muted); opacity: .6; }
-  .tc-d .dots i.lt { background: var(--danger); }
+  .tc-d .dots i.lt { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
   .tc-d .dots b { font-size: 9px; color: var(--muted); line-height: 1; }
   .tc-d.today .n { color: var(--accent-text); }
   .tc-d.sel { border-color: var(--accent); }
@@ -690,7 +690,7 @@
   .tc-it { font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 6px; border-left: 3px solid var(--accent);
     background: color-mix(in srgb, var(--accent) 12%, transparent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tc-it.dn { border-left-color: var(--muted); background: transparent; color: var(--muted); text-decoration: line-through; }
-  .tc-it.lt { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+  .tc-it.lt { border-left-color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, transparent); }
   /* Datumsauswahl */
   .dp-d { aspect-ratio: 1; border-radius: 50%; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
   .dp-d.past { color: var(--muted); opacity: .55; }
@@ -2532,8 +2532,8 @@ html:root.ui3 :focus:not(:focus-visible):not(input):not(textarea) { outline: non
 
 /* Trainingsfenster: überall dieselbe feste Größe und Formatierung, Inhalt scrollt im Fenster, Hauptknopf bleibt unten sichtbar */
 #w3 { --gww: 256px; --gwh: 324px; }
-#w3 .gw { display: flex; flex-direction: column; width: var(--gww); height: var(--gwh); max-width: calc(100vw - 8px); max-height: calc(100dvh - 8px); overflow: hidden; border-radius: 20px; }
-#w3 .gw.min { height: auto; }
+#w3 .gw { display: flex; flex-direction: column; box-sizing: border-box; width: var(--gww); min-width: var(--gww); max-width: none; height: var(--gwh); min-height: var(--gwh); max-height: none; overflow: hidden; border-radius: 20px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+#w3 .gw.min { height: auto; min-height: 0; }
 #w3 .gbar { max-height: calc(100dvh - 176px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #w3 .gbar::-webkit-scrollbar { display: none; } #w3 .gbar .gb-grip { position: sticky; top: -4px; z-index: 1; background: inherit; } #w3 .gbar button { flex: none; }
 #w3 .gw.in { animation: gwIn .18s cubic-bezier(.2, .8, .2, 1); } @keyframes gwIn { from { opacity: 0; transform: translateY(8px) scale(.97); } }
 #w3 .gw.drag { cursor: grabbing; }
@@ -2788,7 +2788,8 @@ html.ra-on body > :not(#rkasc):not(script) { filter: grayscale(1) brightness(.5)
 #rkasc .ra-op, #rkasc .ra-np { contain: strict; } #rkasc .ra-op *, #rkasc .ra-np * { animation: none !important; } #rkasc.crk .ra-old { filter: brightness(.55) saturate(.7); }
 #rkasc.lit .ra-op { filter: brightness(1.6) saturate(.6); } #rkasc .ra-np { filter: brightness(1.8); }
 #rkasc .ra-tint { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 42% at 50% 42%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%), radial-gradient(120% 70% at 50% 120%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
-#rkasc.god .ra-tint { background: radial-gradient(60% 45% at 50% 42%, rgba(122,92,255,.35), transparent 70%), radial-gradient(50% 40% at 15% 20%, rgba(255,79,216,.22), transparent 70%), radial-gradient(50% 40% at 85% 75%, rgba(63,216,255,.2), transparent 70%), linear-gradient(#090b22dd, #06061add); }
+:root { --godsky: radial-gradient(60% 45% at 50% 42%, rgba(122,92,255,.35), transparent 70%), radial-gradient(50% 40% at 15% 20%, rgba(255,79,216,.22), transparent 70%), radial-gradient(50% 40% at 85% 75%, rgba(63,216,255,.2), transparent 70%), linear-gradient(#090b22dd, #06061add); }   /* Himmel des GOD-Aufstiegs, auch für die GOD-Kästen */
+#rkasc.god .ra-tint { background: var(--godsky); }
 #rkasc .ra-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #rkasc .ra-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 42%, #fff, color-mix(in srgb, var(--c) 55%, #fff) 35%, transparent 75%); }
 #rkasc .ra-emb { position: absolute; width: 0; height: 0; }
@@ -2889,9 +2890,6 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 </style>
 
 <style id="x4css">
-/* ===== Neuer Bestwert / Erfolg: dunkle Fläche hinter der Karte ===== */
-#pr4 { position: fixed; inset: 0; z-index: 9990; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,0); transition: background .3s; -webkit-tap-highlight-color: transparent; perspective: 900px; }
-#pr4.on { background: rgba(0,0,0,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 
 /* ===== Übungs-Ränge (Bestwerte) ===== */
 .exr-top { padding: 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); }
@@ -3036,7 +3034,7 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .dck-r { display: flex; gap: 8px; align-items: center; min-width: 0; padding: 7px 8px; border-radius: 12px; background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 13px; }
 .dck-r span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dck-r i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
-.dck-r i svg { width: 12px; height: 12px; } .dck-r.y i { background: var(--accent); color: var(--accent-ink, #111); } .dck-r.n i { background: rgba(255, 90, 90, .16); color: #ff6b6b; } .dck-r.n span { color: var(--muted); }
+.dck-r i svg { width: 12px; height: 12px; } .dck-r.y i { background: var(--accent); color: var(--accent-ink, #111); } .dck-r.n i { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--muted); } .dck-r.n span { color: var(--muted); }
 .dck-n { grid-column: 1 / -1; display: grid; gap: 5px; margin-top: 4px; } .dck-n small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 4px 2px 0; }
 .dck-n div { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 13px; } .dck-n b { font-size: 12px; } .dck-n span { color: var(--muted); white-space: pre-line; line-height: 1.4; }
 .dck-e { grid-column: 1 / -1; padding: 6px 4px; font-size: 13px; color: var(--muted); }
@@ -3097,8 +3095,6 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .exs.off { opacity: .8; }
 .exs.god svg { animation: exsgod 8s ease-in-out infinite; } @keyframes exsgod { 0%, 100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(40deg); } }
 #rkasc .exs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
-/* Bestwert-Karte: flüssig (nur transform/opacity), ohne Weichzeichner */
-#pr4.on { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,.6) !important; }
 
 /* keine farbigen Seitenstreifen mehr */
 .rec2.exr-row, :root.d3.ui3 .rec2.exr-row { background-image: none !important; }
@@ -3169,21 +3165,12 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 
 /* Ab Legende: ein langsamer Lichtstreif zieht über den Block */
 
-
-
 .exq-hx b { color: var(--text) !important; } .exq-hx b.god-text { color: transparent !important; }
 
 .exr-tab .rkg { width: 22px; height: 22px; color: var(--c); }
 @media (prefers-reduced-motion: reduce) { .exq-cols em { animation: none; } }
 
 /* Bestwert-Animation mit Rang-Block */
-
-
-
-
-
-
-
 
 @media (prefers-reduced-motion: reduce) { }
 .exq-test { margin-top: 12px; padding: 10px 12px; border-radius: 16px; border: 1px dashed color-mix(in srgb, var(--text) 18%, transparent); }
@@ -3208,26 +3195,6 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .exl .exr-tab { margin: 0 0 10px; }
 :root:is([data-theme=light], [data-theme=white]) .exl-m em { color: color-mix(in srgb, var(--c) 65%, #000); }
 
-/* Bestwert-Karte im Stil der Rang-Karte */
-#pr4 .pr10 { width: min(340px, 100%); margin: 0; padding: 22px 20px 16px; text-align: center; transform: translateY(26px) scale(.94); opacity: 0; transition: transform .5s cubic-bezier(.2,1.2,.3,1), opacity .3s; }
-#pr4.on .pr10 { transform: none; opacity: 1; } #pr4.out .pr10 { transform: translateY(18px) scale(.96); opacity: 0; transition: transform .3s, opacity .25s; }
-.pr10.rk3c.rank-card::after { background: radial-gradient(circle at 50% 96px, rgba(6,6,10,.6) 0, rgba(6,6,10,.35) 64px, transparent 118px), radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--rc) 30%, transparent), color-mix(in srgb, var(--rc) 10%, transparent) 55%, transparent 85%); }
-.pr10-top { display: grid; place-items: center; }
-.pr10 .pr10-rw { width: 150px; height: 150px; transform: scale(.6); opacity: 0; transition: transform .7s cubic-bezier(.2,1.5,.35,1) .12s, opacity .3s .12s; }
-#pr4.on .pr10 .pr10-rw { transform: none; opacity: 1; }
-.pr10-dot { filter: drop-shadow(0 0 4px var(--rc)); }
-.pr10.chg .pr10-arc { filter: drop-shadow(0 0 7px var(--rc)); }
-.pr10-ic { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; color: var(--rc); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); } .pr10-ic svg { width: 44px; height: 44px; }
-.pr10-k { margin-top: 12px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.pr10-n { margin-top: 3px; font-size: 17px; font-weight: 700; color: color-mix(in srgb, var(--text) 90%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pr10-v { margin-top: 6px; display: flex; justify-content: center; align-items: baseline; gap: 6px; } .pr10-v b { font-size: 46px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
-.pr10-v span { font-size: 17px; font-weight: 700; color: var(--muted); } .pr10.hit .pr10-v b { animation: pr10hit .5s cubic-bezier(.2,1.6,.4,1); } @keyframes pr10hit { 40% { transform: scale(1.08); } }
-.pr10-p { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
-.pr10-r { margin: 14px 0 14px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); text-align: left; font-size: 12.5px; }
-.pr10-r b { flex: none; font-weight: 800; } .pr10-r i { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); flex: none; }
-.pr10-r span { flex: 1; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pr10-r em { flex: none; font-style: normal; font-weight: 700; color: var(--rc); font-variant-numeric: tabular-nums; }
-.pr10-ok { margin-top: 4px; }
-
 /* Bestwerte: jede Übung als eigene Karte, Rangfarbe im Hintergrund wie bei der Rang-Karte */
 .exc-list { display: grid; gap: 10px; }
 .exc { position: relative; padding: 14px 16px 10px; border-radius: 20px; overflow: hidden; isolation: isolate; color: #f5f5f2; --muted: #a3a3ad; --text: #f5f5f2;
@@ -3251,45 +3218,6 @@ html.swp #app *, html.swp #app *::before, html.swp #app *::after { animation-pla
 .exc .exr-tab { margin: 8px 0 4px; } .exc .rec-fr { margin-top: 6px; }
 /* Erfolge: dieselbe Rangfarbe im Hintergrund */
 .ach.unl:not(.god) { background-repeat: no-repeat !important; background-image: radial-gradient(120% 700px at 100% 0%, color-mix(in srgb, var(--tc) 26%, transparent) 0%, color-mix(in srgb, var(--tc) 10%, transparent) 38%, transparent 68%) !important; background-size: 100% 1100px !important; }
-
-.pr10-sym { position: relative; z-index: 1; display: grid; place-items: center; } .pr10-sym > * { position: relative !important; }
-.pr10-unr svg { width: 108px; height: 108px; display: block; }
-.pr10.full .pr10-arc { filter: drop-shadow(0 0 10px var(--rc)) drop-shadow(0 0 3px #fff); stroke-width: 4.6; transition: stroke-width .2s; }
-.pr10.full .pr10-sym { animation: pr10shake .26s linear; } @keyframes pr10shake { 25% { transform: translateX(-2px) rotate(-2deg); } 75% { transform: translateX(2px) rotate(2deg); } }
-.pr10-out { animation: pr10out .23s ease-in forwards; } @keyframes pr10out { to { transform: scale(.55); opacity: 0; filter: blur(4px) brightness(2); } }
-.pr10-in { animation: pr10in .75s cubic-bezier(.2,1.55,.35,1) both; } @keyframes pr10in { 0% { transform: scale(1.5); opacity: 0; filter: brightness(2.6); } 45% { opacity: 1; } 100% { transform: none; filter: none; } }
-.pr10-burst { position: absolute; inset: 14%; border-radius: 50%; pointer-events: none; opacity: 0; border: 2px solid var(--rc); }
-.pr10.lvl .pr10-burst { animation: pr10ring .9s cubic-bezier(.15,.7,.3,1) both; } @keyframes pr10ring { 0% { transform: scale(.7); opacity: .9; box-shadow: 0 0 24px var(--rc), inset 0 0 18px var(--rc); } 100% { transform: scale(1.75); opacity: 0; } }
-.pr10.lvl .pr10-k { color: var(--rc); } .pr10.lvl .pr10-r { animation: pr10flash .8s ease-out; border-color: color-mix(in srgb, var(--rc) 45%, transparent); }
-@keyframes pr10flash { 0% { background: color-mix(in srgb, var(--rc) 30%, transparent); } }
-.pr10, .pr10.rk3c.rank-card::after { transition: border-color .5s, background .5s; }
-
-/* Bestwert-Karte: kleiner Ring, nur das Rang-Zeichen (kein Rahmen/Profil) */
-.pr10 .pr10-rw { width: 148px !important; height: 148px !important; }
-.pr10-gl { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #26262c, #141418 70%); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px color-mix(in srgb, var(--rc) 35%, rgba(255,255,255,.06)), 0 8px 22px rgba(0,0,0,.45); }
-.pr10-gl .rkg { width: 54px; height: 54px; color: var(--c); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 55%, transparent)); }
-.pr10-gl .rkg svg { width: 100%; height: 100%; }
-.pr10-unr svg { width: 112px !important; height: 112px !important; }
-.pr10-spark { opacity: 0; transform-origin: 50px 50px; }
-.pr10.god .pr10-spark { opacity: 1; animation: pr10spin 9s linear infinite; } @keyframes pr10spin { to { transform: rotate(360deg); } }
-.pr10.god .pr10-arc { filter: drop-shadow(0 0 6px #7A5CFF) drop-shadow(0 0 2px #fff); }
-.pr10-gl.god { background: radial-gradient(circle, rgba(122,92,255,.35), rgba(63,216,255,.08) 60%, transparent 72%); }
-.pr10-gl.god .rkg { color: #CFE9FF; filter: drop-shadow(0 0 8px #9FE9FF) drop-shadow(0 0 16px #FF4FD8); animation: pr10god 2.4s ease-in-out infinite alternate; }
-@keyframes pr10god { to { filter: drop-shadow(0 0 12px #FFD86B) drop-shadow(0 0 20px #7A5CFF); transform: scale(1.06); } }
-.pr10.lvl.god .pr10-burst { border-color: #9FE9FF; animation: pr10ring 1.2s cubic-bezier(.15,.7,.3,1) both, pr10hue 1.2s linear; } @keyframes pr10hue { to { filter: hue-rotate(300deg); } }
-.pr10.lvl.god::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; background: radial-gradient(circle at 50% 70px, rgba(255,255,255,.55), transparent 55%); animation: pr10wh 1s ease-out both; }
-@keyframes pr10wh { from { opacity: 1; } to { opacity: 0; } }
-.pr10-burst { inset: 18% !important; }
-.pr10 .pr10-k { margin-top: 10px; }
-
-/* Karte deckend, Weiter-Knopf in Rangfarbe mit Lichtstreif */
-#pr4 .pr10.rk3c.rank-card { background-color: #151518 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; opacity: 1; }
-#pr4:has(.pr10).on { background: rgba(0,0,0,.72); }
-#pr4 .pr10:not(.on-in) { }
-html #pr4 .pr10 .pr10-ok { position: relative; overflow: hidden; border: 0 !important; color: #111 !important; font-weight: 800; background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 100%, #fff 12%), var(--rc)) !important; box-shadow: 0 6px 18px color-mix(in srgb, var(--rc) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.35) !important; transition: background .5s, box-shadow .5s; }
-html #pr4 .pr10 .pr10-ok::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); animation: pr10btn 2.8s ease-in-out 1.2s infinite; }
-@keyframes pr10btn { 0% { left: -60%; } 45%, 100% { left: 130%; } }
-html #pr4 .pr10.god .pr10-ok { color: #fff !important; background: linear-gradient(90deg, #FF4FD8, #7A5CFF, #3FD8FF) !important; box-shadow: 0 6px 22px rgba(122,92,255,.45) !important; }
 
 /* ===== Feiern: Farbpunkt vor Rangnamen, kleiner Fortschritt (Pille oben), Bestwert/Erfolg (Karte mit Licht wie beim Rangaufstieg) ===== */
 i.rkdot[style] { display: inline-block; flex: none; width: .5em; height: .5em; min-width: 6px; min-height: 6px; margin-right: .4em; border-radius: 50%; vertical-align: .08em; background: var(--d); box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 0 .55em color-mix(in srgb, var(--d) 60%, transparent); font-style: normal; }
@@ -3318,17 +3246,7 @@ i.rkdot[style] { display: inline-block; flex: none; width: .5em; height: .5em; m
 @keyframes celpSp { 0% { transform: translate(0, 0) scale(1.2); opacity: 1; } 70% { opacity: .9; } 100% { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; } }
 .celp.bump .celp-ic { animation: celpBump .45s cubic-bezier(.2,1.6,.4,1); } @keyframes celpBump { 40% { transform: scale(1.18); } }
 .celp.god { border-color: rgba(159,233,255,.55); background: linear-gradient(100deg, rgba(122,92,255,.3), #121215 72%); }
-#pr4 .cel-tint { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s; background: radial-gradient(70% 45% at 50% 40%, color-mix(in srgb, var(--rc) 26%, transparent), transparent 70%), radial-gradient(120% 60% at 50% 115%, color-mix(in srgb, var(--rc) 18%, transparent), transparent 70%); }
-#pr4.on .cel-tint { opacity: 1; } #pr4.out .cel-tint { opacity: 0; transition-duration: .3s; }
-#pr4.god .cel-tint { background: radial-gradient(60% 45% at 50% 40%, rgba(122,92,255,.32), transparent 70%), radial-gradient(50% 40% at 15% 20%, rgba(255,79,216,.2), transparent 70%), radial-gradient(50% 40% at 85% 75%, rgba(63,216,255,.2), transparent 70%); }
-#pr4 .pr10 { position: relative; z-index: 1; }
-#pr4 .cel-fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-#pr4 .cel-flash { position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: 0; background: radial-gradient(circle at 50% var(--fy, 40%), #fff, color-mix(in srgb, var(--rc) 55%, #fff) 28%, transparent 70%); }
-#pr4 .cel-flash.go { animation: celFlash .9s ease-out; } @keyframes celFlash { 0% { opacity: .8; } 100% { opacity: 0; } }
-#pr4 .pr10.hit .pr10-rw { animation: celPop .55s cubic-bezier(.2,1.6,.4,1); } @keyframes celPop { 35% { transform: scale(1.07); } }
-.cel-a .pr10-sym .achb { filter: drop-shadow(0 10px 16px rgba(0,0,0,.55)); }
-.cel-a .cel-av b { font-size: 30px; letter-spacing: -.01em; color: var(--rc); } .cel-a .cel-av b.god-text { color: transparent; }
-.cel-a .pr10-r { justify-content: center; } .cel-a .pr10-r span { flex: none; color: rgba(255,255,255,.72); }
+
 .cel-more { margin: 12px 0 4px; padding: 8px 10px 9px; border-radius: 12px; display: grid; gap: 5px; text-align: left; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); }
 .cel-more > small { font-size: 9.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.5); }
 .cel-more > div { display: flex; align-items: center; min-width: 0; font-size: 12.5px; color: #ececf1; }
@@ -3341,8 +3259,8 @@ i.rkdot[style] { display: inline-block; flex: none; width: .5em; height: .5em; m
 @media (prefers-reduced-motion: reduce) {
   .celp, .celp.in, .celp.out, .celp.bump .celp-ic { animation: none !important; transform: translate(-50%, 0) !important; transition: opacity .2s; }
   .celp.in { opacity: 1; } .celp.out { opacity: 0; } .celp-sp, .celp-sh, .celp-ic::before, .celp-ic::after { display: none; }
-  #pr4 .pr10, #pr4.on .pr10, #pr4.out .pr10, #pr4 .pr10 .pr10-rw { transform: none !important; transition: opacity .2s !important; }
-  #pr4 .pr10 *, #pr4 .pr10 *::before, #pr4 .pr10 *::after, #pr4 .pr10::before, #pr4 .cel-flash, .cel-more > div.new { animation: none !important; }
+
+ .cel-more > div.new { animation: none !important; } 
 }
 
 /* Bestwerte v3: Karte durchgehend in Rangfarbe getönt, Mini-Ring mit Rang-Zeichen, gedämpfte Zweitschrift */
@@ -3535,7 +3453,7 @@ html.ui3 #view-perf .exq-cols :is(.top b, .top span) { color: var(--accent); }
 /* Höchste Stufe: kein Farbverlauf, keine Animation – einfach in der Akzentfarbe */
 html.ui3 #view-perf :is(.exc, .exq-top) :is(.god-text, .exq-hx b.god-text) { background: none !important; background-image: none !important; -webkit-text-fill-color: currentColor !important; color: var(--accent) !important; animation: none !important; text-shadow: none !important; filter: none !important; }
 /* Keine Farbanimationen bei Erfolgen und Bestwerten (Stufenlisten klappen weich auf) */
-html.ui3 #view-perf :is(.exc, .exq-top, .kpis) :is(*, *::before, *::after):not(.exr-tab) { animation: none !important; }
+html.ui3 #view-perf :is(.exc, .exq-top, .kpis) :is(*, *::before, *::after):not(.exr-tab, .gsky, .gsky *) { animation: none !important; }
 html.ui3 #view-perf :is(.exc, .exq-top) { animation: none !important; }
 
 /* ================= Training tauschen (nur diese Woche) ================= */
@@ -3628,16 +3546,68 @@ html.ui3 #view-perf :is(.exc, .exq-top) { animation: none !important; }
 }
 @keyframes vfIn { from { opacity: 0; transform: translateY(14px); } }
 
-/* Bestwerte: GOD-LEVEL in seinen eigenen Farben (dieselben wie auf der Rang-Karte), ohne Bewegung */
-html.ui3 #view-perf .exc.god.godbg { --text: #f5f5f2; --muted: #b9bccd; --border: rgba(143,216,255,.3); --surface-2: rgba(8,8,16,.5); --calm-track: rgba(255,255,255,.14); --c: #8FD8FF !important;
-  background: radial-gradient(90% 130% at 0% 0%, rgba(111,125,255,.42), transparent 62%), radial-gradient(70% 120% at 100% 100%, rgba(255,79,216,.24), transparent 65%), radial-gradient(60% 90% at 80% 0%, rgba(63,216,255,.16), transparent 70%), linear-gradient(165deg, #0b0f2a, #06081a 55%, #0a0618) !important; border-color: rgba(143,216,255,.34) !important; color: var(--text); }
-html.ui3 #view-perf .exc.god.godbg :is(.exc-m em, .god-text) { color: #8FD8FF !important; }
-html.ui3 #view-perf .exc.god.godbg .exc-ring svg circle + circle { stroke: #8FD8FF !important; }
-
 /* Helle Designs: Schrift auf den Bestwerte- und Erfolge-Karten folgt dem Design; der Vollbild-Modus bleibt überall dunkel und lesbar */
 html.ui3 #view-perf .exc:not(.godbg) { --text: inherit; --muted: inherit; --border: inherit; --surface-2: inherit; }
 :root.ui3:is([data-theme=light], [data-theme=white]) #w3 { --bg: #000; --surface: #121213; --surface-2: #1c1c1f; --border: #2a2a2d; --text: #f5f5f2; --muted: #8e8e93; --accent-text: var(--accent); color-scheme: dark; }
 :root.ui3.acc-dark #w3 { --accent: #f5f5f2; --accent-ink: #111111; --accent-text: #f5f5f2; --accent-edge: #f5f5f2; }
+
+/* ===== GOD-LEVEL-Sternenhimmel: dieselben Farbnebel und Sterne wie im Rangaufstieg auf GOD (Farben: --godsky, Sterne: godStar) =====
+   Die Sterne sind fertige Bilder; beim Funkeln ändert sich nur die Deckkraft. Es läuft nur, was gerade zu sehen ist (Klasse „on“). */
+.gsky { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; background: var(--godsky), #06070c; }
+.gsky i { position: absolute; inset: 0; background: var(--gs) var(--sx, 0) var(--sy, 0) / 360px 240px; opacity: .72; }
+.gsky i:nth-child(1) { --gs: var(--gs1); } .gsky i:nth-child(2) { --gs: var(--gs2); } .gsky i:nth-child(3) { --gs: var(--gs3); }
+.gsky i:nth-child(4) { inset: -20%; opacity: .5; background: radial-gradient(34% 60% at 22% 30%, rgba(255,79,216,.34), transparent 70%), radial-gradient(36% 64% at 80% 66%, rgba(63,216,255,.32), transparent 70%), radial-gradient(40% 70% at 54% 42%, rgba(122,92,255,.4), transparent 72%); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.pw-saver) .gsky.on i { animation: gsTw 2.86s ease-in-out infinite; will-change: opacity; }
+  html:not(.pw-saver) .gsky.on i:nth-child(2) { animation-delay: -.95s; } html:not(.pw-saver) .gsky.on i:nth-child(3) { animation-delay: -1.9s; }
+  html:not(.pw-saver) .gsky.on i:nth-child(4) { animation: gsNe 7s ease-in-out infinite alternate; will-change: opacity, transform; }
+}
+@keyframes gsTw { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes gsNe { from { opacity: .35; transform: translate3d(-3%, 2%, 0); } to { opacity: 1; transform: translate3d(3%, -2%, 0); } }
+html.ui3 #view-perf .exc.god.godbg { --text: #f7f7fb; --muted: #c6cbe4; --border: rgba(143,216,255,.3); --surface-2: rgba(6,7,14,.62); --calm-track: rgba(255,255,255,.18); --c: #8FD8FF !important; background: #06070c !important; border-color: rgba(143,216,255,.36) !important; color: var(--text); }
+html.ui3 #view-perf .exc.godbg :is(.exc-m, .exc-v, .exc-more) { text-shadow: 0 0 5px #06070c, 0 1px 2px #06070c; }
+html.ui3 #view-perf .exc.god.godbg :is(.exc-m em, .god-text) { color: #8FD8FF !important; -webkit-text-fill-color: #8FD8FF; }
+html.ui3 #view-perf .exc.god.godbg .exc-ring svg circle + circle { stroke: #8FD8FF !important; }
+
+/* ===== Neuer Bestwert / neuer Erfolg: Karte gleitet von unten hoch. Kein Vollbild, die App bleibt sichtbar. Bewegt werden nur transform und opacity. ===== */
+#bw { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; display: grid; justify-items: center; padding: 0 10px calc(env(safe-area-inset-bottom) + 14px); pointer-events: none; -webkit-tap-highlight-color: transparent; color: #f5f5f2; --c: #9a9aa6; }
+.bw-c { position: relative; width: min(400px, 100%); pointer-events: auto; cursor: pointer; opacity: 0; transform: translate3d(0, 110%, 0); will-change: transform, opacity; }
+.bw-in { position: relative; border-radius: 20px; background: #0e0e10; box-shadow: 0 24px 60px rgba(0,0,0,.75), 0 2px 10px rgba(0,0,0,.6); isolation: isolate; }
+.bw-bg { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; z-index: -1; }
+.bw-lt { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 95% at 50% 118%, color-mix(in srgb, var(--k) 46%, transparent), transparent 72%), radial-gradient(70% 90% at 6% -8%, color-mix(in srgb, var(--k) 30%, transparent), transparent 70%), linear-gradient(180deg, #131316, #0b0b0d); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 42%, rgba(255,255,255,.06)), inset 0 1px 0 rgba(255,255,255,.1); }
+.bw-lt.neu { opacity: 0; background: radial-gradient(120% 110% at 50% 118%, color-mix(in srgb, var(--k) 62%, transparent), transparent 78%), radial-gradient(80% 100% at 6% -8%, color-mix(in srgb, var(--k) 44%, transparent), transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--k) 20%, #121215), color-mix(in srgb, var(--k) 12%, #0b0b0d)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--k) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.18); }
+.bw-lt { isolation: isolate; } .bw-lt.g { background: none; box-shadow: none; } .bw-lt.g::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px rgba(143,216,255,.5), inset 0 1px 0 rgba(255,255,255,.2); }
+.bw-fill { position: absolute; left: 46px; top: 46px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(circle, #fff 0, var(--k) 34%, color-mix(in srgb, var(--k) 55%, transparent) 60%, transparent 70%); opacity: 0; transform: scale(0); }
+.bw-b { position: relative; padding: 16px 16px 18px; display: grid; gap: 12px; }
+.bw-h { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 14px; align-items: center; }
+.bw-sy { position: relative; width: 60px; height: 60px; display: grid; place-items: center; }
+.bw-sy > span { grid-area: 1 / 1; display: grid; place-items: center; width: 60px; height: 60px; will-change: transform, opacity; }
+.bw-sy .bw-gl { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #2a2a31, #121215 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1.5px color-mix(in srgb, var(--k) 60%, transparent), 0 6px 16px rgba(0,0,0,.5); }
+.bw-sy .bw-gl .rkg { width: 34px; height: 34px; color: var(--k) !important; filter: none; } .bw-sy .bw-gl .rkg svg { width: 100%; height: 100%; }
+.bw-sy .bw-gl > b { font-size: 26px; font-weight: 800; color: #77777f; }
+.bw-sy .bw-gl svg.bw-cup { width: 30px; height: 30px; color: var(--k); }
+.bw-rg { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid var(--k); opacity: 0; pointer-events: none; }
+.bw-k { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 62%, #fff); }
+.bw-n { margin-top: 3px; font-size: 18px; font-weight: 700; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bw-v { position: relative; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 4px 10px; }
+.bw-num { position: relative; display: inline-flex; gap: 3px; font-size: 44px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; will-change: transform; }
+.bw-d { position: relative; width: .74em; height: 1.24em; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #26262b 0, #1d1d21 49.5%, #17171a 50.5%, #202024 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 2px 5px rgba(0,0,0,.5); }
+.bw-d > span { display: block; will-change: transform; } .bw-d > span > i { display: grid; place-items: center; height: 1.24em; font-style: normal; }
+.bw-d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; background: rgba(0,0,0,.72); }
+.bw-d > em { position: absolute; left: 0; right: 0; top: 0; height: 50%; transform-origin: 50% 100%; transform: scaleY(0); background: linear-gradient(180deg, #34343b, #232328); border-radius: 8px 8px 0 0; }
+.bw-sep { align-self: flex-end; padding: 0 1px .12em; }
+.bw-txt { font-size: 30px; font-weight: 800; line-height: 1.15; }
+.bw-u { font-size: 18px; font-weight: 700; color: rgba(255,255,255,.82); padding-bottom: 8px; } .bw-p { margin-left: auto; font-size: 13px; color: rgba(255,255,255,.62); padding-bottom: 9px; white-space: nowrap; }
+.bw-fl { position: absolute; z-index: 2; left: 0; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 0, color-mix(in srgb, var(--k) 70%, #fff) 16%, color-mix(in srgb, var(--k) 45%, transparent) 38%, transparent 68%); }
+.bw-sp { position: absolute; z-index: 3; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; pointer-events: none; opacity: 0; background: #fff; box-shadow: 0 0 8px 2px var(--k), 0 0 2px var(--k); }
+.bw-r { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; } .bw-r > span { display: grid; min-width: 0; } .bw-r > span > b { grid-area: 1 / 1; font-weight: 700; color: color-mix(in srgb, var(--k) 62%, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bw-r em { font-style: normal; flex: none; color: rgba(255,255,255,.72); font-variant-numeric: tabular-nums; }
+.bw-bar { position: relative; height: 8px; margin-top: 8px; } .bw-tr { position: absolute; inset: 0; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.12); }
+.bw-tr i { position: absolute; inset: 0; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--k) 55%, transparent), var(--k) 70%, color-mix(in srgb, var(--k) 45%, #fff)); transform: translateX(-100%); will-change: transform; }
+.bw-tp { position: absolute; left: 0; right: 0; top: 50%; height: 0; will-change: transform; } .bw-tp::before { content: ""; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #fff 0 12%, color-mix(in srgb, var(--k) 80%, #fff) 24%, color-mix(in srgb, var(--k) 45%, transparent) 46%, transparent 70%); }
+#bw .cel-more { margin: 0; background: rgba(0,0,0,.28); }
+#bw.g .bw-d { background: linear-gradient(180deg, rgba(40,44,74,.9) 0, rgba(28,31,56,.9) 49.5%, rgba(20,22,42,.92) 50.5%, rgba(32,35,62,.9) 100%); }
+#bw.g :is(.bw-n, .bw-r, .bw-p, .bw-u) { text-shadow: 0 0 5px #06070c, 0 1px 2px #06070c; }
+@media (max-width: 359px) { .bw-num { font-size: 40px; } .bw-txt { font-size: 22px; } }
 </style>
 </head>
 <body>
@@ -4783,8 +4753,8 @@ function renderPerf() {
   publishProfile(); setTimeout(frBadge, 0);
   if (view === "rank") { v.innerHTML = html + rankCard(); if (v.querySelector(".rk3-prc.anim")) setTimeout(() => APP.rkRingDone = true, 1200); return; }
   if (view === "friends") { v.innerHTML = html + friendsCard(); return; }
-  if (view === "awards") { v.innerHTML = html + renderAwards(all, "awards"); return; }
-  if (view === "records") { v.innerHTML = html + renderAwards(all, "records"); return; }
+  if (view === "awards") { v.innerHTML = html + renderAwards(all, "awards"); godWatch(v); return; }
+  if (view === "records") { v.innerHTML = html + renderAwards(all, "records"); godWatch(v); return; }
   html += `<div class="seg" style="margin-top:12px">${chip("prange", "1w", rng, "7 Tage")}${chip("prange", "4w", rng, "4 Wo.")}${chip("prange", "3m", rng, "3 Mon.")}${chip("prange", "6m", rng, "6 Mon.")}${chip("prange", "all", rng, "Alles")}</div>`;
 
   /* --- 1. Kraft-Index pro Trainingsart --- */
@@ -7874,169 +7844,105 @@ document.addEventListener("click", async e => {
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && e.data.what === "inbox" && APP.admin) openInbox(); });
 
 /* ===================== V1 (neu): Pokale & Animationen aus der Klassik – leiser, im neuen Design =====================
-   Rang-Aufstieg: Pokal wie gehabt (nur beim ersten Erreichen). Neuer Bestwert: kein Pokal, sondern eine eigene „Rekord“-Animation. */
+   Rang-Aufstieg: Pokal wie gehabt (nur beim ersten Erreichen). Neuer Bestwert und neuer Erfolg: eigene Karte, die von unten hochgleitet. */
 const sndOn = () => true;
-// Neuer Bestwert im neuen Design – Strahlenkranz + Symbol, ohne Pokal
-const PR3_ICO = {
-  weight: '<path d="M2 12h20"/><rect x="4.5" y="7" width="3" height="10" rx="1"/><rect x="16.5" y="7" width="3" height="10" rx="1"/><path d="M8.5 9v6M15.5 9v6"/>',
-  cardio: '<circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4 4 1 3 4 3 1M11 15l1.5-5"/>',
-  run: '<circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4 4 1 3 4 3 1M11 15l1.5-5"/>',
-  time: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>', pace: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>',
-  reps: '<path d="M12 2.5c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>',
-};
-function pr3Show(name, mode, txt, prevTxt, label, rk, more = []) {
-  celKill(); clearTimeout(pr3Show._t); prStop(); more = (more || []).slice();
-  const RM = celRM(), place = !!rk?.place, d = rk?.d, A = d ? (place ? { t: -1, pct: 0 } : exrInfo(d, rk.v0)) : null, B = d ? exrInfo(d, rk.v1) : null, up = d && B.t > A.t;
-  const fn = /^Laufen/.test(name) ? "Laufen" : name, k = place ? "Erste Einheit" : label === "TEMPO" ? "Neues bestes Tempo" : label === "STRECKE" ? "Neue Bestweite" : "Neuer Bestwert";
-  // Bestwert-Karte im Stil der Rang-Karte: Rangzeichen mit Fortschrittsring; bei neuer Stufe wechselt das Zeichen in der Karte.
-  // Licht wie beim Rangaufstieg: Einschlag mit Druckwelle und Strahlen, Funken laden den Ring auf, bei neuer Stufe zusätzlich Lichtsäule und Blitz.
-  const t0 = d ? A.t : -1, colOf = tt => tt >= 0 ? RK_FX[tt] : "#9a9aa6", col = d ? colOf(t0) : celCol(celMyTier()), w = document.createElement("div"); w.id = "pr4";
-  w.style.setProperty("--rc", col); w.classList.toggle("god", t0 >= 10);
-  const nm = String(txt).match(/^(\d+(?:[.,]\d+)?)(.*)$/), pm = String(prevTxt || "").match(/^(\d+(?:[.,]\d+)?)/), num = s => parseFloat(String(s).replace(",", "."));
-  const C = 2 * Math.PI * 46, p0 = d ? A.pct : 0, pEnd = d ? (B.nx != null ? B.pct : 100) : 0;
-  const symOf = tt => tt >= 0 ? `<span class="pr10-gl ${tt >= 10 ? "god" : ""}">${rkGl(tt)}</span>` : `<span class="pr10-unr"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#131318" stroke="#3a3a44" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="none" stroke="#2a2a33" stroke-width="2" stroke-dasharray="4 6"/><text x="50" y="62" text-anchor="middle" font-size="32" font-weight="800" fill="#5a5a66">?</text></svg></span>`;
-  const godRing = `<defs><linearGradient id="pr10cos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs>`;
-  const restOf = (tt, inf) => tt < 0 ? "Noch nicht eingestuft" : inf.nx != null ? `${esc(String(inf.rest).replace(/^noch\s+/, "noch "))} bis ${RANKS[inf.nx].n}` : "Höchste Stufe erreicht";
-  const ring = d ? `<svg class="rk3-pr" viewBox="0 0 100 100">${godRing}<circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><g class="pr10-spark">${[...Array(8)].map((_, i) => { const a = i * 45 * Math.PI / 180, q = 46 + (i % 2 ? 5 : 2); return `<circle cx="${(50 + Math.cos(a) * q).toFixed(1)}" cy="${(50 + Math.sin(a) * q).toFixed(1)}" r="${i % 2 ? .9 : 1.5}" fill="${["#fff", "#FFB8EE", "#9FE9FF", "#FFE29A"][i % 4]}"/>`; }).join("")}</g><circle class="rk3-prc pr10-arc" cx="50" cy="50" r="46" fill="none" stroke="${t0 >= 10 ? "url(#pr10cos)" : col}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" transform="rotate(-90 50 50)"/><circle class="pr10-dot" r="3.4" fill="#fff" stroke="${col}" stroke-width="1.6" cx="50" cy="4"/></svg><div class="pr10-sym">${symOf(t0)}</div>`
-    : `<span class="pr10-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg></span>`;
-  w.innerHTML = `<div class="cel-tint"></div><div class="pr10 card rank-card rk3c ${t0 >= 10 ? "god rk3god" : ""}" style="--rc:${col};--tc:${col}">
-    <div class="pr10-top"><div class="rk3-ringw pr10-rw">${ring}<i class="pr10-burst"></i></div></div>
-    <div class="pr10-k">${esc(k)}</div><div class="pr10-n">${esc(name)}</div>
-    <div class="pr10-v"><b class="pr10-num">${nm ? esc(nm[1]) : esc(txt)}</b>${nm ? `<span>${esc(nm[2])}</span>` : ""}</div>${prevTxt ? `<div class="pr10-p">vorher ${esc(prevTxt)}</div>` : ""}
-    ${d ? `<div class="pr10-r"><b class="pr10-rn ${t0 >= 10 ? "god-text" : ""}">${t0 >= 0 ? rkDot(t0) + exrName(t0) : "Ohne Rang"}</b><i></i><span class="pr10-rs">${restOf(t0, A)}</span><em class="pr10-pc">${Math.floor(p0)} %</em></div>` : ""}
-    ${celMore(more)}<button class="btn block pr10-ok" data-pr3="ok">Weiter</button></div>`;
-  document.body.appendChild(w); const fx = RM ? null : celFx(w, col, t0 >= 10); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("on")));
-  if (navigator.vibrate) try { navigator.vibrate([25, 40, 50]); } catch {}
-  const sleep = ms => new Promise(r => setTimeout(r, ms)), card = w.querySelector(".pr10"); let maxed = false, alive = true, fin0 = false, hurried = false;
-  const close = () => { if (!alive) return; alive = false; clearTimeout(pr3Show._t); w.classList.remove("on"); w.classList.add("out"); setTimeout(() => { fx?.stop(); w.remove(); }, 320); celDone(); };
-  const arm = ms => { clearTimeout(pr3Show._t); pr3Show._t = setTimeout(close, ms); }, fin = ms => { fin0 = true; card.classList.add("done"); arm(hurried ? 1000 : ms); };
-  // weitere Ereignisse während die Karte offen ist: unter „Außerdem“ aufnehmen (der kleine Fortschritt derselben Übung steckt schon im Bestwert)
-  CEL.open = { k: "pr", el: w, add: ev => { if (ev.k === "rank") return false; if (ev.k === "prog" && ev.name === name) return true; celMoreAdd(card, card.querySelector(".pr10-ok"), more, ev); if (fin0) arm(3200); return true; },
-    hurry: () => { hurried = true; if (fin0) arm(1000); }, kill: () => { alive = false; clearTimeout(pr3Show._t); fx?.stop(); w.remove(); CEL.open = null; } };
-  celTapClose(w, close);
-  const ctr = () => { const r = w.querySelector(".pr10-rw").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const setP = v => { const arc = w.querySelector(".pr10-arc"), dot = w.querySelector(".pr10-dot"), pc = w.querySelector(".pr10-pc"); if (!arc) return;
-    arc.setAttribute("stroke-dashoffset", (C * (1 - v / 100)).toFixed(2)); const an = (v / 100 * 360 - 90) * Math.PI / 180; dot.setAttribute("cx", (50 + Math.cos(an) * 46).toFixed(2)); dot.setAttribute("cy", (50 + Math.sin(an) * 46).toFixed(2));
-    dot.style.opacity = v > 1 ? 1 : 0; if (pc) pc.textContent = maxed ? "MAX" : Math.floor(v) + " %"; };
-  setP(p0);
-  if (sndOn() && d) { const up1 = up ? 100 : pEnd; prWarm([prChargeSpec(up ? 1 : .9, p0 / 100, up1 / 100, Math.max(0, t0)), ...(up ? [["f" + Math.min(10, B.t), B.t >= 10 ? 4.8 : 3.3, S => gFull(S, Math.min(10, B.t))]] : [["c0", 2.8, S => gChime(S, false), .6]])]); }
-  const run = (a0, a1, dur) => new Promise(res => { const t1 = performance.now(); const st = now => { if (!alive) return res(); const q = Math.min(1, (now - t1) / dur), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; setP(a0 + (a1 - a0) * e); q < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
-  const count = () => new Promise(res => { const el = w.querySelector(".pr10-num"); if (!nm) return setTimeout(res, 300);
-    const to = num(nm[1]), from = pm ? Math.min(num(pm[1]), to) : to * .7, dec = (nm[1].split(/[.,]/)[1] || "").length, dur = 900, t1 = performance.now(); let last = -1;
-    const step = now => { if (!alive) return res(); const p = Math.min(1, (now - t1) / dur), e = 1 - Math.pow(1 - p, 3), s = (from + (to - from) * e).toFixed(dec).replace(".", ",");
-      if (s !== el.textContent) { el.textContent = s; const q = Math.floor(p * 12); if (q !== last && sndOn()) { last = q; prClick(); } }
-      if (p < 1) requestAnimationFrame(step); else { el.textContent = nm[1]; card.classList.add("hit"); res(); } };
-    setTimeout(() => requestAnimationFrame(step), 380); });
-  // neue Stufe: Zeichen, Farben und Texte wechseln
-  const applyUp = () => { const nc = colOf(B.t); w.querySelector(".pr10-sym").innerHTML = symOf(B.t);
-    card.style.setProperty("--rc", nc); card.style.setProperty("--tc", nc); card.classList.toggle("god", B.t >= 10); card.classList.toggle("rk3god", B.t >= 10); w.style.setProperty("--rc", nc); w.classList.toggle("god", B.t >= 10);
-    w.querySelector(".pr10-arc").setAttribute("stroke", B.t >= 10 ? "url(#pr10cos)" : nc); w.querySelector(".pr10-dot").setAttribute("stroke", nc);
-    const rn = w.querySelector(".pr10-rn"); rn.innerHTML = rkDot(B.t) + exrName(B.t); rn.classList.toggle("god-text", B.t >= 10); w.querySelector(".pr10-rs").innerHTML = restOf(B.t, B);
-    w.querySelector(".pr10-k").textContent = place ? "Eingestuft" : B.t - Math.max(0, A.t) > 1 ? `${B.t - Math.max(0, A.t)} Stufen aufgestiegen` : "Neue Stufe";
-    maxed = B.nx == null; return nc; };
-  (async () => {
-    // „Bewegung reduzieren“: gleich das Endbild, ohne Zählen, Laden und Licht
-    if (RM) { const el = w.querySelector(".pr10-num"); if (el && nm) el.textContent = nm[1]; if (up) { applyUp(); card.classList.add("lvl"); } setP(d ? pEnd : 0); if (sndOn()) { if (up) prFull(B.t); else prChime(false); } return fin(up ? 5200 : 4200); }
-    await count(); if (!alive) return;
-    { const [x, y] = ctr(); fx?.burst(x, y, up ? .45 : .6); fx?.sweep(y, up ? .4 : .55); }
-    if (!d) { if (sndOn()) prChime(false); const [x, y] = ctr(); fx?.embers(x, y, 1800, 7); return fin(3800); }
-    await sleep(150); if (!alive) return;
-    const to1 = up ? 100 : pEnd, dur = up ? 1000 : 900;
-    if (to1 > p0) { if (sndOn()) prCharge(dur / 1000, p0 / 100, to1 / 100, Math.max(0, t0)); card.classList.add("chg"); { const [x, y] = ctr(); fx?.charge(x, y, dur, up ? .85 : .4); } await run(p0, to1, dur); card.classList.remove("chg"); }
-    if (!alive) return;
-    if (!up) { if (sndOn()) prChime(false); const [x, y] = ctr(); fx?.embers(x, y, 2000, 8); return fin(4200); }
-    // neue Stufe: Ring leuchtet voll auf, altes Zeichen geht, neues Zeichen schlägt mit Lichtsäule, Blitz und Druckwelle ein, Farbe wechselt
-    card.classList.add("full"); await sleep(260); if (!alive) return;
-    w.querySelector(".pr10-sym").firstElementChild?.classList.add("pr10-out"); await sleep(230); if (!alive) return;
-    const nc = applyUp(); w.querySelector(".pr10-sym").firstElementChild?.classList.add("pr10-in");
-    card.classList.remove("full"); card.classList.add("lvl"); setP(0);
-    { const [x, y] = ctr(); if (fx) { fx.setCol(nc, B.t >= 10); fx.column(x, y, 1); fx.burst(x, y, B.t - Math.max(0, A.t) > 1 || B.t >= 10 ? 1.3 : 1.05); fx.sweep(y, 1); fx.embers(x, y, 3000, 12); } celFlash(w, y); }
-    if (sndOn()) prFull(B.t); if (navigator.vibrate) try { navigator.vibrate([20, 30, 70]); } catch {}
-    await sleep(500); if (!alive) return; await run(0, pEnd, 800); if (!alive) return;
-    fin(5200);
-  })();
+// ===== Klänge: echte Aufnahmen =====
+// Instrumente (Glockenspiel, Harfe, Triangel, Pauke, Große Trommel, Becken, Gong, Streicher, Hörner, Trompeten) aus der
+// „VSCO 2 Community Edition“ von Versilian Studios – https://github.com/sgossner/VSCO-2-CE – Lizenz CC0 1.0 (frei, ohne Namensnennung).
+// Geschnitten, gestimmt und gemischt für diese App. Liste der Aufnahmen: snd/LIZENZ.txt
+// Abgespielt über Web Audio mit audioSession „ambient“ (siehe audio()): Musik aus anderen Apps läuft weiter.
+const SND = { files: { fortschritt: "snd/fortschritt.mp3", bestwert: "snd/bestwert.mp3", stufe: "snd/stufe.mp3", god: "snd/god.mp3" }, hit: { fortschritt: .025, bestwert: .125, stufe: .025, god: .645 }, buf: {}, live: [] };   // hit: Sekunden bis zum Schlag im Klang
+// Vorladen: Dateien holen und fertig entpacken, dafür ist noch kein Tippen nötig
+function sndLoad() { const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return;
+  for (const [k, u] of Object.entries(SND.files)) if (!SND.buf[k]) SND.buf[k] = fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(u))).then(b => new Promise((ok, no) => { const p = new OC(2, 1, 44100).decodeAudioData(b, ok, no); p?.catch?.(() => {}); })).then(b => { SND.buf[k].b = b; return b; }).catch(() => { delete SND.buf[k]; }); }
+setTimeout(() => (window.requestIdleCallback || setTimeout)(sndLoad, { timeout: 4000 }), 2500);
+// Spielt einen Klang so, dass sein Schlag in „inMs“ Millisekunden zu hören ist
+function snd(k, inMs = 0, vol = 1) { if (!sndOn()) return; const a = audio(); if (!a) return; sndLoad(); const due = performance.now() + inMs; let off = false;
+  const go = b => { if (!b || off) return; try { const late = (due - performance.now()) / 1000 - SND.hit[k] - Math.min(.3, a.outputLatency || a.baseLatency || 0), s = a.createBufferSource(), g = a.createGain(); if (late < -.6) return; s.buffer = b; g.gain.value = vol; s.connect(g).connect(a.destination);
+      s.start(a.currentTime + Math.max(0, late), Math.max(0, -late)); const h = { s, g, a }; SND.live.push(h); s.onended = () => { SND.live = SND.live.filter(x => x !== h); }; } catch {} };
+  const p = SND.buf[k]; if (!p) return; p.b ? go(p.b) : p.then(go); SND.live.push({ cancel: () => { off = true; } }); if (SND.live.length > 12) SND.live.splice(0, SND.live.length - 12); }
+// Weiches Ende, wenn die Karte weggetippt wird
+function sndStop() { SND.live.splice(0).forEach(h => { if (h.cancel) return h.cancel(); try { const t = h.a.currentTime; h.g.gain.setTargetAtTime(0, t, .06); h.s.stop(t + .35); } catch {} }); }
+
+// ===== Neuer Bestwert / neuer Erfolg =====
+// Ablauf (rund 3 Sekunden): Karte gleitet hoch → Wert klappt wie auf einer Anzeigetafel hoch, der Balken füllt sich → Lichtblitz und Funken aus der Zahl
+// → bei neuer Stufe stanzt sich das Rang-Zeichen mit Druckwelle ein und die Karte nimmt die neue Rangfarbe an. Antippen überspringt.
+const BW_NUM = /^([^\d]*)(\d[\d.,:]*\d|\d)(.*)$/;
+// Zahl als Ziffern: „77,5“ → { d: "775", dec: 1 }, „5:12“ → { d: "512", col: true }
+function bwDigits(s, dec) { if (/:/.test(s)) return { d: s.replace(/\D/g, ""), col: true }; const c = s.replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", "."), v = parseFloat(c), n = dec ?? (c.split(".")[1] || "").length; return { d: String(Math.round((isNaN(v) ? 0 : v) * 10 ** n)).padStart(n + 1, "0"), dec: n }; }
+// Anzeigetafel: je Ziffer ein Kästchen mit einem Streifen, der von der alten zur neuen Ziffer klappt
+function bwBoard(to, from) {
+  const T = bwDigits(to), F = from ? bwDigits(from, T.dec) : null, len = T.d.length, a = F && !!F.col === !!T.col ? F.d.padStart(len, "0").slice(-len) : "0".repeat(len), up = +T.d >= +a, first = [...T.d].findIndex((c, i) => c !== a[i]); let di = 0, lead = true; const cols = [];
+  const html = [...to].map((ch, ci) => { if (!/\d/.test(ch)) return `<span class="bw-sep">${ch}</span>`; const i = di++, m = to[ci - 1] === ":" && T.col ? 6 : 10, x = +a[i], y = +T.d[i], st = i < (T.dec != null ? len - T.dec - 1 : len - 1); if (x) lead = false;
+    let n = (((up ? y - x : x - y) % m) + m) % m; if (first < 0 ? i === len - 1 : i > first) n += m; const seq = []; for (let k = 0; k <= n; k++) { const v = (((x + (up ? k : -k)) % m) + m) % m; seq.push(k === 0 && lead && st ? "" : v); } seq[n] = y; cols.push(n);
+    return `<span class="bw-d"><span>${seq.map(v => `<i>${v}</i>`).join("")}</span><em></em></span>`; }).join("");
+  return { html, cols }; }
+const bwSym = (t, col) => t >= 0 ? `<span class="bw-gl" style="--k:${col}">${rkGl(t)}</span>` : `<span class="bw-gl" style="--k:#6a6a74"><b>?</b></span>`;
+const BW_CUP = `<svg class="bw-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg>`;
+function bwShow(o) {
+  celKill(); sndStop(); const RM = celRM(), up = !!o.up, god1 = o.t1 >= 10, god0 = o.t0 >= 10, more = (o.more || []).slice(), w = document.createElement("div"); w.id = "bw"; w.setAttribute("role", "status"); w.style.setProperty("--c", o.c0); w.classList.toggle("g", god0);
+  const m = o.val != null ? String(o.val).match(BW_NUM) : null, pm = String(o.prev || "").match(BW_NUM), brd = m ? bwBoard(m[2], pm && pm[1].trim() === m[1].trim() ? pm[2] : null) : null, hasBar = o.p1 != null, sky = `<span class="gsky on" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`, lt = (g, c, neu) => `<div class="bw-lt ${neu ? "neu" : ""} ${g ? "g" : ""}" style="--k:${c}">${g ? sky : ""}</div>`; if (god0 || god1) godSky();
+  w.innerHTML = `<div class="bw-c"><div class="bw-in"><div class="bw-bg">${lt(god0, o.c0)}${up ? lt(god1, o.c1, true) + `<i class="bw-fill" style="--k:${o.c1}"></i>` : ""}</div>
+    <div class="bw-b"><div class="bw-h"><div class="bw-sy">${up ? `<i class="bw-rg" style="--k:${o.c1}"></i><i class="bw-rg" style="--k:#fff"></i>` : ""}<span class="bw-s0">${o.sym0}</span>${up ? `<span class="bw-s1" style="opacity:0">${o.sym1}</span>` : ""}</div>
+        <div style="min-width:0"><div class="bw-k">${esc(o.kick)}</div><div class="bw-n">${esc(o.name)}</div></div></div>
+      <div class="bw-v">${brd ? `${m[1].trim() ? `<span class="bw-u">${esc(m[1].trim())}</span>` : ""}<span class="bw-num" aria-label="${esc(m[2])}"><i class="bw-fl" style="--k:${o.c0}"></i>${brd.html}</span>${m[3].trim() ? `<span class="bw-u">${esc(m[3].trim())}</span>` : ""}` : `<span class="bw-num bw-txt"><i class="bw-fl" style="--k:${o.c0}"></i>${esc(o.val || "")}</span>`}${o.sub ? `<span class="bw-p">${esc(o.sub)}</span>` : ""}</div>
+      ${hasBar ? `<div><div class="bw-r"><span><b class="bw-l0" style="--k:${o.c0}">${o.lab0}</b>${up ? `<b class="bw-l1" style="--k:${o.c1};opacity:0">${o.lab1}</b>` : ""}</span><em class="bw-pc">${esc(o.pc0)}</em></div><div class="bw-bar"><div class="bw-tr"><i class="bw-b0" style="--k:${o.c0}"></i>${up ? `<i class="bw-b1" style="--k:${o.c1}"></i>` : ""}</div><div class="bw-tp" style="--k:${o.c0};opacity:0"></div></div></div>` : ""}
+      ${celMore(more)}<i class="bw-end" hidden></i></div></div></div>`;
+  document.body.appendChild(w); const $q = s => w.querySelector(s), $a = s => [...w.querySelectorAll(s)], card = $q(".bw-c"), body = $q(".bw-b"), num = $q(".bw-num"), pc = $q(".bw-pc"), tm = []; let alive = true, endAt = 0, done = false, hurried = false, endT = 0;
+  const at = (ms, f) => tm.push(setTimeout(() => { if (alive) f(); }, ms)), an = (el, kf, op) => { if (!el) return null; try { return el.animate(kf, { fill: "both", ...op }); } catch { return null; } };
+  const OUT = 240, kill = () => { alive = false; tm.forEach(clearTimeout); clearTimeout(endT); }, close = skip => { if (!alive) return; kill(); if (skip) sndStop(); card.style.pointerEvents = "none"; an(card, RM ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: "none", opacity: 1 }, { transform: "translate3d(0, 60%, 0)", opacity: 0 }], { duration: OUT, easing: "cubic-bezier(.5, 0, .9, .5)" }); setTimeout(() => w.remove(), OUT + 20); celDone(); };
+  const arm = ms => { clearTimeout(endT); endAt = performance.now() + ms; endT = setTimeout(() => close(false), ms); };
+  // Weitere Ereignisse, solange die Karte offen ist: unter „Außerdem“ aufnehmen. Ein Rangaufstieg wartet, bis die Karte weg ist.
+  CEL.open = { k: o.k, el: w, add: ev => { if (ev.k === "rank") return false; if (o.k === "pr" && ev.k === "prog" && ev.name === o.name) return true; celMoreAdd(body, $q(".bw-end"), more, ev); if (endAt - performance.now() < 1400) arm(1400); return true; }, hurry: () => { hurried = true; if (done) arm(500); }, kill: () => { kill(); w.remove(); sndStop(); CEL.open = null; } };
+  setTimeout(() => { if (w.isConnected) card.addEventListener("click", e => { e.stopPropagation(); close(true); }); }, 250);
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+  // Endzustand der neuen Stufe (Farben, Zeichen, Texte)
+  const toNew = () => { w.style.setProperty("--c", o.c1); w.classList.toggle("g", god1); $q(".bw-k").textContent = o.kickUp || o.kick; pc && (pc.textContent = o.pc1); };
+  const B0 = $q(".bw-b0"), B1 = $q(".bw-b1"), TP = $q(".bw-tp"), X = p => `translateX(${(p - 100).toFixed(2)}%)`, bar = (el, a, b, dur, ease, delay = 0) => { if (!el) return; an(el, [{ transform: X(a) }, { transform: X(b) }], { duration: dur, easing: ease, delay }); an(TP, [{ transform: `translateX(${a}%)` }, { transform: `translateX(${b}%)` }], { duration: dur, easing: ease, delay }); an(TP, [{ opacity: 0 }, { opacity: 1 }], { duration: 140, delay }); };
+  if (RM) { an(card, [{ transform: "none", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 }); $a(".bw-d > span").forEach((s, i) => { s.style.transform = `translateY(${-(brd.cols[i] * 1.24).toFixed(3)}em)`; }); if (up) { toNew(); $q(".bw-lt.neu").style.opacity = 1; $q(".bw-s0").style.opacity = 0; $q(".bw-s1").style.opacity = 1; $q(".bw-l0").style.opacity = 0; $q(".bw-l1").style.opacity = 1; if (B1) B1.style.transform = X(o.p1); } else { if (B0) B0.style.transform = X(o.p1); if (pc) pc.textContent = o.pc1; }
+    snd(up ? (god1 ? "god" : "stufe") : "bestwert", 120); done = true; arm(more.length ? 3400 : 2900); return w; }
+  // Zeitplan (ms)
+  const CNT = 240, DUR = 760, HIT = CNT + DUR, ST = HIT + 150, END = (up ? ST + 1650 : HIT + 1750) + (more.length ? 500 : 0);
+  an(card, [{ transform: "translate3d(0, 110%, 0)", opacity: 0 }, { opacity: 1, offset: .35 }, { transform: "translate3d(0, -1.5%, 0)", opacity: 1, offset: .78 }, { transform: "none", opacity: 1 }], { duration: 400, easing: "cubic-bezier(.16, .9, .3, 1)" });
+  // Anzeigetafel: jede Ziffer klappt weiter und wird zum Ende hin langsamer
+  $a(".bw-d").forEach((d, i, all) => { const n = brd.cols[i]; if (!n) return; const dur = DUR * (.74 + .26 * (i + 1) / all.length), T = k => 1 - Math.pow(1 - k / n, 1 / 1.9), kf = [], fl = [];
+    for (let k = 0; k <= n; k++) { const t = k === n ? 1 : T(k), nx = k < n - 1 ? T(k + 1) : 1; kf.push({ transform: `translateY(${(-k * 1.24).toFixed(3)}em)`, offset: +t.toFixed(4), easing: "steps(1, end)" }); if (k < n) fl.push({ transform: "scaleY(1)", offset: +t.toFixed(4), easing: "cubic-bezier(.5, 0, .9, .6)" }, { transform: "scaleY(0)", offset: +Math.max(t, nx - .001).toFixed(4), easing: "steps(1, end)" }); } fl.push({ transform: "scaleY(0)", offset: 1 });
+    an(d.firstElementChild, kf, { duration: dur, delay: CNT }); an(d.querySelector("em"), fl, { duration: dur, delay: CNT, fill: "none" }); });
+  if (hasBar) { bar(B0, o.p0, up ? 100 : o.p1, DUR, "cubic-bezier(.35, 0, .25, 1)", CNT); const from = o.p0, to = up ? 100 : o.p1; if (/%/.test(o.pc0)) [.25, .5, .75].forEach(q => at(CNT + DUR * q, () => { pc.textContent = Math.floor(from + (to - from) * q) + " %"; })); }
+  // Klang: alles auf einmal geplant, damit es genau zum Bild passt
+  if (!(up && god1)) snd("fortschritt", CNT, .8); if (up) snd(god1 ? "god" : "stufe", ST); else snd("bestwert", HIT);
+  at(HIT, () => { if (hasBar && up && /%/.test(o.pc0)) pc.textContent = "100 %"; if (hasBar && !up) { pc.textContent = o.pc1; an(TP, [{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 150 }); }
+    // Lichtblitz und Funken aus der Zahl
+    const W = num.offsetWidth, H = num.offsetHeight, f = $q(".bw-fl"), c = o.t0 < 0 && up ? o.c1 : o.c0; f.style.setProperty("--k", c); f.style.left = W / 2 + "px"; an(f, [{ transform: "scale(.25)", opacity: 0 }, { transform: "scale(.8)", opacity: .95, offset: .22 }, { transform: "scale(1.5)", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.2, .7, .3, 1)", fill: "both" });
+    an(num, [{ transform: "none" }, { transform: "scale(1.07)", offset: .3 }, { transform: "none" }], { duration: 360, easing: "ease-out" });
+    const n = god0 || god1 ? 26 : 20, cs = god0 || god1 ? ["#9FE9FF", "#7A8CFF", "#FF6FD8", "#C9B5FF"] : [c]; for (let i = 0; i < n; i++) { const s = document.createElement("i"); s.className = "bw-sp"; s.style.setProperty("--k", cs[i % cs.length]); const x = W * ((i + .5) / n), y = H * (.3 + .4 * ((i * 7) % 5) / 4), a = -Math.PI * (.08 + .84 * (1 - (i + .5) / n)) + (i % 3 - 1) * .22, r = 60 + (i * 37) % 70, dx = Math.cos(a) * r, dy = Math.sin(a) * r, z = .5 + (i * 13 % 7) / 9; num.appendChild(s);
+      an(s, [{ transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${z})`, opacity: 1 }, { transform: `translate3d(${(x + dx).toFixed(1)}px, ${(y + dy).toFixed(1)}px, 0) scale(${(z * .8).toFixed(2)})`, opacity: .95, offset: .55, easing: "ease-in" }, { transform: `translate3d(${(x + dx * 1.15).toFixed(1)}px, ${(y + dy * .8 + 24).toFixed(1)}px, 0) scale(0)`, opacity: 0 }], { duration: 620 + (i * 53) % 260, easing: "cubic-bezier(.1, .7, .3, 1)" }); }
+    if (!up) buzz(20); });
+  if (up) {
+    at(ST - 190, () => { an($q(".bw-s0"), [{ transform: "none", opacity: 1 }, { transform: "scale(.6)", opacity: 0 }], { duration: 170, easing: "ease-in" }); an($q(".bw-s1"), [{ transform: "scale(3) rotate(-10deg)", opacity: 0 }, { transform: "scale(1.9) rotate(-5deg)", opacity: 1, offset: .55 }, { transform: "none", opacity: 1 }], { duration: 190, easing: "cubic-bezier(.6, 0, 1, .7)" }); });
+    // Einschlag: Druckwelle, Karte federt, neue Rangfarbe läuft vom Zeichen aus über die Karte
+    at(ST, () => { toNew(); buzz(god1 ? [40, 50, 40, 60, 90] : [35, 35, 55]);
+      an($q(".bw-s1"), [{ transform: "scale(.86)" }, { transform: "scale(1.08)", offset: .45 }, { transform: "none" }], { duration: 300, easing: "ease-out" }); an($q(".bw-in"), [{ transform: "none" }, { transform: "translate3d(0, 6px, 0) scale(.988)", offset: .22 }, { transform: "translate3d(0, -2px, 0)", offset: .6 }, { transform: "none" }], { duration: 340, easing: "ease-out" });
+      $a(".bw-rg").forEach((r, i) => an(r, [{ transform: "scale(.7)", opacity: i ? .8 : 1 }, { transform: `scale(${i ? 3.2 : 5.2})`, opacity: 0 }], { duration: i ? 520 : 760, delay: i * 60, easing: "cubic-bezier(.12, .7, .3, 1)" }));
+      an($q(".bw-fill"), [{ transform: "scale(.05)", opacity: .95 }, { transform: "scale(.75)", opacity: .6, offset: .5 }, { transform: "scale(1.1)", opacity: 0 }], { duration: 620, easing: "cubic-bezier(.2, .6, .3, 1)" }); an($q(".bw-lt.neu"), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 60 });
+      an($q(".bw-l0"), [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }); an($q(".bw-l1"), [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 60, easing: "ease-out" });
+      if (hasBar) { an(B0, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }); TP.style.setProperty("--k", o.c1); bar(B1, 0, o.p1, 560, "cubic-bezier(.2, .7, .2, 1)", 160); an(TP, [{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 900, fill: "forwards" }); } });
+  }
+  at(up ? ST + 700 : HIT + 500, () => { done = true; if (hurried) arm(500); }); arm(END); return w;
 }
-// ===== Klang-Set für Bestwerte: Glocken mit echten Obertönen, Hall-Raum, Bass-Schlag (alles Web Audio, Musik anderer Apps läuft weiter) =====
-let SFX = null;
-function sfx(ctx) { const a = ctx || audio(); if (!a) return null; if (!ctx && SFX && SFX.a === a) return SFX;
-  const out = a.createGain(), comp = a.createDynamicsCompressor(); out.gain.value = .9; comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
-  out.connect(comp).connect(a.destination);
-  const sr = a.sampleRate, len = Math.ceil(sr * 2.6), ir = a.createBuffer(2, len, sr);
-  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { const x = i / sr, n = Math.random() * 2 - 1; lp += (n - lp) * (.35 - .25 * Math.min(1, x / 2)); d[i] = lp * Math.pow(1 - i / len, 2.2) * (x < .012 ? x / .012 : 1); } }
-  const rev = a.createConvolver(), wet = a.createGain(); rev.buffer = ir; wet.gain.value = .55; rev.connect(wet).connect(out);
-  const S = { a, out, rev }; if (!ctx) SFX = S; return S; }
-function sfxBus(S, pan = 0, send = .35) { const a = S.a, g = a.createGain(), p = a.createStereoPanner ? a.createStereoPanner() : null, s = a.createGain(); s.gain.value = send;
-  if (p) { p.pan.value = pan; g.connect(p).connect(S.out); } else g.connect(S.out); g.connect(s).connect(S.rev); return g; }
-function sfxBell(S, t, f, o = {}) { const a = S.a, dur = o.dur || 1.6, vol = o.g ?? .12, bus = sfxBus(S, o.pan || 0, o.send ?? .4);
-  const P = o.glass ? [[1, 1, 1], [2.32, .45, .5], [4.25, .25, .3], [6.63, .12, .2]] : [[1, 1, 1], [2.005, .42, .62], [3.01, .2, .42], [4.16, .12, .3], [5.43, .07, .2], [.5, .18, 1.2]];
-  for (const [r, amp, dk] of P) { if (f * r > 16000) continue; const osc = a.createOscillator(), g = a.createGain(); osc.type = "sine"; osc.frequency.value = f * r * (1 + (Math.random() - .5) * .002);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * amp, t + (o.att || .004)); g.gain.exponentialRampToValueAtTime(.0001, t + dur * dk);
-    osc.connect(g).connect(bus); osc.start(t); osc.stop(t + dur * dk + .05); PR_SRC.push(osc); } }
-function sfxNoise(S, t, len, o = {}) { const a = S.a, n = Math.ceil(a.sampleRate * len), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), bus = sfxBus(S, o.pan || 0, o.send ?? .3);
-  s.buffer = b; f.type = o.type || "lowpass"; f.frequency.setValueAtTime(o.f0 || 800, t); if (o.f1) f.frequency.exponentialRampToValueAtTime(o.f1, t + len); f.Q.value = o.q || .7;
-  const v = o.g ?? .2, at = o.att ?? .003; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-  s.connect(f).connect(g).connect(bus); s.start(t); PR_SRC.push(s); }
-function sfxSub(S, t, f0 = 110, f1 = 42, len = .45, v = .5) { const a = S.a, o = a.createOscillator(), g = a.createGain(); o.type = "sine";
-  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len * .8); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-  o.connect(g).connect(S.out); o.start(t); o.stop(t + len + .05); PR_SRC.push(o); }
-// Zerreißen: Kristall-Splittern (viele kleine Glas-Pings), Aufprall und Bass
-function gBreak(S, tier) { const t = S.a.currentTime + .02;
-  sfxSub(S, t, 120, 38, .5, .55); sfxNoise(S, t, .32, { type: "highpass", f0: 1800, g: .16, send: .45 }); sfxNoise(S, t, .14, { f0: 900, f1: 200, g: .22, send: .2 });
-  for (let i = 0; i < 26; i++) { const dt = Math.pow(Math.random(), 1.8) * .34; sfxBell(S, t + .01 + dt, 2200 + Math.random() * 4800, { glass: 1, dur: .12 + Math.random() * .3, g: .028 + Math.random() * .03, pan: (Math.random() - .5) * 1.6, send: .55 }); } }
-// Neue Stufe: weicher Luftzug, warmer Schlag, Glocken-Akkord (perlend), Klangteppich; GOD: Sphären-Chor mit Funkel-Kaskade
-function gFull(S, tier) { const a = S.a, t = a.currentTime + .02, T = Math.max(0, Math.min(10, tier)), R = 293.66 * Math.pow(2, [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 12][T] / 12);
-  sfxNoise(S, t, .7, { type: "bandpass", f0: 5000, f1: 900, q: .9, g: .07, att: .012, send: .6 });
-  sfxSub(S, t, 82, 46, .55, .32);
-  [0, 7, 12, 16, 19, 24].forEach((s, i) => sfxBell(S, t + .02 + i * .075, R * Math.pow(2, s / 12), { dur: 2.6 - i * .2, g: .075 - i * .009, att: .006, pan: [0, -.3, .3, -.45, .45, 0][i], send: .55 }));
-  const bus = sfxBus(S, 0, .7), lp = a.createBiquadFilter(), g = a.createGain(); lp.type = "lowpass"; lp.frequency.setValueAtTime(400, t); lp.frequency.linearRampToValueAtTime(1400, t + .6); lp.frequency.exponentialRampToValueAtTime(350, t + 2.6);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t + .3); g.gain.exponentialRampToValueAtTime(.0001, t + 2.8); lp.connect(g).connect(bus);
-  [[R / 2, -7], [R / 2, 7], [R * .75, -3], [R * 1.25, 4]].forEach(([f, c]) => { const o = a.createOscillator(); o.type = "sine"; o.frequency.value = f; o.detune.value = c; o.connect(lp); o.start(t); o.stop(t + 2.9); PR_SRC.push(o); });
-  if (T < 10) return;
-  // GOD: Chor-artige Fläche (viele leicht verstimmte Töne, langsam auf), aufsteigende Funkel-Kaskade, tiefer Hall-Schlag
-  const cb = sfxBus(S, 0, .9), cl = a.createBiquadFilter(), cg = a.createGain(); cl.type = "lowpass"; cl.frequency.value = 2200; cg.gain.setValueAtTime(0, t); cg.gain.linearRampToValueAtTime(.05, t + .9); cg.gain.exponentialRampToValueAtTime(.0001, t + 4.2); cl.connect(cg).connect(cb);
-  [0, 4, 7, 11, 14].forEach(s => [-9, 0, 9].forEach(c => { const o = a.createOscillator(); o.type = "triangle"; o.frequency.value = R * Math.pow(2, s / 12); o.detune.value = c; const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 4.5 + Math.random(); lg.gain.value = 6; lfo.connect(lg).connect(o.detune); o.connect(cl); o.start(t); o.stop(t + 4.3); lfo.start(t); lfo.stop(t + 4.3); PR_SRC.push(o, lfo); }));
-  for (let i = 0; i < 14; i++) sfxBell(S, t + .25 + i * .06, R * 2 * Math.pow(2, [0, 4, 7, 11, 12, 16, 19, 23, 24, 28, 31, 35, 36, 40][i] / 12), { glass: 1, dur: 1.1, g: .022, pan: Math.sin(i * 1.3) * .8, send: .8 });
-  sfxSub(S, t + .02, 60, 30, 1.2, .3); }
-// Bestwert ohne Aufstieg: zwei weiche Glocken
-function gChime(S, big) { const t = S.a.currentTime + .03;
-  sfxBell(S, t, 659.25, { dur: 1.8, g: .085, pan: -.2 }); sfxBell(S, t + .11, 987.77, { dur: 2.2, g: .075, pan: .2 }); if (big) sfxBell(S, t + .22, 1318.5, { dur: 2.4, g: .06 }); }
-// Klänge vorab sauber berechnen (44,1 kHz, offline) und dann als fertige Aufnahme abspielen → kein Knacken/Verzerren am Handy
-const PR_BUF = new Map();
-function prRender(key, len, build, target = .8) { if (PR_BUF.has(key)) return PR_BUF.get(key); if (PR_BUF.size > 24) PR_BUF.delete(PR_BUF.keys().next().value);
-  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return Promise.resolve(null);
-  const p = (async () => { const o = new OC(2, Math.ceil(44100 * len), 44100), S = sfx(o); build(S); const b = await o.startRendering();
-    let mx = 0; for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i += 3) mx = Math.max(mx, Math.abs(d[i])); }
-    if (mx > .001) for (let c = 0; c < 2; c++) { const d = b.getChannelData(c), g = target / mx; for (let i = 0; i < d.length; i++) d[i] *= g; }
-    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c), n = Math.min(d.length, 2205); for (let i = 0; i < n; i++) d[d.length - 1 - i] *= i / n; } return b; })().catch(() => (PR_BUF.delete(key), null));
-  PR_BUF.set(key, p); return p; }
-function prPlay(key, len, build, target) { const a = audio(); if (!a) return; const t0 = performance.now(), vol = 1;
-  prRender(key, len, build, target).then(b => { if (!b || performance.now() - t0 > 600) return; try { const s = a.createBufferSource(), g = a.createGain(); g.gain.value = vol; s.buffer = b; s.connect(g).connect(a.destination); s.start(); PR_SRC.push(s); } catch {} }); }
-function prFull(tier) { const T = Math.max(0, Math.min(10, tier)); prPlay("f" + T, T >= 10 ? 4.8 : 3.3, S => gFull(S, T)); }
-function prBreak(tier) { prPlay("b", 1.6, S => gBreak(S, tier)); }
-function prChime(big) { prPlay("c" + (big ? 1 : 0), 2.8, S => gChime(S, big), .6); }
-function prChargeSpec(dur, p0, p1, tier) { const q = x => Math.round(x * 20) / 20; return ["g:" + [q(dur), q(p0), q(p1), Math.max(0, tier)].join(":"), dur + .9, S => gCharge(S, q(dur), q(p0), q(p1), tier), .5]; }
-function prCharge(dur, p0, p1, tier) { prPlay(...prChargeSpec(dur, p0, p1, tier)); }
-function prWarm(list) { const run = () => list.forEach(([k, len, b, tg]) => prRender(k, len, b, tg)); (window.requestIdleCallback || setTimeout)(run, { timeout: 300 }); }
-// Klick einer Fallblatt-Anzeige
-function prClick() { const a = audio(); if (!a) return; const t = a.currentTime + .005, len = a.sampleRate * .025 | 0, b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-  s.buffer = b; f.type = "bandpass"; f.frequency.value = 2400 + Math.random() * 900; f.Q.value = 1.2; g.gain.value = .22; s.connect(f).connect(g).connect(a.destination); s.start(t); }
-// Lade-Ton: weiches „Ziiip“, das mit dem Balken ansteigt (Web Audio – Musik aus anderen Apps läuft weiter)
-let PR_SRC = [];
-function prStop() { PR_SRC.forEach(s => { try { s.stop(); } catch {} }); PR_SRC = []; }
-function gCharge(S, dur, p0, p1, tier) { const a = S.a, t = a.currentTime + .01, base = 220 * Math.pow(2, Math.max(0, tier) / 24), f0 = base * Math.pow(2, p0 * 1.2), f1 = base * Math.pow(2, p1 * 1.2);
-  // weicher, aufsteigender Ton (zwei reine Töne im Quintabstand) + feines Luftrauschen, mit Raumhall
-  const bus = sfxBus(S, 0, .35), lp = a.createBiquadFilter(), g = a.createGain(); lp.type = "lowpass"; lp.Q.value = 2; lp.frequency.setValueAtTime(f0 * 3, t); lp.frequency.exponentialRampToValueAtTime(f1 * 5, t + dur);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .08); g.gain.setValueAtTime(.07, t + dur - .1); g.gain.exponentialRampToValueAtTime(.0001, t + dur + .25); lp.connect(g).connect(bus);
-  [[1, "sine", 0], [1.5, "sine", 4], [2, "triangle", -5]].forEach(([r, ty, dt]) => { const o = a.createOscillator(); o.type = ty; o.detune.value = dt; o.frequency.setValueAtTime(f0 * r, t); o.frequency.exponentialRampToValueAtTime(f1 * r, t + dur);
-    const og = a.createGain(); og.gain.value = r === 1 ? 1 : r === 1.5 ? .45 : .2; o.connect(og).connect(lp); o.start(t); o.stop(t + dur + .3); PR_SRC.push(o); });
-  sfxNoise(S, t, dur + .15, { type: "bandpass", f0: f0 * 4, f1: f1 * 9, q: 4, g: .05, att: dur * .8, send: .4 }); }
-// Balken voll: dumpfer Schlag + heller Glanz-Ton, je Stufe etwas höher
-// Stufen-Ton: kurzer Klick, der mit jeder Stufe etwas höher klingt
-function prTick(tt, soft) { const a = audio(); if (!a) return; const t = a.currentTime + .01, f = 392 * Math.pow(2, Math.max(0, tt) / 12 * 2), o = a.createOscillator(), g = a.createGain(), o2 = a.createOscillator(), g2 = a.createGain();
-  o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(soft ? .09 : .14, t + .006); g.gain.exponentialRampToValueAtTime(.0002, t + (soft ? .22 : .45)); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .5);
-  o2.type = "sine"; o2.frequency.value = f * 2; g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.04, t + .004); g2.gain.exponentialRampToValueAtTime(.0002, t + .3); o2.connect(g2).connect(a.destination); o2.start(t); o2.stop(t + .35); }
+// Neuer Bestwert einer Übung (rk: Übungsrang vorher/nachher)
+function pr3Show(name, mode, txt, prevTxt, label, rk, more = []) {
+  const place = !!rk?.place, d = rk?.d, A = d ? (place ? { t: -1, pct: 0 } : exrInfo(d, rk.v0)) : null, B = d ? exrInfo(d, rk.v1) : null, up = !!d && B.t > A.t, steps = d ? B.t - Math.max(0, A.t) : 0;
+  const c0 = d ? celCol(A.t) : celCol(celMyTier()), lab = t => t >= 0 ? rkDot(t) + exrName(t) : "Ohne Rang", pct = i => i.nx == null && i.t >= 10 ? "MAX" : Math.floor(i.pct) + " %";
+  return bwShow({ k: "pr", name, more, val: txt, prev: prevTxt, sub: prevTxt ? `vorher ${prevTxt}` : "", up, t0: d ? A.t : -1, t1: d ? B.t : -1, c0, c1: d ? celCol(B.t) : c0, sym0: d ? bwSym(A.t, c0) : `<span class="bw-gl" style="--k:${c0}">${BW_CUP}</span>`, sym1: d ? bwSym(B.t, celCol(B.t)) : "",
+    kick: place ? "Erste Einheit" : label === "TEMPO" ? "Neues bestes Tempo" : label === "STRECKE" ? "Neue Bestweite" : "Neuer Bestwert", kickUp: place ? "Eingestuft" : steps > 1 ? `${steps} Stufen aufgestiegen` : "Neue Stufe",
+    ...(d ? { lab0: lab(A.t), lab1: lab(B.t), p0: A.pct, p1: B.nx == null ? 100 : B.pct, pc0: pct(A), pc1: pct(B) } : {}) }); }
+// Neuer Erfolg: das Abzeichen stanzt sich in der neuen Stufe ein
+function celAch(top, rest) {
+  const c = top.c || {}, t1 = Math.min(10, Math.max(0, top.ti ?? 0)), n = c.goals?.length || 11, lv = Math.max(1, Math.min(n, c.lvl || t1 + 1)), t0 = lv < 2 ? -1 : Math.min(10, c.fmt ? c.goals[lv - 2] : lv - 2), dec = c.dec ? 1 : 0, u = String(c.u || "").trim(), num = c.fmt ? null : c.v ?? c.goals?.[lv - 1];
+  const lab = (t, l) => t >= 0 ? `${rkDot(t)}${c.fmt ? RANKS[t].n : TIER[t]}` : "Noch keine Stufe";
+  return bwShow({ k: "ach", name: c.n || "", more: rest, val: num != null ? `${fmtN(num, dec)} ${u}`.trim() : RANKS[t1].n, prev: num != null && c.goals?.[lv - 2] != null ? fmtN(c.goals[lv - 2], dec) : "", sub: `Stufe ${lv} von ${n}`, up: true, t0, t1, c0: celCol(t0), c1: celCol(t1), sym0: zAchBadge(c, t0, 56), sym1: zAchBadge(c, t1, 56),
+    kick: "Neuer Erfolg", kickUp: "Neuer Erfolg", lab0: lab(t0), lab1: lab(t1), p0: (lv - 1) / n * 100, p1: lv / n * 100, pc0: `${lv - 1}/${n}`, pc1: `${lv}/${n}` }); }
 // Ruhiger, warmer Hintergrundklang: nur reine Sinustöne in tiefer/mittlerer Lage, sanft an- und abschwellend,
 // mit weichem Echo statt Rausch-Hall (kein Zischen, nichts Hohes). big = Rang-Aufstieg (länger, voller).
 function softTone(len = 3, big = false) {
@@ -8157,7 +8063,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-tip3
 // Welche Seite ist gerade offen? Einmal pro Seite, kurz nachdem sie fertig aufgebaut ist
 function tipPage() { if ($("#w3")?.classList.contains("on")) return "w3"; if ($("#f3")?.classList.contains("on")) return "food"; if ($("#s3")?.classList.contains("on")) return "steps"; return S.tab; }
 setInterval(() => {
-  if (!isV2() || !S.uid || !S.daysFull || $("#tip3")?.classList.contains("on") || !$("#sheet")?.classList.contains("hidden") || $("#rankup") || $("#pr3") || $("#pr4") || $("#onb:not(.hidden)")) return;
+  if (!isV2() || !S.uid || !S.daysFull || $("#tip3")?.classList.contains("on") || !$("#sheet")?.classList.contains("hidden") || $("#rankup") || $("#pr3") || $("#bw") || $("#onb:not(.hidden)")) return;
   const p = tipPage(); if (!TIPS[p] || tipSeen()[p]) return;
   if (S._tipWait !== p) { S._tipWait = p; S._tipT = Date.now(); return; } if (Date.now() - S._tipT < 900) return;
   tipShow(p);
@@ -9407,6 +9313,16 @@ document.addEventListener("pointerdown", function u() { raUnlock(); document.rem
 function rkAscPlay(r, off = 0) { if (!r || !r.b) return null; const a = audio(); if (!a) return null;
   try { const s = a.createBufferSource(), g = a.createGain(); g.gain.value = 1; s.buffer = r.b; s.connect(g).connect(a.destination); s.start(a.currentTime + .02, Math.max(0, off)); return { stop: () => { try { s.stop(); } catch {} } }; } catch { return null; } }
 
+// Sterne des GOD-Himmels: Lage, Größe und Funkel-Takt (im Rangaufstieg und in den GOD-Kästen gleich)
+const godStar = rnd => ({ x: rnd(), y: rnd(), s: .5 + rnd() * 1.2, p: rnd() * 6.28 });
+// Für die Kästen einmal als drei Bilder vorbereitet (je Funkel-Takt eins), damit beim Scrollen nichts gezeichnet werden muss
+let GOD_SKY = false;
+function godSky() { if (GOD_SKY) return; GOD_SKY = true; let seed = 317; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, W = 360, H = 240, D = Math.min(2, Math.max(1, devicePixelRatio || 1)), st = [...Array(78)].map(() => godStar(rnd));
+  [0, 1, 2].forEach(k => { const c = document.createElement("canvas"); c.width = W * D; c.height = H * D; const g = c.getContext("2d"); g.scale(D, D); g.fillStyle = "#fff"; st.filter(q => Math.floor(q.p % Math.PI / Math.PI * 3) === k).forEach(q => g.fillRect(q.x * W, q.y * H, q.s, q.s)); document.documentElement.style.setProperty("--gs" + (k + 1), `url(${c.toDataURL()})`); }); }
+const godBox = i => `<span class="gsky" style="--sx:${-(i * 97 % 360)}px;--sy:${-(i * 61 % 240)}px" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
+// Funkeln nur in Kästen, die gerade im Bild sind
+let GOD_IO = null;
+function godWatch(root) { const l = root.querySelectorAll(".gsky"); GOD_IO?.disconnect(); if (!l.length) return; godSky(); if (!window.IntersectionObserver) return l.forEach(x => x.classList.add("on")); GOD_IO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), { rootMargin: "40px" }); l.forEach(x => GOD_IO.observe(x)); }
 function rkAsc(from, to, opt = {}) {
   $("#rkasc")?.remove(); to = Math.max(0, Math.min(10, to)); const place = from < 0, r = RANKS[to], col = RA_COL(to), oc = place ? "#9a9aa6" : RA_COL(from), god = to >= 10, SZ = Math.round(Math.max(170, Math.min(230, innerWidth * .52, innerHeight * .27)));
   let seed = 7 + to * 31; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
@@ -9459,7 +9375,7 @@ function rkAsc(from, to, opt = {}) {
   const sparks = [...Array(god ? 120 : 70)].map((_, i) => { const a = R(0, 6.283), s = R(140, 620); return { a, s, l: R(.6, 1.6), c: cols[i % cols.length], z: R(1.5, 3.5) }; });
   const rays = [...Array(god ? 28 : 18)].map(() => ({ a: R(0, 6.283), l: R(170, 460), w: R(1, 2.6) }));
   const shards = [...Array(40)].map(() => ({ a: R(0, 6.283), s: R(160, 520), l: R(.4, .9), z: R(1, 2.6) }));
-  const stars = god ? [...Array(160)].map(() => ({ x: rnd(), y: rnd(), s: R(.5, 1.7), p: R(0, 6.28) })) : [];
+  const stars = god ? [...Array(160)].map(() => godStar(rnd)) : [];
   let tapT = 0, closed = false, last = -1;
   const T_FILL0 = 150, T_FILL1 = 1750, T_BURST = 2000, T_IN0 = 2150, T_IN1 = 3550, T_IMP = 3750, T_IDLE = 5000;
   let go = false;
@@ -9545,7 +9461,7 @@ function rkAsc(from, to, opt = {}) {
   };
   W._render = render; W._tap = t => { if (!tapT) tapT = t; }; W._more = ev => celMoreAdd($q(".ra-txt"), $q(".ra-btn"), opt.more || (opt.more = []), ev);
   // „Bewegung reduzieren“: ruhiges Standbild mit neuem Zeichen und Text, kein Ablauf
-  if (!opt.capture && celRM()) { document.documentElement.classList.add("ra-on"); bg.style.opacity = 1; go = true; tapT = T_IDLE; const still = () => render(T_IDLE + 1600); still(); addEventListener("resize", still); if (!opt.mute && sndOn()) prFull(to);
+  if (!opt.capture && celRM()) { document.documentElement.classList.add("ra-on"); bg.style.opacity = 1; go = true; tapT = T_IDLE; const still = () => render(T_IDLE + 1600); still(); addEventListener("resize", still); if (!opt.mute) snd(to >= 10 ? "god" : "stufe");
     W.addEventListener("click", e => { if (!e.target.closest("[data-raclose]")) return; closed = true; W.classList.add("out"); document.documentElement.classList.remove("ra-on"); removeEventListener("resize", still); setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); try { opt.onClose && opt.onClose(); } catch {} }); return W; }
   if (!opt.capture) { document.documentElement.classList.add("ra-on"); let t0 = performance.now();
     let snd = null; const begin = buf => { if (go || closed) return; go = true; t0 = performance.now(); if (buf) snd = rkAscPlay(buf, 0); };
@@ -9557,9 +9473,9 @@ function rkAsc(from, to, opt = {}) {
 }
 function rkAscLab() {
   return `<div class="rk-sec"><b>Erfolgsmeldung testen</b><small>Spielt die neuen Animationen ab – nichts wird gespeichert. „Kleiner Fortschritt“ mehrmals tippen: er wird jedes Mal etwas größer.</small>
-    <div class="cel-lab">${[["prog", "Kleiner Fortschritt"], ["pr", "Neuer Bestwert"], ["ach", "Neuer Erfolg"], ["rank", "Rangaufstieg"], ["multi", "Mehrere zugleich"]].map(([k, n], i) => `<button class="chip ${i ? "" : "on"}" data-action="celv" data-celv="${k}">${n}</button>`).join("")}</div>
+    <div class="cel-lab">${[["prog", "Kleiner Fortschritt"], ["pr", "Neuer Bestwert"], ["ach", "Neuer Erfolg"], ["achgod", "Erfolg GOD-LEVEL"], ["rank", "Rangaufstieg"], ["multi", "Mehrere zugleich"]].map(([k, n], i) => `<button class="chip ${i ? "" : "on"}" data-action="celv" data-celv="${k}">${n}</button>`).join("")}</div>
     <button class="btn" data-action="celtest" style="margin-top:8px;width:100%">Erfolgsmeldung testen</button>
-    <b style="display:block;margin-top:14px">Übungs-Animationen testen</b><small>Nur für dich – nichts wird gespeichert.</small><div class="ra-lab">${[["same", "Bestwert (gleiche Stufe)"], ["up", "Bestwert mit Aufstieg"], ["multi", "Mehrere Stufen auf einmal"], ["place", "Einranken (erste Einheit)"], ["run", "Lauf-Rekord (Tempo)"]].map(([k, n]) => `<button class="btn" data-action="exrtest" data-v="${k}">${n}</button>`).join("")}</div>
+    <b style="display:block;margin-top:14px">Übungs-Animationen testen</b><small>Nur für dich – nichts wird gespeichert.</small><div class="ra-lab">${[["same", "Bestwert (gleiche Stufe)"], ["up", "Bestwert mit Aufstieg"], ["multi", "Mehrere Stufen auf einmal"], ["place", "Einranken (erste Einheit)"], ["god", "GOD-LEVEL"], ["run", "Lauf-Rekord (Tempo)"]].map(([k, n]) => `<button class="btn" data-action="exrtest" data-v="${k}">${n}</button>`).join("")}</div>
     <b style="display:block;margin-top:14px">Rang-Aufstieg testen</b><small>Spielt die Aufstiegs-Animation mit Sound ab (Ton am Handy an). Tippe am Ende auf das Symbol für den Text.</small>
     <div class="ra-lab"><button class="btn" data-action="ratest" data-ft="-1:0">Einstufung → ${rkGl(0)} Bronze</button>${RANKS.slice(1).map((x, i) => `<button class="btn" data-action="ratest" data-ft="${i}:${i + 1}">${rkGl(i)} → ${rkGl(i + 1)} ${x.n}</button>`).join("")}</div></div>`; }
 /* ---------- Erfolge: Symbole statt Emojis, kleiner Rahmen in Rangfarben (eckig-rund) ---------- */
@@ -9637,47 +9553,6 @@ const celCol = t => t >= 0 ? RK_FX[Math.min(10, t)] : "#9a9aa6";
 const celMyTier = () => { try { return S.allWo && S.daysFull ? rankState().tier : 0; } catch { return 0; } };
 // kleiner Punkt in der Farbe eines Rangs (steht vor dem Rangnamen)
 const rkDot = t => t == null || t < 0 ? "" : `<i class="rkdot" style="--d:${RK_FX[Math.min(10, t)]}" aria-hidden="true"></i>`;
-// Licht-Effekte im Stil des Rangaufstiegs: Leucht-Sprites, Strahlen, Druckwellen, Funken. Das Bild läuft nur, solange ein Effekt aktiv ist.
-function celFx(host, col, god) {
-  const cv = document.createElement("canvas"); cv.className = "cel-fx"; host.appendChild(cv);
-  const cx = cv.getContext("2d"), DPR = Math.min(1.25, devicePixelRatio || 1); let Wd = 0, Ht = 0, cols = [];
-  const fit = () => { Wd = innerWidth; Ht = innerHeight; cv.width = Wd * DPR; cv.height = Ht * DPR; }; fit(); addEventListener("resize", fit);
-  const setCol = (c, g) => { col = c; god = g; cols = g ? ["#9FE9FF", "#ffffff", "#7A8CFF", "#FF6FD8"] : [c, fr3Mix(c, "#ffffff", .45)]; }; setCol(col, god);
-  const SPR = {}, spr = c => SPR[c] || (SPR[c] = (() => { const s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "#fff"); gr.addColorStop(.18, c); gr.addColorStop(.5, c + "55"); gr.addColorStop(1, c + "00"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s; })());
-  const dot = (x, y, r, c, al) => { if (al <= 0 || r <= 0) return; cx.globalAlpha = Math.min(1, al); cx.drawImage(spr(c), x - r, y - r, r * 2, r * 2); };
-  const path = (pts, w, c, al) => { if (al <= 0) return; for (const [ww, cc, aa] of [[w * 6, c, .14], [w * 2.4, c, .42], [w, "#ffffff", .9]]) { cx.globalAlpha = Math.min(1, al * aa); cx.strokeStyle = cc; cx.lineWidth = ww; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(pts[0][0], pts[0][1]); cx.lineTo(pts[1][0], pts[1][1]); cx.stroke(); } };
-  let seed = 17; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
-  const eo = x => 1 - Math.pow(1 - x, 3), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  const L = []; let raf = 0, dead = false;
-  const tick = now => { raf = 0; if (dead) return; cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, Wd, Ht); cx.globalCompositeOperation = "lighter";
-    for (let i = L.length - 1; i >= 0; i--) { const f = L[i], p = (now - f.t0) / f.d; if (p >= 1) { L.splice(i, 1); continue; } if (p >= 0) f.f(p, now); }
-    cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over"; if (L.length) raf = requestAnimationFrame(tick); };
-  const add = (d, f, dl = 0) => { if (dead) return; L.push({ t0: performance.now() + dl, d, f }); if (!raf) raf = requestAnimationFrame(tick); };
-  return { cv, setCol,
-    // Aufladen: Funken ziehen sich in den Ring
-    charge(x, y, d, k = 1) { const n = Math.round(12 + 14 * k), c0 = cols; add(d, p => { for (let i = 0; i < n; i++) { const ph = (p * 1.7 + i / n) % 1, a = i * 2.39, rr = (80 + 70 * k) * (1 - ph * ph); dot(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 4 + 3 * k, c0[i % c0.length], Math.min(1, p * 5) * ph * .9); } }); },
-    // Einschlag: Lichtkern, Druckwellen, Strahlen und Funken – k regelt die Stärke
-    burst(x, y, k = 1, dl = 0) { const c0 = col, cs = cols;
-      const rays = [...Array(Math.round(6 + 16 * k))].map(() => ({ a: R(0, 6.283), l: R(80, 230) * (.55 + .6 * k), w: R(1, 2.3) }));
-      const sp = [...Array(Math.round(18 + 62 * k))].map((_, i) => ({ a: R(0, 6.283), s: R(60, 300) * (.55 + .6 * k), l: R(.5, 1), z: R(1.3, 3.1), c: cs[i % cs.length] }));
-      const waves = k >= .9 ? [[0, 320 * k, c0], [.12, 190 * k, "#ffffff"]] : [[0, 150 + 160 * k, c0]];
-      add(950 + 650 * k, p => { const q = 1 - p;
-        dot(x, y, (60 + 90 * k) * (1 - p * .4), c0, q * q * (.55 + .35 * k)); if (p < .22) dot(x, y, 40 + 50 * k, "#ffffff", (1 - p / .22) * (.6 + .3 * k));
-        const e = eo(cl(p * 1.4)); for (const r of rays) path([[x + Math.cos(r.a) * 24, y + Math.sin(r.a) * 24], [x + Math.cos(r.a) * r.l * (.3 + .7 * e), y + Math.sin(r.a) * r.l * (.3 + .7 * e)]], r.w, c0, q * q * .75);
-        for (const [d0, mx, c2] of waves) { const w = cl((p - d0) / (.7 - d0)); if (w <= 0 || w >= 1) continue; const rr = 30 + eo(w) * mx; cx.globalAlpha = (1 - w) * .8; cx.strokeStyle = c2; cx.lineWidth = 7 * (1 - w) + 1; cx.beginPath(); cx.ellipse(x, y, rr, rr * .92, 0, 0, 6.283); cx.stroke(); }
-        for (const s of sp) { const age = p / s.l; if (age >= 1) continue; const dd = s.s * eo(Math.min(1, p * 1.5)); dot(x + Math.cos(s.a) * dd, y + Math.sin(s.a) * dd + 60 * p * p, s.z * 3 * (1 - age), s.c, 1 - age); } }, dl); },
-    // Lichtlinie quer über den Bildschirm
-    sweep(y, k = 1, dl = 0) { const c0 = col; add(700 + 500 * k, p => { const gr = cx.createLinearGradient(0, 0, Wd, 0); gr.addColorStop(0, c0 + "00"); gr.addColorStop(.35, c0); gr.addColorStop(.5, "#ffffff"); gr.addColorStop(.65, c0); gr.addColorStop(1, c0 + "00");
-      const q = 1 - p, h = 2 + q * 4 * k; cx.fillStyle = gr; cx.globalAlpha = q * .75 * k; cx.fillRect(0, y - h / 2, Wd, h); cx.globalAlpha = q * .22 * k; cx.fillRect(0, y - h * 3, Wd, h * 6); }, dl); },
-    // Lichtsäule von oben (neue Stufe)
-    column(x, y, k = 1, dl = 0) { const c0 = col; add(1200, p => { const q = 1 - p, bw = 26 * q * q + 2, g = cx.createLinearGradient(x - bw * 3, 0, x + bw * 3, 0); g.addColorStop(0, c0 + "00"); g.addColorStop(.4, c0); g.addColorStop(.5, "#ffffff"); g.addColorStop(.6, c0); g.addColorStop(1, c0 + "00"); cx.globalAlpha = Math.min(1, q * 1.4) * k; cx.fillStyle = g; cx.fillRect(x - bw * 3, 0, bw * 6, y); }, dl); },
-    // ruhige, aufsteigende Glut
-    embers(x, y, d = 1800, n = 10) { const cs = cols; add(d, (p, now) => { const tt = now / 1000; for (let i = 0; i < n; i++) { const ph = (tt * .3 + i * .618) % 1; dot(x + Math.sin(i * 7.3 + tt * .6) * (30 + i * 4), y + 50 - ph * 170, 5, cs[i % cs.length], Math.sin(ph * Math.PI) * .55 * Math.min(1, p * 5, (1 - p) * 4)); } }); },
-    stop() { dead = true; if (raf) cancelAnimationFrame(raf); removeEventListener("resize", fit); cv.remove(); } };
-}
-function celFlash(host, y) { if (celRM()) return; const f = document.createElement("i"); f.className = "cel-flash"; f.style.setProperty("--fy", Math.round(y) + "px"); host.appendChild(f); requestAnimationFrame(() => f.classList.add("go")); setTimeout(() => f.remove(), 1000); }
-// jeder Tipp schließt eine große Meldung (kurz nach dem Öffnen, damit der auslösende Tipp nicht gleich schließt)
-function celTapClose(w, close) { setTimeout(() => { if (w.isConnected) w.addEventListener("click", close); }, 280); }
 // „Außerdem“: weitere Ereignisse, die gleichzeitig passiert sind
 function celLine(e) {
   const lab = { prog: "Fortschritt", pr: e.a?.[4] === "PLATZ" ? "Eingestuft" : "Neuer Bestwert", ach: "Neuer Erfolg", rank: e.from < 0 ? "Einstufung" : "Rangaufstieg" }[e.k] || "";
@@ -9706,7 +9581,7 @@ function celFlush() {
   try { if (top.k === "rank") celRank(top, rest); else if (top.k === "ach") celAch(top, rest); else pr3Show(...top.a, rest); } catch (e) { console.log(e); CEL.open = null; }
 }
 function celDone() { CEL.open = null; if (CEL.q.length) { clearTimeout(CEL.tm); CEL.tm = setTimeout(celFlush, 260); } }
-function celKill() { const o = celLive(); if (o && o.kill) o.kill(); CEL.open = null; $("#pr4")?.remove(); }
+function celKill() { const o = celLive(); if (o && o.kill) o.kill(); CEL.open = null; $("#bw")?.remove(); }
 // Stufe 1 – kleiner Fortschritt: Pille oben, kurz und dezent, fängt keine Tipps ab
 const CELP = { el: null, items: [], tm: 0 };
 const CEL_UP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5l5.5-5.5 4 4 7-7.5"/><path d="M14.5 7.5H20v5.5"/></svg>`;
@@ -9724,7 +9599,7 @@ function celProg(list) {
     return `<i style="--x:${(Math.cos(a) * r).toFixed(1)}px;--y:${(Math.sin(a) * r * .8).toFixed(1)}px;--dl:${(.08 + (i % 4) * .03).toFixed(2)}s;--du:${(.6 + g * .08 + (i % 3) * .06).toFixed(2)}s"></i>`; }).join("")}</span>`;
   if (fresh) { document.body.appendChild(el); CELP.el = el; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); }
   else { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
-  if (sndOn()) prTick(Math.max(0, t), g < 3); if (navigator.vibrate) try { navigator.vibrate(g > 2 ? [14, 30, 18] : 12); } catch {}
+  snd("fortschritt", 0, [.35, .5, .65][g - 1]); if (navigator.vibrate) try { navigator.vibrate(g > 2 ? [14, 30, 18] : 12); } catch {}
   clearTimeout(CELP.tm); CELP.tm = setTimeout(() => celProgOut(false), [1500, 1900, 2400][g - 1] + (all.length > 1 ? 400 : 0));
 }
 // kleiner Fortschritt: frisch eingetragener Satz gegen denselben Satz beim letzten Mal (mehr Gewicht, mehr Wiederholungen, länger, weiter, schneller)
@@ -9755,37 +9630,6 @@ function celRank(top, rest) { const more = rest.slice(); let W = null;
   CEL.open = { k: "rank", add: ev => { if (ev.k === "rank") return false; if (W && W._more) W._more(ev); else more.push(ev); return true; },
     kill: () => { W?.remove(); document.documentElement.classList.remove("ra-on"); CEL.open = null; } };
   W = rkAsc(top.from, top.to, { ...(top.opt || {}), more, onClose: celDone }); CEL.open.el = W; }
-// Stufe 3 – neuer Erfolg: Karte im Stil der Rang-Karte, Ring füllt sich auf die neue Stufe, Abzeichen schlägt mit Licht ein
-function celAch(top, rest) {
-  celKill(); const c = top.c || {}, ti = Math.min(10, Math.max(0, top.ti ?? 0)), god = ti >= 10, col = celCol(ti), RM = celRM(), more = rest.slice();
-  const n = c.goals?.length || 11, lv = Math.max(1, Math.min(n, c.lvl || ti + 1)), p0 = (lv - 1) / n * 100, p1 = lv / n * 100, C = 2 * Math.PI * 46;
-  const nx = lv < n ? (c.fmt ? c.goals[lv] : lv) : null;
-  const nextTxt = nx == null ? "Alle Stufen geschafft" : c.fmt ? `Nächste Stufe: ${rkDot(nx)}${RANKS[nx].n}` : `Nächste Stufe: ${rkDot(nx)}${TIER[nx]}${c.goals?.[lv] != null ? ` ab ${fmtN(c.goals[lv], 0)}${esc(c.u || "")}` : ""}`;
-  const w = document.createElement("div"); w.id = "pr4"; w.classList.toggle("god", god); w.style.setProperty("--rc", col);
-  w.innerHTML = `<div class="cel-tint"></div><div class="pr10 card rank-card rk3c cel-a ${god ? "god rk3god" : ""}" style="--rc:${col};--tc:${col}">
-    <div class="pr10-top"><div class="rk3-ringw pr10-rw"><svg class="rk3-pr" viewBox="0 0 100 100"><defs><linearGradient id="celacos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".35" stop-color="#7A5CFF"/><stop offset=".65" stop-color="#3FD8FF"/><stop offset="1" stop-color="#FFD86B"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.6"/><circle class="rk3-prc pr10-arc" cx="50" cy="50" r="46" fill="none" stroke="${god ? "url(#celacos)" : col}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p0 / 100)).toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="pr10-sym">${zAchBadge(c, ti, 100)}</div><i class="pr10-burst"></i></div></div>
-    <div class="pr10-k">Neuer Erfolg</div><div class="pr10-n">${esc(c.n || "")}</div>
-    <div class="pr10-v cel-av"><b class="${god ? "god-text" : ""}">${rkDot(ti)}${RANKS[ti].n}</b></div><div class="pr10-p">Stufe ${lv} von ${n}</div>
-    <div class="pr10-r"><span>${nextTxt}</span></div>
-    ${celMore(more)}<button class="btn block pr10-ok" data-pr3="ok">Weiter</button></div>`;
-  document.body.appendChild(w); const fx = RM ? null : celFx(w, col, god); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("on")));
-  const card = w.querySelector(".pr10"), arc = w.querySelector(".pr10-arc"), sym = w.querySelector(".pr10-sym"); let alive = true, tm = 0, fin0 = false, hurried = false;
-  const close = () => { if (!alive) return; alive = false; clearTimeout(tm); w.classList.remove("on"); w.classList.add("out"); setTimeout(() => { fx?.stop(); w.remove(); }, 320); celDone(); };
-  const arm = ms => { clearTimeout(tm); tm = setTimeout(close, ms); }, fin = ms => { fin0 = true; card.classList.add("done"); arm(hurried ? 1000 : ms); };
-  CEL.open = { k: "ach", el: w, add: ev => { if (ev.k === "rank") return false; celMoreAdd(card, card.querySelector(".pr10-ok"), more, ev); if (fin0) arm(3200); return true; },
-    hurry: () => { hurried = true; if (fin0) arm(1000); }, kill: () => { alive = false; clearTimeout(tm); fx?.stop(); w.remove(); CEL.open = null; } };
-  celTapClose(w, close);
-  const setP = v => arc.setAttribute("stroke-dashoffset", (C * (1 - v / 100)).toFixed(2));
-  const ctr = () => { const r = w.querySelector(".pr10-rw").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  if (navigator.vibrate) try { navigator.vibrate([20, 40, 30]); } catch {}
-  if (RM) { setP(p1); card.classList.add("lvl"); if (sndOn()) prChime(true); return fin(4600); }
-  sym.style.opacity = "0";
-  setTimeout(() => { if (!alive) return; const [x, y] = ctr(); fx.charge(x, y, 760, .75); card.classList.add("chg");
-    const t1 = performance.now(), st = now => { if (!alive) return; const q = Math.min(1, (now - t1) / 700), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; setP(p0 + (p1 - p0) * e); if (q < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }, 380);
-  setTimeout(() => { if (!alive) return; const [x, y] = ctr(); card.classList.remove("chg"); sym.style.opacity = ""; sym.firstElementChild?.classList.add("pr10-in"); card.classList.add("lvl");
-    fx.burst(x, y, god ? 1.25 : .9); fx.sweep(y, .85); if (god || ti >= 8) fx.column(x, y, .8); fx.embers(x, y, 2600, 10); celFlash(w, y);
-    if (sndOn()) prChime(true); if (navigator.vibrate) try { navigator.vibrate([25, 40, 70]); } catch {} fin(4200); }, 1180);
-}
 // Erfolge: neue Stufe erkennen (gleicher Speicher wie bisher, nur lokal auf dem Gerät) und als Feier melden
 function zAchCheck() { if (!isV2() || !S.allWo || !S.daysFull) return; let seen = null; try { seen = JSON.parse(localStorage.getItem("tracker-achlvl") || "null") || null; } catch { seen = null; }
   const cats = achievements(S.allWo).cats.filter(c => !c.fromFriend), now = {}; cats.forEach(c => now[c.icon] = c.lvl);
@@ -9801,6 +9645,7 @@ function celTest(v) {
   if (v === "prog") { celProgOut(true); return celPush({ k: "prog", name: "Bankdrücken", t: pr.t, ...progs[CEL_TN++ % 3] }); }
   if (v === "pr") return celPush(pr);
   if (v === "ach") return celPush(ach);
+  if (v === "achgod") return celPush({ k: "ach", c: { n: "Trainingstage", icon: "dumbbell", lvl: 11, v: 1000, goals: [1, 10, 25, 50, 100, 200, 300, 400, 500, 750, 1000], u: " Tage" }, ti: 10, t: 10, name: "Trainingstage" });
   if (v === "rank") { const to = Math.min(10, Math.max(1, my + 1)); return celPush({ k: "rank", from: to - 1, to, t: to }); }
   celPush({ k: "prog", name: "Kniebeugen", txt: "+1 Wdh.", sub: "Satz 3 · mehr als letztes Mal", t: my, g: .03, lv: 1 }); celPush(pr); celPush(ach);
 }
@@ -10038,7 +9883,7 @@ function awardsHTML(a) {
       const lvlTxt = c.lvl ? `<em class="${god ? "god-text" : ""}">${rkDot(ti)}${c.fmt ? RANKS[ti].n : TIER[c.lvl - 1]}</em> · Stufe ${c.lvl}/${c.goals.length}` : "Noch keine Stufe";
       const nextTxt = c.next ? (c.fmt ? `Ziel: ${rkDot(c.next)}${esc(c.fmt(c.next))}` : `${rkDot(c.lvl)}${TIER[c.lvl]} bei ${fmtN(c.next, 0)}${esc(c.u || "")}`) : "Alle Stufen geschafft";
       const rows = c.goals.map((g, i) => { const tt = c.fmt ? g : i, ok = i < c.lvl; return `<div class="${ok ? "ok" : ""} ${i === c.lvl - 1 ? "cur" : ""}" style="--c:${RK_FX[Math.min(10, tt)]}">${rkGl(tt)}<b class="${tt >= 10 ? "god-text" : ""}">${rkDot(tt)}${c.fmt ? RANKS[g].n : TIER[i]}</b><span>${c.fmt ? "einmal erreichen" : "ab " + fmtN(g, 0) + c.u}</span><i>${ok ? CHECK : ""}</i></div>`; }).reverse().join("");
-      return `<div class="exc ach2 ${god ? "god" : ""} ${c.lvl ? "" : "none"}" style="--c:${col}">
+      return `<div class="exc ach2 ${god ? "god godbg" : ""} ${c.lvl ? "" : "none"}" style="--c:${col}">${god ? godBox(ci) : ""}
         <div class="exc-row">${ring}
           <div class="exc-m"><b>${esc(c.n)}</b><span>${lvlTxt}</span></div>
           <div class="exc-v"><strong class="${c.fmt && c.v === 10 ? "god-text" : ""}">${c.fmt ? rkDot(c.v) + esc(c.fmt(c.v)) : `${fmtN(c.v, c.dec ? 1 : 0)}<small>${esc(c.u || "")}</small>`}</strong></div></div>${friendLine(c)}
@@ -10077,8 +9922,8 @@ function renderAwards(all, part) {
   const val = r => r.mode === "weight" && r.kg ? `≈ ${fmtN(r.v, 0)} kg Max` : r.u ? r.u : r.mode === "time" ? "Zeit" : r.mode === "cardio" ? "Tempo" : "Wdh.";
   const mring = (tt, pct) => { const C = 2 * Math.PI * 21, off = C * (1 - Math.max(0, Math.min(100, pct ?? 0)) / 100);
     return `<span class="exc-ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>${tt >= 0 ? `<circle cx="24" cy="24" r="21" fill="none" stroke="${tt >= 10 ? "url(#excgod)" : "var(--c)"}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 24 24)"/>` : ""}</svg>${tt >= 0 ? rkGl(tt) : `<b>?</b>`}</span>`; };
-  html += rl.length ? `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="excgod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".5" stop-color="#7A5CFF"/><stop offset="1" stop-color="#3FD8FF"/></linearGradient></defs></svg><div class="recs exc-list">${rl.map(r => { const tt = r.t, pct = tt > -2 ? (r.nx != null ? r.pct : 100) : null;
-      return `<div class="exc ${tt >= 10 ? "god godbg" : ""} ${tt < 0 ? "none" : ""}" style="--c:${exrCol(Math.max(0, tt))}">
+  html += rl.length ? `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="excgod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FD8"/><stop offset=".5" stop-color="#7A5CFF"/><stop offset="1" stop-color="#3FD8FF"/></linearGradient></defs></svg><div class="recs exc-list">${rl.map((r, ri) => { const tt = r.t, pct = tt > -2 ? (r.nx != null ? r.pct : 100) : null;
+      return `<div class="exc ${tt >= 10 ? "god godbg" : ""} ${tt < 0 ? "none" : ""}" style="--c:${exrCol(Math.max(0, tt))}">${tt >= 10 ? godBox(ri) : ""}
         <div class="exc-row">${mring(tt, pct)}
           <div class="exc-m"><b>${esc(r.name)}</b><span>${tt > -2 ? `<em class="${tt >= 10 ? "god-text" : ""}">${rkDot(tt)}${exrName(tt)}</em> · ` : ""}${esc(val(r))}</span></div>
           <div class="exc-v"><strong>${esc(r.txt)}</strong><span>${dShort(r.date)}</span></div></div>${recFriends(r)}
