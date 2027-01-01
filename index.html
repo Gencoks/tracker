@@ -15890,10 +15890,10 @@ const figVid = (k, cls = "") => k ? `<span class="fg ${cls}" data-fg="${k}"><img
 // Abspielen nur, solange die Figur zu sehen ist; ohne Netz oder bei „weniger Bewegung“ bleibt das Standbild stehen
 const figRM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function figPlay(el) { const v = el.querySelector("video"), k = el.dataset.fg; if (!v || (figRM() && !el.classList.contains("go"))) return;
-  if (!v.src) { v.src = figSrc(k, "mp4"); v.muted = true; v.addEventListener("loadeddata", () => { try { v.currentTime = (v.duration || 3) * (FG_AT[k] ?? .5); } catch {} }, { once: true }); v.addEventListener("playing", () => el.classList.add("on")); v.addEventListener("error", () => el.classList.remove("on")); }
+  if (!v.src) { v.src = figSrc(k, "mp4"); v.muted = true; v.addEventListener("loadeddata", () => { try { v.currentTime = (v.duration || 3) * (FG_AT[k] ?? .5); } catch {} }, { once: true }); v.addEventListener("playing", () => el.classList.add("on")); v.addEventListener("error", () => { if (/-w\.mp4/.test(v.src)) { v.src = v.src.replace("-w.mp4", "-m.mp4"); v.play().catch(() => {}); } else el.classList.remove("on"); }); }
   v.play().catch(() => {}); }
 const FG_IO = "IntersectionObserver" in window ? new IntersectionObserver(L => L.forEach(x => { const v = x.target.querySelector("video"); if (x.isIntersecting && x.target.isConnected) figPlay(x.target); else v?.pause(); }), { rootMargin: "40px" }) : null;
-document.addEventListener("error", e => { const t = e.target; if (t?.tagName === "IMG" && t.closest?.(".fg, .fg-i")) t.style.visibility = "hidden"; }, true);
+document.addEventListener("error", e => { const t = e.target; if (t?.tagName !== "IMG" || !t.closest?.(".fg, .fg-i")) return; if (/-w\.webp/.test(t.src)) t.src = t.src.replace("-w.webp", "-m.webp"); else t.style.visibility = "hidden"; }, true);   // fehlt die Frau, zeigt die App den Mann
 document.addEventListener("animationstart", e => { if (e.animationName !== "fgNew") return; const el = e.target.closest(".fg[data-fg]"); if (el && FG_IO) { FG_IO.unobserve(el); FG_IO.observe(el); } });
 // Beim Neuzeichnen die laufenden Filme behalten, damit nichts flackert
 const figId = x => x.dataset.fg + "|" + figSex() + "|" + (x.parentElement?.className || "");
