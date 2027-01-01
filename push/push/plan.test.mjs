@@ -13,6 +13,26 @@ const cfg = {
 };
 const at = (date, hm) => ({ ...localNow("Europe/Berlin", new Date(`${date}T12:00:00Z`)), min: +hm.slice(0, 2) * 60 + +hm.slice(3) });
 
+const gcfg = { ...cfg, goals: [{ id: "z1", t: "Handstand üben", s: "Wand-Abtippen · 3 × 30 s", days: [1, 3], at: "18:00" }] };
+test("Ziel: Erinnerung nur an Übungstagen, zur eigenen Uhrzeit und höchstens einmal", () => {
+  const a = { cfg: gcfg, done: {}, dueTodos: [], fired: [] }, mo = planReminders({ ...a, now: at("2026-12-21", "18:03") });
+  assert.deepEqual(mo.single.map(i => [i.id, i.goalId, i.kind]), [["goal-z1", "z1", "goal"]]); assert.ok(mo.claim.includes("zz118:00"));
+  assert.equal(planReminders({ ...a, now: at("2026-12-21", "18:08"), fired: mo.claim }).single.length, 0);
+  assert.equal(planReminders({ ...a, now: at("2026-12-22", "18:03") }).single.length, 0);
+  assert.equal(planReminders({ ...a, now: at("2026-12-21", "17:59") }).single.length, 0);
+});
+test("Ziel: heute schon geübt, geschafft oder entfernt → keine Erinnerung", () => {
+  for (const g of [{ log: { "2026-12-21": 1 } }, { done: "2026-12-20" }, { off: true }]) assert.equal(planReminders({ cfg: gcfg, now: at("2026-12-21", "18:03"), done: {}, dueTodos: [], fired: [], goalLog: { z1: g } }).single.length, 0);
+});
+test("Ziel: Uhrzeit zählt für das Vorausschauen des Laufs, steht aber nicht in der Sammelnachricht", () => {
+  assert.ok(maybeDue({ ...gcfg, todoRem: [] }, at("2026-12-21", "18:05"))); assert.ok(upcoming({ goals: gcfg.goals }, { ...at("2026-12-21", "17:58"), sec: 0 }, 360).includes(120));
+  assert.ok(!planReminders({ cfg: gcfg, now: at("2026-12-21", "19:31"), done: {}, dueTodos: [], fired: [] }).summary.some(i => i.kind === "goal"));
+});
+test("Sammelnachricht: Kennungen zum Abhaken für die ersten 12 Punkte, Gewicht mit Feld, Stand für den Ring", () => {
+  const items = [{ id: "task-gw", key: "gw", t: "Gewicht abends", kind: "weight", slot: "pm" }, ...Array.from({ length: 30 }, (_, i) => ({ id: "task-k" + i, key: "k" + i, t: "Aufgabe mit einem recht langen Namen Nummer " + i, kind: "task" })), { id: "todo-a", todoId: "a", t: "Einkaufen", kind: "todo" }];
+  const raw = packPayload({ date: "2026-12-29", total: 33, items, style: "one" }), p = JSON.parse(raw);
+  assert.ok(new TextEncoder().encode(raw).length <= MAX_BYTES); assert.equal(p.items[0].slot, "pm"); assert.equal(p.items[11].key, "k10"); assert.equal(p.items[12].key, undefined); assert.equal(p.n, 32); assert.equal(p.dn, 2);
+});
 test("Winterzeit: 18:30 UTC ist 19:30 in Berlin", () => {
   const n = localNow("Europe/Berlin", new Date("2026-12-22T18:30:00Z"));
   assert.equal(n.min, 19 * 60 + 30); assert.equal(n.date, "2026-12-22");

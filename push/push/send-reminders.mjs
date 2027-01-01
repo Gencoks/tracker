@@ -87,7 +87,7 @@ async function handleUser(userDoc) {
   const plan = await db.runTransaction(async tx => {
     const st = (await tx.get(stateRef)).data() || {};
     const fired = st.date === now.date ? (st.fired || []) : [];
-    const p = planReminders({ cfg, now, done, dueTodos, fired });
+    const p = planReminders({ cfg, now, done, dueTodos, fired, goalLog: u.yearGoals || {} });
     if (p.claim.length) tx.set(stateRef, { date: now.date, fired: [...fired, ...p.claim], at: Date.now() });
     return p;
   });
