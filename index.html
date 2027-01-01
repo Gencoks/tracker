@@ -16097,6 +16097,8 @@ function openFrom(what) { if (/^enter:/.test(what)) { setTab("start"); qwOpen(wh
 (() => { let q; try { q = new URLSearchParams(location.search).get("open") || ""; } catch {} if (!/^(enter:|goals$)/.test(q || "")) return;
   const go = setInterval(() => { if (!S.uid || !S.daysFull) return; clearInterval(go); openFrom(q); try { history.replaceState(history.state, "", location.pathname); } catch {} }, 300); })();
 navigator.serviceWorker?.addEventListener("message", e => { if (e.data?.type === "open" && S.uid && S.daysFull) openFrom(String(e.data.what || "")); });
+// Ziel in der Nachricht abgehakt, während die App offen ist: Anzeige mitziehen (gespeichert hat es schon der Service Worker)
+navigator.serviceWorker?.addEventListener("message", e => { const m = e.data || {}, g = m.type === "refresh" && m.goal && S.yg?.[m.goal]; if (!g || g.log?.[m.date]) return; S.yg = { ...S.yg, [m.goal]: { ...g, log: { ...(g.log || {}), [m.date]: 1 } } }; gzRefresh(); });
 
 const gdDev = () => false;   // frühere gezeichnete Figuren (ersetzt durch FIGUR)
 // Animation: Start → Ende → Start, sanft; Halte-Übungen „atmen“ nur leicht; Laufen/Rad im Kreis

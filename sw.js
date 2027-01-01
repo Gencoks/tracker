@@ -150,6 +150,8 @@ self.addEventListener("notificationclick", e => {
 });
 async function tick(d, i, it, v) {
   const ok = it.kind !== "steps" || v >= (it.goal || 10000), txt = v == null ? "" : it.kind === "steps" ? v.toLocaleString("de-DE") : String(v).replace(".", ",") + " kg";
+  // Nachricht von gestern: Zahl nicht still beim falschen Tag speichern, sondern nachfragen
+  if (v != null && d.date && d.date !== todayKey()) return notify(short(it.t), { body: `${txt} ist noch nicht gespeichert, die Nachricht war von gestern. Tippe hier, um es für heute einzutragen.`, tag: it.id || "enter-" + it.key, ...LOOK, icon: ICONS[it.kind] || LOOK.icon, data: { kind: it.kind, key: it.key } });
   if (d.sum) await showSummary({ ...d, items: d.items.map((x, j) => j === i ? { ...x, ok: ok ? 1 : 0, v: txt } : x) }, true);
   await markDone({ ...it, date: d.date, total: d.total, v, ok });
 }
@@ -202,7 +204,7 @@ async function saveDone(d) {
     await c.put("state", new Response(JSON.stringify({ ...st, pending })));
   }
   const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  list.forEach(w => w.postMessage({ type: "refresh" }));
+  list.forEach(w => w.postMessage({ type: "refresh", ...(d.goalId ? { goal: d.goalId, date: d.date || todayKey() } : {}) }));
 }
 
 // ---------- Lokale Erinnerung im Hintergrund (nur ohne Push; Android entscheidet über den Zeitpunkt) ----------
