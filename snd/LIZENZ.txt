@@ -9,9 +9,12 @@ Es sind echte Aufnahmen von Orchester-Instrumenten. Für die App wurden sie
 geschnitten, gestimmt, gemischt und als MP3 gespeichert:
 
   fortschritt.mp3  sanftes Aufladen (Harfe, leises Becken)
-  bestwert.mp3     Glanz-Ding (Glockenspiel, Harfe, Triangel)
-  stufe.mp3        neue Stufe (Pauke, Große Trommel, Streicher, Hörner, Harfe, Glockenspiel)
-  god.mp3          GOD-LEVEL (Beckenwirbel, Harfe, Pauken, Streicher, Hörner, Trompeten, Gong)
+  bestwert.mp3     neuer Bestwert (Becken rückwärts, Pauken, Große Trommel, Hörner, Streicher)
+  stufe.mp3        neue Stufe (Anlauf, Stille, Schlag, Hörner, Trompeten, Streicher, Gong)
+  god.mp3          GOD-LEVEL (drei Akkorde mit Steigerung, volles Orchester)
+  rang.mp3         Rangaufstieg (Trommeln werden schneller, Bruch, Sog, Einschlag)
+  rang-god.mp3     Rangaufstieg zu GOD-LEVEL
+Tiefe Schläge sind dieselben Trommeln, langsamer abgespielt; der Raumklang ist berechnet.
 
 Ausgangsaufnahmen (aus diesen wurde ausgewählt):
   Percussion/Glock/glock_medium_C6.wav
