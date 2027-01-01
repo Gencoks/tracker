@@ -7614,7 +7614,7 @@ const sndOn = () => true;
 // „VSCO 2 Community Edition“ von Versilian Studios – https://github.com/sgossner/VSCO-2-CE – Lizenz CC0 1.0 (frei, ohne Namensnennung).
 // Geschnitten, gestimmt und gemischt für diese App. Liste der Aufnahmen: snd/LIZENZ.txt
 // Abgespielt über Web Audio mit audioSession „ambient“ (siehe audio()): Musik aus anderen Apps läuft weiter.
-const SND = { files: { fortschritt: "snd/fortschritt.mp3", bestwert: "snd/bestwert.mp3", stufe: "snd/stufe.mp3", god: "snd/god.mp3", rang: "snd/rang.mp3", ranggod: "snd/rang-god.mp3" }, hit: { fortschritt: .025, bestwert: 1.775, stufe: 1.875, god: 2.375, rang: 4.595, ranggod: 4.595 }, buf: {}, live: [] };   // hit: Sekunden bis zum Schlag im Klang
+const SND = { files: { fortschritt: "snd/fortschritt.mp3", bestwert: "snd/bestwert-2.mp3", stufe: "snd/stufe-2.mp3", god: "snd/god-2.mp3", rang: "snd/rang.mp3" }, hit: { fortschritt: .025, bestwert: 1.775, stufe: 1.875, god: 2.375, rang: 4.595 }, buf: {}, live: [] };   // hit: Sekunden bis zum Schlag im Klang
 // Vorladen: Dateien holen und fertig entpacken, dafür ist noch kein Tippen nötig
 function sndLoad(...ks) { if (!ks.length) ks = ["fortschritt", "bestwert", "stufe", "god"]; const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return;
   for (const [k, u] of Object.entries(SND.files)) if (ks.includes(k) && !SND.buf[k]) SND.buf[k] = fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(u))).then(b => new Promise((ok, no) => { const p = new OC(2, 1, 44100).decodeAudioData(b, ok, no); p?.catch?.(() => {}); })).then(b => { SND.buf[k].b = b; return b; }).catch(() => { delete SND.buf[k]; }); }
@@ -8793,7 +8793,7 @@ function rkAsc(from, to, opt = {}) {
     W.addEventListener("click", e => { if (!e.target.closest("[data-raclose]")) return; closed = true; W.classList.add("out"); document.documentElement.classList.remove("ra-on"); removeEventListener("resize", still); setTimeout(() => { W.remove(); removeEventListener("resize", fit); }, 420); try { opt.onClose && opt.onClose(); } catch {} }); return W; }
   if (!opt.capture) { document.documentElement.classList.add("ra-on"); let t0 = performance.now();
     // Klang: beginnt mit dem Bild, sein Schlag fällt auf den Einschlag. Gestartet wird, sobald Klang und 3D-Umgebung bereit sind (höchstens 1,6 s Warten)
-    const ton = god ? "ranggod" : "rang", takt = bwTakt(() => { if (glOk && GS > .45) { GS *= .74; glFit(); } }); bg.style.opacity = 1; if (!opt.mute) sndLoad(ton);
+    const ton = "rang", takt = bwTakt(() => { if (glOk && GS > .45) { GS *= .74; glFit(); } }); bg.style.opacity = 1; if (!opt.mute) sndLoad(ton);
     const begin = () => { if (go || closed) return; go = true; t0 = performance.now() + 40; if (!opt.mute) snd(ton, 40 + T_IMP / RA_TEMPO); if (navigator.vibrate) try { setTimeout(() => closed || navigator.vibrate(30), T_BURST / RA_TEMPO); setTimeout(() => closed || navigator.vibrate([80, 40, 170]), T_IMP / RA_TEMPO); } catch {} };
     Promise.race([Promise.all([opt.mute ? 0 : SND.buf[ton], G?.ready]), new Promise(r => setTimeout(r, 1600))]).then(begin, begin);
     const loop = now => { if (!W.isConnected || closed) return; last = go ? Math.max(0, now - t0) * RA_TEMPO : 0; render(last); if (go) takt(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
